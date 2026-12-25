@@ -1,11 +1,11 @@
 // Bangunan dan alam kampung menurut denah: gambar tanah, lereng pantai, perbukitan jauh, balai desa, mushola, kios, lahan perumahan, dan hutan tepi.
-import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB,putar,kapsul,DEKAT} from './alat.js?v=06178302';
-import {U,tanahNyata,DAUNJ,PELEPAHJ,pohonJ,kelapaJ,tajukJ} from './nyata.js?v=06178302';
-import {bahan,jadiU} from './istana.js?v=06178302';
-import {genteng,atapG} from './rumah.js?v=06178302';
-import {buatMobil} from './mobil.js?v=06178302';
-import {buatMotor} from './motor.js?v=06178302';
-import {IR,JALUR,SETAPAK,PAVING,CADANGAN,LADANG,KEBUNBUNGA,HIJAU,hijauT,dLaut,dSungai,pantai,garisPantai,dalam,diAlun,diSawit,jarakJalan,jarakSetapak,titikJalan,PUTAR,JEMBATAN,TEMPAT,LAHAN,KIOS,diKios,SUNGAI,UNDAK,tepiUndak,diUndak} from './denah.js?v=06178302';
+import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB,putar,kapsul,DEKAT} from './alat.js?v=c4db60d8';
+import {U,tanahNyata,DAUNJ,PELEPAHJ,pohonJ,kelapaJ,tajukJ} from './nyata.js?v=c4db60d8';
+import {bahan,jadiU} from './istana.js?v=c4db60d8';
+import {genteng,atapG} from './rumah.js?v=c4db60d8';
+import {buatMobil} from './mobil.js?v=c4db60d8';
+import {buatMotor} from './motor.js?v=c4db60d8';
+import {IR,JALUR,SETAPAK,PAVING,CADANGAN,LADANG,KEBUNBUNGA,HIJAU,hijauT,dLaut,dSungai,pantai,garisPantai,dalam,diAlun,diSawit,jarakJalan,jarakSetapak,titikJalan,PUTAR,JEMBATAN,TEMPAT,LAHAN,KIOS,diKios,SUNGAI,UNDAK,tepiUndak,diUndak} from './denah.js?v=c4db60d8';
 const PI=Math.PI,LAMPUW='#fff0b8',acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(2027),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 const LB=IR.x1-IR.x0,DL=IR.z1-IR.z0;let PETAR=null;const NR=900;
 export const rumputDi=(x,z)=>{const i=Math.floor((x-IR.x0)/LB*NR),j=Math.floor((z-IR.z0)/DL*NR);return PETAR&&i>=0&&j>=0&&i<NR&&j<NR?PETAR[j*NR+i]:0};
@@ -36,12 +36,12 @@ export const buatTanah=({lubang,kolam,halamanVila})=>{
  {const q=document.createElement('canvas');q.width=q.height=NR;const y=q.getContext('2d',{willReadFrequently:true});y.drawImage(c,0,0,NR,NR);const e=y.getImageData(0,0,NR,NR).data;PETAR=new Uint8Array(NR*NR);for(let i=0;i<PETAR.length;i++)PETAR[i]=e[i*4+1]>e[i*4]*1.06&&e[i*4+1]>e[i*4+2]*1.35?1:0}
  // lubang untuk kolam renang dan parit
  x.globalCompositeOperation='destination-out';for(const q of kolam)x.fillRect(X(q.x-q.w-.05),Z(q.z-q.d-.05),(q.w*2+.1)*k,(q.d*2+.1)*k);poli(lubang,'#000');x.globalCompositeOperation='source-over';
- const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.onUpdate=()=>{c.width=c.height=1;t.onUpdate=null};const nx=RINGAN?80:150,nz=RINGAN?75:140,P=[],U=[],I=[],IL=[],kc=document.createElement('canvas');kc.width=nx*6;kc.height=nz*6;const kx=kc.getContext('2d',{willReadFrequently:true});kx.drawImage(c,0,0,nx*6,nz*6);const KA=kx.getImageData(0,0,nx*6,nz*6).data,bolong=(i,j)=>{for(let v=-1;v<7;v++)for(let u=-1;u<7;u++){const a=Math.max(0,Math.min(nx*6-1,i*6+u)),b=Math.max(0,Math.min(nz*6-1,j*6+v));if(KA[(b*nx*6+a)*4+3]<250)return true}return false};for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const a=IR.x0+LB*i/nx,b=IR.z0+DL*j/nz,d=pantai(a,b);let y=d>-3.2?-2.5*hal(-3.2,4.5,d):0;if(!y)y=hijauT(a,b);P.push(a,y,b);U.push(i/nx,1-j/nz)}for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+nx+1;if(garisPantai(P[a*3+2])<P[a*3]-14)continue;(bolong(i,j)?IL:I).push(a,b,a+1,a+1,b,b+1)}
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=RINGAN?3:8;t.onUpdate=()=>{c.width=c.height=1;t.onUpdate=null};const nx=RINGAN?80:150,nz=RINGAN?75:140,P=[],U=[],I=[],IL=[],kc=document.createElement('canvas');kc.width=nx*6;kc.height=nz*6;const kx=kc.getContext('2d',{willReadFrequently:true});kx.drawImage(c,0,0,nx*6,nz*6);const KA=kx.getImageData(0,0,nx*6,nz*6).data,bolong=(i,j)=>{for(let v=-1;v<7;v++)for(let u=-1;u<7;u++){const a=Math.max(0,Math.min(nx*6-1,i*6+u)),b=Math.max(0,Math.min(nz*6-1,j*6+v));if(KA[(b*nx*6+a)*4+3]<250)return true}return false};for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const a=IR.x0+LB*i/nx,b=IR.z0+DL*j/nz,d=pantai(a,b);let y=d>-3.2?-2.5*hal(-3.2,4.5,d):0;if(!y)y=hijauT(a,b);P.push(a,y,b);U.push(i/nx,1-j/nz)}for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+nx+1;if(garisPantai(P[a*3+2])<P[a*3]-14)continue;(bolong(i,j)?IL:I).push(a,b,a+1,a+1,b,b+1)}
  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex([...I,...IL]);g.addGroup(0,I.length,0);g.addGroup(I.length,IL.length,1);g.computeVertexNormals();const m=new T.Mesh(g,[tanahNyata(new T.MeshStandardMaterial({map:t,roughness:.95})),tanahNyata(new T.MeshStandardMaterial({map:t,roughness:.95,alphaTest:.5}))]);m.receiveShadow=true;return m};
 // ---- perbukitan dan gunung di luar kampung. Timur tetap laut
 const h1=x=>{const f=Math.sin(x*127.1)*43758.5453;return f-Math.floor(f)},ns=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,s=t=>t*t*(3-2*t),q=(a,b)=>h1(a+b*57.31);return(q(i,j)*(1-s(u))+q(i+1,j)*s(u))*(1-s(v))+(q(i,j+1)*(1-s(u))+q(i+1,j+1)*s(u))*s(v)};
 export const GUNUNG={x:50,z:338,r:198,h:166};
-import {DAKI,dekatJejak,KEBUN,jarakKebun} from './denah.js?v=06178302';
+import {DAKI,dekatJejak,KEBUN,jarakKebun} from './denah.js?v=c4db60d8';
 // punggung bukit di jalur pendakian: x, z, jari-jari, tinggi
 const GUNDUK=[[45,172,60,34],[50,208,34,-15],[17,126,17,8],[67,147,19,12],[36,137,10,-2],[57,155,9,-2.5]];
 export const luarT=(x,z)=>{const e=Math.max(IR.x0+3-x,IR.z0+3-z,z-IR.z1+3,0);if(e&&x>KEBUN.x0+12&&x<-99&&z>KEBUN.z0+12&&z<KEBUN.z1-12)return -9;if(e&&x>DAKI.x0+12&&x<DAKI.x1-12&&z<DAKI.z1-12&&z>107)return -9;if(!e)return Math.min(x-IR.x0,z-IR.z0,IR.z1-z)>12||pantai(x,z)>-9?-6:-.4;return alamT(x,z)};

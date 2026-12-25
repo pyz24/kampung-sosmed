@@ -1,20 +1,21 @@
-// Main bareng lewat Supabase Realtime (broadcast). Tidak ada data yang disimpan di server.
+// Main bareng. Kampung umum: satu dunia untuk semua, posisi dititipkan dan diambil lewat kampung_dunia (tidak memakai jatah pesan Realtime).
+// Ruang teman (pakai kode) tetap lewat Supabase Realtime karena mic-nya bisa butuh jalur server.
 // Yang dikirim nama karakter, baju, posisi, sapaan, like, dan chat yang sudah disaring.
-import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=06178302';
-import {saring} from './obrolan.js?v=06178302';
-import {AKSI} from './aksi.js?v=06178302';
-import {sahBk,sahVp} from './kunci.js?v=06178302';
+import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=c4db60d8';
+import {saring} from './obrolan.js?v=c4db60d8';
+import {AKSI} from './aksi.js?v=c4db60d8';
+import {sahBk,sahVp} from './kunci.js?v=c4db60d8';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
 export const sahKades=async(k,id)=>{try{return await crypto.subtle.verify(SG,await crypto.subtle.importKey('jwk',KX,AL,false,['verify']),Uint8Array.from(atob(k),c=>c.charCodeAt(0)),isi(id))}catch{return false}};
 const ALAMAT='https://yqxaodeylssumlqkfhpy.supabase.co/realtime/v1/websocket?apikey=sb_publishable_DNvdwVukSzWMjLNwLyPJEQ_72bgbd8z&vsn=1.0.0';
-const OBROL='realtime:kampung-noorpyz-obrolan';
 export const SAPAAN=['Halo!','Salam kenal','Ayo ke warung','Ayo ke taman','Bajumu bagus','Semangat kerja','Terima kasih','Dadah','Joget yuk!','Lomba ke menara!'];
 // jumlah nomor aksi yang diterima dari pemain lain, lihat aksi.js
 const NA=AKSI.length;
 export const USAHA=['kafe','angkringan','showroom'];
-const RAMAL=1.6,PEC=[5000,10000,20000,50000,100000],PENUH=14,acak=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+// posisi orang berjalan cukup teliti 10 cm, yang duduk 2 cm. Angkanya jadi pendek dan hemat kuota
+const bulat=q=>q.map((v,i)=>{const k=q[5]||i===2?50:10;return Math.round(v*k)/k}),RAMAL=1.6,DUNIA='dunia',PEC=[5000,10000,20000,50000,100000],acak=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
 // nama: huruf dan spasi saja, supaya nomor telepon dan alamat web tidak bisa dititipkan
 const KASAR=/anj(i|e)ng|bangsat|kontol|memek|ngentot|jancok|babi|tolol|goblok|fuck|bitch|kades|kepaladesa|admin|noorpyz/i;
 export const rapi=n=>String(n??'').normalize('NFC').replace(/[^\p{L} ]/gu,'').replace(/\s+/g,' ').trim().slice(0,16)||'Warga';
@@ -25,50 +26,67 @@ const IDW=v=>typeof v==='string'&&/^[a-z0-9]{9}$/.test(v)?v:'',angka=(v,b)=>Numb
 export class Jaring{
  // k: {profil(), posisi(), masuk(w), keluar(id), baju(w), sapa(w,teks), like(w), status(teks)}
  constructor(k){this.k=k;this.id=acak();this.warga=new Map;this.sembunyi=new Set;this.ruang=1;this.nyala=false;this.ref=1;this.lastLike=new Map;this.kode=''}
- pindah(kode){this.kode=kode;if(this.siap){this.kirim({t:'bye'});this.mentah(this.lama,'phx_leave',{})}this.kosong();this.ruang=1;if(!this.nyala)this.mulai();else if(this.ws?.readyState===1)this.gabung()}
- mulai(){if(this.nyala)return;this.nyala=true;this.sambung();this.t=setInterval(()=>this.detak(),1000)}
- berhenti(){this.nyala=false;clearInterval(this.t);clearTimeout(this.u);this.kirim({t:'bye'});this.kosong();try{this.ws?.close()}catch{}this.ws=null;this.siap=this.osiap=false;this.k.status('mati')}
+ pindah(kode){if(this.siap&&this.kode){this.kirim({t:'bye'});this.mentah(this.lama,'phx_leave',{})}else if(!this.kode)this.pergi();this.kode=kode;this.siap=false;this.kosong();this.ws1();if(!this.nyala)this.mulai();else if(kode)this.sambung();else this.k.status('menyambung');this.dJ=this.dS=0;this.dh=true;this.kr=this.dp=null;this.da=0;this.tik()}
+ ws1(){const w=this.ws;this.ws=null;try{w?.close()}catch{}clearTimeout(this.u)}
+ mulai(){if(this.nyala)return;this.nyala=true;this.dh=true;this.dS=this.dJ=0;if(this.kode)this.sambung();else this.k.status('menyambung');this.t=setInterval(()=>this.detak(),1000);this.tik()}
+ berhenti(){this.nyala=false;clearInterval(this.t);clearTimeout(this.u);clearTimeout(this.dt1);if(this.kode)this.kirim({t:'bye'});else this.pergi();this.kosong();try{this.ws?.close()}catch{}this.ws=null;this.siap=this.osiap=false;this.k.status('mati')}
  kosong(){for(const id of[...this.warga.keys()])this.hapus(id)}
  hapus(id){if(this.warga.delete(id))this.k.keluar(id)}
  sambung(){if(!this.nyala)return;this.k.status('menyambung');let ws;try{ws=this.ws=new WebSocket(ALAMAT)}catch{return this.ulang()}
-  ws.onopen=()=>{this.gabung();this.gabungObrol()};ws.onmessage=e=>{if(ws===this.ws)try{this.terima(JSON.parse(e.data))}catch{}};ws.onclose=()=>{if(ws===this.ws){this.siap=this.osiap=false;this.kosong();this.ulang()}};ws.onerror=()=>{}}
- ulang(){if(!this.nyala)return;this.k.status('putus');this.gagal=(this.gagal||0)+1;clearTimeout(this.u);this.u=setTimeout(()=>this.sambung(),Math.min(30000,2000*this.gagal))}
- get topik(){return this.kode?'realtime:kampung-teman-'+this.kode:'realtime:kampung-noorpyz-'+this.ruang}
+  ws.onopen=()=>this.gabung();ws.onmessage=e=>{if(ws===this.ws)try{this.terima(JSON.parse(e.data))}catch{}};ws.onclose=()=>{if(ws===this.ws){this.siap=this.osiap=false;this.kosong();this.ulang()}};ws.onerror=()=>{}}
+ ulang(){if(!this.nyala||!this.kode)return;this.k.status('putus');this.gagal=(this.gagal||0)+1;clearTimeout(this.u);this.u=setTimeout(()=>this.sambung(),Math.min(30000,2000*this.gagal))}
+ get topik(){return this.kode?'realtime:kampung-teman-'+this.kode:DUNIA}
  mentah(topic,event,payload){if(this.ws?.readyState===1)this.ws.send(JSON.stringify({topic,event,payload,ref:String(this.ref++),join_ref:this.jr}))}
- // chat semua warga memakai saluran sendiri supaya sampai ke semua ruang
- gabungObrol(){this.or=String(this.ref);this.osiap=false;if(this.ws?.readyState===1)this.ws.send(JSON.stringify({topic:OBROL,event:'phx_join',payload:{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[],private:false}},ref:String(this.ref++),join_ref:this.or}))}
- obrol(jenis,m){const p={t:'c',i:this.id,n:this.k.profil().nama,m};if(jenis==='teman'){if(!this.siap||!this.kode)return false;this.kirim(p);return true}if(!this.osiap||this.ws?.readyState!==1)return false;this.ws.send(JSON.stringify({topic:OBROL,event:'broadcast',payload:{type:'broadcast',event:'k',payload:p},ref:String(this.ref++),join_ref:this.or}));return true}
+ obrol(jenis,m){const p={t:'c',i:this.id,n:this.k.profil().nama,m};if(jenis==='teman'){if(!this.siap||!this.kode)return false;this.kirim(p);return true}if(!this.osiap)return false;this.antre(p);return true}
  // keadaan lahan dan daftar pekerja memakai saluran yang sama untuk semua ruang
- ladang(o){if(this.osiap&&this.ws?.readyState===1)this.ws.send(JSON.stringify({topic:OBROL,event:'broadcast',payload:{type:'broadcast',event:'k',payload:{i:this.id,...(o.t==='lk'?{n:this.k.profil().nama}:{}),...o}},ref:String(this.ref++),join_ref:this.or}))}
+ ladang(o){if(this.osiap)this.antre({...(o.t==='lk'?{n:this.k.profil().nama}:{}),...o})}
  terimaObrol(jenis,d){if(d&&jenis==='semua'&&(d.t==='ld'||d.t==='la'||d.t==='lk')){if(typeof d.i!=='string'||!/^[a-z0-9]{9}$/.test(d.i)||d.i===this.id||this.sembunyi.has(d.i))return;const n=Date.now(),L=this.ll??=new Map,u=d.i+d.t;if(n-(L.get(u)||0)<(d.t==='ld'?120:700))return;if(L.size>600)L.clear();L.set(u,n);this.k.ladang?.(d.i,d.t==='lk'?bersih(d.n):'',d);return}if(!d||d.t!=='c'||typeof d.i!=='string'||!/^[a-z0-9]{9}$/.test(d.i)||d.i===this.id||this.sembunyi.has(d.i)||typeof d.m!=='string')return;const n=Date.now(),L=this.lc??=new Map,q=L.get(d.i)||{t:0,n:0};if(n-q.t<900)return;if(L.size>300)L.clear();L.set(d.i,{t:n});const m=saring(d.m);if(m)this.k.obrol(jenis,{id:d.i,nama:bersih(d.n),asli:rapi(d.n),teks:m,w:this.warga.get(d.i)})}
+ // ---- satu dunia: titip posisi dan ambil yang berubah dalam satu panggilan
+ antre(o){if(!this.nyala||this.kode&&!/^(c|ld|la|lk)$/.test(o.t))return;const L=this.dk??=[];if(L.length<40)L.push(o);this.segera(o.t==='vd'?0:150)}
+ // jeda dasar menyesuaikan ramainya kampung dan ada tidaknya orang di dekat kita
+ get jeda(){const p=this.k.posisi(),m=this.warga.size;if(this.kode)return 4;let d=1e9;for(const w of this.warga.values())if(w.p)d=Math.min(d,Math.hypot(w.p[0]-p[0],w.p[1]-p[1]));return !m?4:d<50?Math.max(1,m/70):2.4}
+ segera(ms){const n=performance.now(),k=Math.max(ms,(this.da||0)+Math.max(600,this.warga.size*9)-n);if(this.dw&&this.dw<=n+k)return;this.dw=n+k;clearTimeout(this.dt1);this.dt1=setTimeout(()=>this.tik(),k)}
+ pergi(){try{this.k.rpc?.('dunia',{p_id:this.id,p_pergi:true},{keepalive:true})?.catch?.(()=>{})}catch{}}
+ async tik(){if(!this.nyala)return;clearTimeout(this.dt1);this.dw=0;if(this.sibuk){this.lagi=1;return}
+  if(!this.k.masuk2?.()){this.k.status('gagal');this.segera(5000);return}if(document.hidden){this.dw=0;this.dt1=setTimeout(()=>this.tik(),4000);if(performance.now()-(this.da||0)<30000&&!this.dk?.length)return}
+  this.sibuk=true;const n=this.da=performance.now(),kode=this.kode,L=(this.dk||[]).splice(0,8),h=this.dh&&!kode,jauh=!kode&&(!this.dS||n-(this.dF||-1e9)>5000),pp=this.dp;let ok=false;this.dp=null;this.dh=false;
+  try{let ps=null;if(!kode){const q=bulat(this.k.posisi());ps=pp?{...pp,p:bulat(pp.p)}:h||!this.dS?{p:q,n:this.k.tumpang?.()||undefined}:null}
+   const r=await this.k.rpc('dunia',{p_id:this.id,p_p:ps,p_h:h?this.diri(0):null,p_k:L.length?L.map(o=>({i:this.id,...o})):null,p_s:this.dS||0,p_j:jauh?this.dJ||0:null});ok=true;this.gagal=0;this.dok=Date.now();if(kode!==this.kode||!this.nyala)return;
+   const awal=!this.dS;this.dS=r.s;if(jauh){this.dJ=r.s;this.dF=n}if(!kode){for(const[i,p,u,hv]of r.w||[]){if(hv)this.terima({event:'broadcast',topic:DUNIA,payload:{payload:{...hv,p:p.p,tp:p.n,t:'hai',i,b:0}}});this.terima({event:'broadcast',topic:DUNIA,payload:{payload:{...p,t:'g',i,u:+u}}});if(!this.warga.has(i))this.dJ=0}
+    if(r.o){const A=new Set(r.o),w=Date.now();for(const[i,q]of this.warga)if(A.has(i))q.lihat=w;else this.hapus(i);if(this.warga.size<A.size)this.dJ=0}}
+   const S=this.dn??=new Set;for(const[no,i,d]of r.e||[]){if(S.has(no))continue;S.add(no);const q={...d,i};if(q.t==='c'||q.t==='ld'||q.t==='la'||q.t==='lk')this.terimaObrol('semua',q);else if(!kode)this.terima({event:'broadcast',topic:DUNIA,payload:{payload:q}})}if(S.size>600)this.dn=new Set([...S].slice(-200));
+   if(awal||!this.osiap){this.osiap=true;this.k.status('obrol')}if(!kode&&!this.siap){this.siap=true;this.k.status('nyala')}
+  }catch(e){if(h)this.dh=true;if(pp&&!this.dp)this.dp=pp;if(L.length&&e.status!==400)this.dk=[...L,...(this.dk||[])].slice(0,40);this.gagal=(this.gagal||0)+1;if(this.gagal>2&&!kode&&this.siap){this.siap=false;this.k.status('putus')}}
+  finally{this.sibuk=false;if(this.nyala){this.dw=0;clearTimeout(this.dt1);this.segera(ok?this.lagi||this.dp||this.dh||this.dk?.length?0:Math.max(0,this.jeda*1000-(performance.now()-n)):Math.min(20000,1500*this.gagal));this.lagi=0}}}
  gabung(){this.siap=false;this.lama=this.topik;this.jr=String(this.ref);this.mentah(this.topik,'phx_join',{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[],private:false}})}
- kirim(o){if(this.siap)this.mentah(this.topik,'broadcast',{type:'broadcast',event:'k',payload:{i:this.id,...o}})}
- hai(b){const p=this.k.profil(),q=this.k.posisi();this.kirim({t:'hai',b:b?1:0,j:p.jk,n:p.nama,g:p.gaya,p:q,k:p.k,us:p.usaha,rm:p.rumah,bk:p.buka,vp:p.pinVila,nk:p.nikah,tp:this.k.tumpang?.()||undefined,mp:this.k.mp?.()||undefined})}
+ kirim(o){if(!this.kode)return this.antre(o);if(this.siap)this.mentah(this.topik,'broadcast',{type:'broadcast',event:'k',payload:{i:this.id,...o}})}
+ hai(b){if(!this.kode){this.dh=true;this.segera(300);return}this.kirim(this.diri(b))}
+ diri(b){const p=this.k.profil(),q=this.k.posisi();return{t:'hai',b:b?1:0,j:p.jk,n:p.nama,g:p.gaya,p:q,k:p.k,us:p.usaha,rm:p.rumah,bk:p.buka,vp:p.pinVila,nk:p.nikah,tp:this.k.tumpang?.()||undefined,mp:this.k.mp?.()||undefined}}
  detak(){const n=Date.now();if(this.ws?.readyState===1&&n-(this.dt||0)>25000){this.dt=n;this.mentah('phoenix','heartbeat',{})}
-  for(const[id,w]of this.warga)if(n-w.lihat>48000)this.hapus(id);if(this.siap&&n-(this.tg||0)>(this.warga.size?17000:12000)){this.tg=n;if(this.warga.size)this.gerak(true);else this.hai(1)}}
+  for(const[id,w]of this.warga)if(n-w.lihat>(this.kode?48000:20000)&&!(!this.kode&&n-(this.dok||0)>9000))this.hapus(id);if(this.kode&&this.siap&&n-(this.tg||0)>(this.warga.size?17000:12000)){this.tg=n;if(this.warga.size)this.gerak(true);else this.hai(1)}}
  // dipanggil tiap frame; hanya mengirim kalau ada orang lain dan memang bergerak, supaya hemat kuota
  // Penerima meneruskan gerak sendiri dari arah dan kecepatan terakhir (h), jadi pesan baru cukup dikirim saat perkiraannya meleset.
  // Makin jauh orang terdekat dan makin ramai ruangnya, makin jarang dikirim
  gerak(paksa){if(!this.siap||!this.warga.size)return;const n=performance.now(),q=this.k.posisi(),A=this.ak??={x:q[0],z:q[1],t:n,h:[0,0]},da=(n-A.t)/1000;
   if(da>=.12){const x=(q[0]-A.x)/da,z=(q[1]-A.z)/da;A.h=Math.hypot(x,z)>30?[0,0]:[x,z];A.x=q[0];A.z=q[1];A.t=n}
-  const L=this.kr,h=A.h,v=Math.hypot(h[0],h[1]);if(!paksa&&L){const dt=(n-L.t)/1000,m=this.warga.size;if(dt<Math.max(.25,m*.045))return;
-   if(q[5]===L.p[5]&&q[6]===L.p[6]&&Math.abs(q[4]-L.p[4])<.25){let d=1e9;for(const w of this.warga.values())if(w.p)d=Math.min(d,Math.hypot(w.p[0]-q[0],w.p[1]-q[1]));
+  const L=this.kr,h=A.h,v=Math.hypot(h[0],h[1]);if(!paksa&&L){const dt=(n-L.t)/1000,m=this.warga.size;if(dt<(this.kode?Math.max(.25,m*.045):.3))return;
+   if(q[5]===L.p[5]&&q[6]===L.p[6]&&Math.abs(q[4]-L.p[4])<.25){let d=1e9;if(!this.kode&&dt<this.jeda*.7)return;for(const w of this.warga.values())if(w.p)d=Math.min(d,Math.hypot(w.p[0]-q[0],w.p[1]-q[1]));
     const u=Math.min(dt,RAMAL),e=Math.hypot(L.p[0]+L.h[0]*u-q[0],L.p[1]+L.h[1]*u-q[1]),b=Math.max(.35+v*.05,Math.min(4,d*.03)),diam=v<.05&&(L.h[0]||L.h[1]),putar=Math.abs(Math.sin((q[2]-L.p[2])/2))>.3;
     if(!diam&&e<b&&!(putar&&v<.05&&d<40)&&!(v>.05&&dt>=RAMAL)&&!(e>.05&&v<.05))return}}
-  const p=q.map(v=>Math.round(v*50)/50),g=v<.05?[0,0]:h.map(v=>Math.round(v*20)/20);this.kr={p,h:g,t:n};this.tg=Date.now();this.kirim({t:'g',p,h:g[0]||g[1]?g:undefined,n:this.k.tumpang?.()||undefined})}
+  const p=q.map(v=>Math.round(v*50)/50),g=v<.05?[0,0]:h.map(v=>Math.round(v*20)/20);this.kr={p,h:g,t:n};this.tg=Date.now();const o={p,h:g[0]||g[1]?g:undefined,n:this.k.tumpang?.()||undefined};if(this.kode)this.kirim({t:'g',...o});else{this.dp=o;this.segera(0)}}
  // dipanggil tiap gambar untuk pemain lain
- ramal(w,dt){if(!w.h||!w.p)return;w.ht+=dt;if(w.ht>RAMAL+.5){w.h=null;return}w.p[0]+=w.h[0]*dt;w.p[1]+=w.h[1]*dt}
+ ramal(w,dt){if(!w.h||!w.p)return;w.ht+=dt;if(w.ht>RAMAL+(this.kode?.5:1.4)){w.h=null;return}w.p[0]+=w.h[0]*dt;w.p[1]+=w.h[1]*dt}
  sapa(i){this.kirim({t:'s',s:i})}
  aksi(a,ke){this.kirim({t:'a',a,ke:ke||undefined})}
  like(id){this.kirim({t:'l',ke:id})}
  uang(id,n){this.kirim({t:'u',ke:id,n})}
  suara(ke,o){this.kirim({t:'v',ke,...o})}
- terima(m){if(m.topic===OBROL){if(m.event==='phx_reply'&&m.ref===this.or){this.osiap=m.payload?.status==='ok';this.k.status('obrol')}else if(m.event==='broadcast')this.terimaObrol('semua',m.payload?.payload);return}if(m.event==='phx_reply'&&m.topic===this.topik&&m.ref===this.jr){if(m.payload?.status==='ok'){this.siap=true;this.gagal=0;this.k.status('nyala');this.hai(1);const r=this.ruang;setTimeout(()=>{if(this.siap&&!this.kode&&r===this.ruang&&this.warga.size>=PENUH&&r<8){this.kirim({t:'bye'});this.mentah(this.topik,'phx_leave',{});this.kosong();this.ruang++;this.gabung()}},2500)}else{this.k.status('gagal');this.nyala&&this.ws.close()}return}
+ terima(m){if(m.event==='phx_reply'&&m.topic===this.topik&&m.ref===this.jr){if(m.payload?.status==='ok'){this.siap=true;this.gagal=0;this.k.status('nyala');this.hai(1);}else{this.k.status('gagal');this.nyala&&this.ws.close()}return}
   if(m.event!=='broadcast'||m.topic!==this.topik)return;const d=m.payload?.payload;if(!d||typeof d.i!=='string'||d.i.length>12||d.i===this.id||this.sembunyi.has(d.i))return;
   let w=this.warga.get(d.i);const pos=Array.isArray(d.p)?[angka(d.p[0],230),angka(d.p[1],230),angka(d.p[2],100),Math.abs(angka(d.p[3],1)),Math.max(-2,angka(d.p[4],25)),Math.max(0,Math.min(199,Math.round(angka(d.p[5],199)))),Math.max(0,Math.round(angka(d.p[6],99)))]:null;
-  if(d.t==='hai'){const jk=d.j==='cewe'?'cewe':'cowo',baru=!w;if(baru&&this.warga.size>=(this.kode?7:PENUH+6))return;const g=gaya(d.g,jk),us=USAHA.filter(u=>Array.isArray(d.us)&&d.us.includes(u)),rm=[...new Set(Array.isArray(d.rm)?d.rm:[])].filter(r=>typeof r==='string'&&/^rumah[1-6]$/.test(r)),tanda=JSON.stringify([jk,g,us,d.nk?.s]);if(baru){w={id:d.i,x:pos?.[0]??0,z:pos?.[1]??18,p:pos};this.warga.set(d.i,w)}w.asli=rapi(d.n);w.nama=this.k.resmi?.(d.i)?w.asli:bersih(d.n);w.lihat=Date.now();if(pos)w.p=pos;const ganti=w.tanda!==tanda;w.jk=jk;w.gaya=g;w.usaha=us;w.rumah=rm;w.bk=sahBk(d.bk);w.nk=typeof d.nk?.s==='string'&&/^[0-9a-f]{12}$/.test(d.nk.s)?d.nk.s:'';w.nn=w.nk?bersih(d.nk.n):'';if(pos){w.n=IDW(d.tp);w.h=null}{const mp=d.mp===1||d.mp===2?d.mp:0;if(mp!==(w.mp||0)){w.mp=mp;if(!baru)this.k.mic?.(w)}}w.vp=sahVp(d.vp);w.tanda=tanda;if(typeof d.k==='string'&&d.k.length<120&&!w.cek){w.cek=1;sahKades(d.k,d.i).then(y=>{if(y&&this.warga.get(d.i)===w){w.kades=true;this.k.kades(w)}})}if(baru)this.k.masuk(w);else if(ganti)this.k.baju(w);if(d.b||baru){const n=Date.now();if(n-(w.balas||0)>3000){w.balas=n;setTimeout(()=>this.hai(0),Math.random()*500)}}return}
-  if(!w){if(d.t==='g'&&Date.now()-(this.tanya||0)>2500){this.tanya=Date.now();this.hai(1)}return}w.lihat=Date.now();
-  if(d.t==='g'&&pos){w.p=pos;w.n=IDW(d.n);w.h=Array.isArray(d.h)?[angka(d.h[0],30),angka(d.h[1],30)]:null;w.ht=0}
+  if(d.t==='hai'){const jk=d.j==='cewe'?'cewe':'cowo',baru=!w;if(baru&&this.warga.size>=(this.kode?7:150))return;const g=gaya(d.g,jk),us=USAHA.filter(u=>Array.isArray(d.us)&&d.us.includes(u)),rm=[...new Set(Array.isArray(d.rm)?d.rm:[])].filter(r=>typeof r==='string'&&/^rumah[1-6]$/.test(r)),tanda=JSON.stringify([jk,g,us,d.nk?.s]);if(baru){w={id:d.i,x:pos?.[0]??0,z:pos?.[1]??18,p:pos};this.warga.set(d.i,w)}w.asli=rapi(d.n);w.nama=this.k.resmi?.(d.i)?w.asli:bersih(d.n);w.lihat=Date.now();if(pos)w.p=pos;const ganti=w.tanda!==tanda;w.jk=jk;w.gaya=g;w.usaha=us;w.rumah=rm;w.bk=sahBk(d.bk);w.nk=typeof d.nk?.s==='string'&&/^[0-9a-f]{12}$/.test(d.nk.s)?d.nk.s:'';w.nn=w.nk?bersih(d.nk.n):'';if(pos){w.n=IDW(d.tp);w.h=null}{const mp=d.mp===1||d.mp===2?d.mp:0;if(mp!==(w.mp||0)){w.mp=mp;if(!baru)this.k.mic?.(w)}}w.vp=sahVp(d.vp);w.tanda=tanda;if(typeof d.k==='string'&&d.k.length<120&&!w.cek){w.cek=1;sahKades(d.k,d.i).then(y=>{if(y&&this.warga.get(d.i)===w){w.kades=true;this.k.kades(w)}})}if(baru)this.k.masuk(w);else if(ganti)this.k.baju(w);if(this.kode&&(d.b||baru)){const n=Date.now();if(n-(w.balas||0)>3000){w.balas=n;setTimeout(()=>this.hai(0),Math.random()*500)}}return}
+  if(!w){if(this.kode&&d.t==='g'&&Date.now()-(this.tanya||0)>2500){this.tanya=Date.now();this.hai(1)}return}w.lihat=Date.now();
+  if(d.t==='g'&&pos){w.p=pos;w.n=IDW(d.n);w.h=Array.isArray(d.h)?[angka(d.h[0],30),angka(d.h[1],30)]:null;w.ht=0;if(d.u>0)this.ramal(w,Math.min(d.u,RAMAL))}
   if(d.t==='mp'&&[0,1,2].includes(d.m)&&Date.now()-(w.tmp||0)>300){w.tmp=Date.now();w.mp=d.m;this.k.mic?.(w)}
   if(d.t==='vd'&&!this.kode&&d.ke===this.id&&(d.a==='tawar'||d.a==='jawab')&&typeof d.d==='string'&&d.d.length<9000&&Date.now()-(w.tvd||0)>800){w.tvd=Date.now();this.k.suaraP?.(w,d)}if(d.t==='bye')this.hapus(d.i);if(d.t==='s'&&SAPAAN[d.s]&&Date.now()-(w.ts||0)>700){w.ts=Date.now();this.k.sapa(w,SAPAAN[d.s])}
   if(d.t==='c'&&this.kode)this.terimaObrol('teman',d);

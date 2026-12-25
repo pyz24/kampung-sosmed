@@ -1,8 +1,8 @@
 // Karakter realistis. Bentuk tubuh, baju, dan rambut dari MakeHuman (CC0), diolah ulang; kain, sablon, sarung, hoodie, hijab, dan peci dibuat sendiri.
-import{SENDI,DUDUK}from'./pose.js?v=06178302';
-import {T,RINGAN,lepasKanvas} from './alat.js?v=06178302';
-import {Ponsel} from './ponsel.js?v=06178302';
-import {poseAksi} from './aksi.js?v=06178302';
+import{SENDI,DUDUK}from'./pose.js?v=c4db60d8';
+import {T,RINGAN,lepasKanvas} from './alat.js?v=c4db60d8';
+import {Ponsel} from './ponsel.js?v=c4db60d8';
+import {poseAksi} from './aksi.js?v=c4db60d8';
 const PI=Math.PI,JALUR=new URL('./orang/',import.meta.url).href,VQ='?a=a30d110d';
 // data padat (.kps): gzip, selisih antar titik, dipisah per bita. HP lama yang belum bisa membukanya memakai .bin
 const buka=async(n,lapor,kira=7e5)=>{const padat=typeof DecompressionStream!=='undefined',r=await fetch(JALUR+n+(padat?'.kps':'.bin')+VQ);if(!r.ok)throw new Error(n);let b;if(lapor&&r.body?.getReader){const g=r.body.getReader(),q=[];let k=0;for(;;){const{done,value}=await g.read();if(done)break;q.push(value);k+=value.length;lapor(Math.min(1,k/(padat?kira:kira*2.2)))}b=await new Blob(q).arrayBuffer()}else b=await r.arrayBuffer();
@@ -97,11 +97,13 @@ export class Tokoh{
   this.ipong.cat.color.set(g.wHp);const isi=this.isi;isi.visible=false;if(this.lama)this.badan.remove(this.lama);this.lama=lama;this.jadi=false;this.siap=Promise.allSettled(pasang).then(()=>{if(isi!==this.isi)return;this.jadi=true;this.lama=null;if(lama){this.badan.remove(lama);lama.traverse(m=>m.material?.dispose?.())}isi.visible=true});this.pegang(this.uang)}
  async rambut(n,g){const isi=this.isi,L=n==='mukena'?await modelMukena():await modelR(n);if(isi!==this.isi)return;const w=new T.Color(g.wRambut);await Promise.all(L.map(async({j,G})=>{const kulit=j==='kulit',m=j==='kain'?new T.MeshStandardMaterial({color:g.wHijab,roughness:.86,side:T.DoubleSide,vertexColors:true}):new T.MeshStandardMaterial(kulit?{color:w.clone().multiplyScalar(.5),transparent:true,depthWrite:false,vertexColors:true,roughness:.8,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}:{color:w.clone().multiplyScalar(1.25),roughness:.72,alphaTest:.34,side:T.DoubleSide,vertexColors:true});if(kulit)m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=vColor.rgb;float qa=vColor.a;diffuseColor.a=clamp(qa+(diffuseColor.a-.4)*2.6*qa*(1.-qa),0.,1.);')};if(j!=='kain')m.map=await urai2(j);const s=new T.SkinnedMesh(G,m);s.name='rambut_'+j;s.bind(this.rangka,new T.Matrix4);s.boundingSphere=BOLA;s.castShadow=!kulit;s.receiveShadow=true;isi.add(s)}))}
  pegang(n){this.uang=n;this.kertas.clear();if(n)this.kertas.add(uangKertas(n))}
+ // orang yang sudah jauh dilepas bajunya supaya memori HP longgar, dipasang lagi saat dekat
+ lucuti(){const l=this.isi;this.badan.remove(l);if(this.lama)this.badan.remove(this.lama);l.traverse(m=>m.material?.dispose?.());this.lama=null;this.isi=new T.Group;this.badan.add(this.isi);this.ku='';this.jadi=false}
  buang(){this.root.removeFromParent();this.isi.traverse(m=>m.material?.dispose?.());this.rangka.dispose()}
  // makin jauh makin sederhana. Batasnya diberi jeda supaya tidak bolak-balik
  rinci(d){const t0=this.tk||0;let t=d<5?0:d<10.5?1:d<20?2:3;if(t<t0&&d>[5,10.5,20][t]*.9)t=t0;if(t===t0&&this.isi===this.tkI&&!this.tkS)return;let s=0;for(const m of this.isi.children){if(!m.isSkinnedMesh)continue;const a=m.userData.asli||(m.userData.asli=m.geometry),g=versi(a,t,m.name);if(g)m.geometry=g;else s=1}if(this.isi!==this.tkI||s!==this.tkS||t!==t0||this.jadi)this.tkS=s||!this.jadi;this.tkI=this.isi;this.tk=t}
- jarak(d){this.d=d;this.rinci(d*(Tokoh.halus||1));const tp=this.jadi?this.isi:this.lama;if(tp)tp.visible=d<(RINGAN?38:60);const b=d<(RINGAN?9:20);if(b!==this.by){this.by=b;this.isi.traverse(m=>{if(m.isMesh)m.castShadow=b&&!(RINGAN?/alis|bulu|muka|tangan|mata|dalam/:/alis|bulu/).test(m.name)})}}
- gerak(dt,laju,wkt){const b=this.b,Q=this.q,k=(n,x=0,y=0,z=0)=>{const q=Q[n]||(Q[n]=[0,0,0]);q[0]=x;q[1]=y;q[2]=z};this.laju+=(laju-this.laju)*Math.min(1,dt*9);const L=this.laju,g=Math.min(1,L*2.4),R=Math.max(0,Math.min(1,(L-.45)/.45)),rk=this.rokan?.62:1;this.fase+=dt*(5.6+3.9*L)*g;const f=this.fase,s=Math.sin(f),c=Math.cos(f),n=Math.sin(wkt*1.9),i=1-g;
+ jarak(d){this.d=d;this.rinci(d*(Tokoh.halus||1));const tp=this.jadi?this.isi:this.lama;if(tp)tp.visible=!this.redup&&d<(RINGAN?38:60);const b=d<(RINGAN?9:20);if(b!==this.by){this.by=b;this.isi.traverse(m=>{if(m.isMesh)m.castShadow=b&&!(RINGAN?/alis|bulu|muka|tangan|mata|dalam/:/alis|bulu/).test(m.name)})}}
+ gerak(dt,laju,wkt){if(this.redup){this.laju+=(laju-this.laju)*Math.min(1,dt*9);this.fase+=dt*(5.6+3.9*this.laju)*Math.min(1,this.laju*2.4);return}const b=this.b,Q=this.q,k=(n,x=0,y=0,z=0)=>{const q=Q[n]||(Q[n]=[0,0,0]);q[0]=x;q[1]=y;q[2]=z};this.laju+=(laju-this.laju)*Math.min(1,dt*9);const L=this.laju,g=Math.min(1,L*2.4),R=Math.max(0,Math.min(1,(L-.45)/.45)),rk=this.rokan?.62:1;this.fase+=dt*(5.6+3.9*L)*g;const f=this.fase,s=Math.sin(f),c=Math.cos(f),n=Math.sin(wkt*1.9),i=1-g;
   const A=(.44+.10*R)*g*rk,lut=t=>g*rk*(.08+Math.max(0,Math.sin(t+.55))*(.75+.65*R));
   k('pahaL',-s*A-.26*R*g-Math.max(0,s)*.22*R*g,0,.0);k('pahaR',s*A-.26*R*g-Math.max(0,-s)*.22*R*g,0,0);k('betisL',lut(f+PI/2*0+PI*.5+PI*.5+0));k('betisR',lut(f));k('kakiL',Math.max(0,-c)*.25*g-.0);k('kakiR',Math.max(0,c)*.25*g);
   k('pinggul',.02*g+.03*R*g,s*.10*g,c*.035*g+i*Math.sin(wkt*.5)*.012);k('perut',n*.006*i+.02*g+.05*R*g,-s*.08*g,-c*.03*g);k('dada',-n*.012*i+.02*g,-s*.10*g,-i*Math.sin(wkt*.5)*.01);k('leher',-.02*g-.03*R*g,s*.05*g,0);k('kepala',Math.sin(wkt*.43)*.03*i-.03*R*g,Math.sin(wkt*.31)*.22*i*(this.hp>.4?0:1),0);

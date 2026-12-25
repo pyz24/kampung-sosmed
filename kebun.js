@@ -1,9 +1,9 @@
 // Kebun sawit di luar kampung, di ujung terusan Jalan Utama: pohon dewasa berbaris segitiga, jalan panen, tumpukan tandan, pos kebun, dan parit.
-import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=06178302';
-import {PELEPAH,sawitTuaG,bibitG} from './nyata.js?v=06178302';
-import {diSawit,KEBUN,JALUR,jarakKebun} from './denah.js?v=06178302';
-import {tanahNyata} from './nyata.js?v=06178302';
-import {kebunT} from './kota.js?v=06178302';
+import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=c4db60d8';
+import {PELEPAH,sawitTuaG,bibitG} from './nyata.js?v=c4db60d8';
+import {diSawit,KEBUN,JALUR,jarakKebun} from './denah.js?v=c4db60d8';
+import {tanahNyata} from './nyata.js?v=c4db60d8';
+import {kebunT} from './kota.js?v=c4db60d8';
 const PI=Math.PI,JX=-150,JZ=-144,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(77);
 const jalan=(x,z,m=0)=>Math.abs(x-JX)<1.9+m||Math.abs(z-JZ)<1.7+m;
 // baris segitiga, 7,4 meter antar pohon
@@ -16,7 +16,7 @@ const tanahKebun=()=>{const{x0,z0,x1,z1}=KEBUN,k=RINGAN?9.5:13,W=Math.round((-98
  const garis=(P,l,w,ds)=>{x.strokeStyle=w;x.lineWidth=l*k;x.lineJoin='round';x.lineCap=ds?'butt':'round';x.setLineDash(ds?ds.map(v=>v*k):[]);x.beginPath();P.forEach(([a,b],i)=>i?x.lineTo(PX(a),PZ(b)):x.moveTo(PX(a),PZ(b)));x.stroke();x.setLineDash([])},J=JALUR[0].p.filter(q=>q[0]<-90);
  for(const[l,w]of[[2.4,'#7d6d55'],[1.9,'#a8977a']]){garis([[JX,-108],[JX,-178]],l*1.3,w);garis([[-184,JZ],[-116,JZ]],l,w)}
  garis(J,8.1,'#8f8b82');garis(J,5.96,'#c2beb3');garis(J,5.4,'#4a4c50');for(let i=0;i<1800;i++){const q=J[(acak()*J.length)|0];x.fillStyle=i%2?'#3f4145':'#575a5e';x.globalAlpha=.35;x.beginPath();x.arc(PX(q[0]+(acak()-.5)*3.4),PZ(q[1]+(acak()-.5)*3.4),.6+acak()*1.8,0,7);x.fill()}x.globalAlpha=1;garis(J,.17,'#d9d4c4',[1.5,1.5]);
- const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.onUpdate=()=>{c.width=c.height=1;t.onUpdate=null};
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=RINGAN?3:8;t.onUpdate=()=>{c.width=c.height=1;t.onUpdate=null};
  const S=2.5,nx=Math.ceil((-98-x0)/S),nz=Math.ceil((z1-z0)/S),P=[],U=[],I=[];for(let j=0;j<=nz;j++)for(let i=0;i<=nx+1;i++){const a=i>nx?x1:-98-(nx-i)*S,b=Math.min(z1,z0+j*S),y=i>nx?-.5:kebunT(a,b);P.push(a,y,b);U.push((a-x0)/(-98-x0),1-(b-z0)/(z1-z0))}
  for(let j=0;j<nz;j++)for(let i=0;i<=nx;i++){const a=j*(nx+2)+i,b=a+nx+2;I.push(a,b,a+1,a+1,b,b+1)}
  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();const m=new T.Mesh(g,tanahNyata(new T.MeshStandardMaterial({map:t,roughness:.95})));m.receiveShadow=true;return m};

@@ -1,6 +1,6 @@
 // Alat kerja yang dipegang dan gerakan kerjanya: tanam, siram, panen sawit, sabit padi, senter ronda, serah pesanan.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,donat,kotakB,kapsul} from './alat.js?v=06178302';
-import {bibitSawit,buatKol} from './desa.js?v=06178302';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,donat,kotakB,kapsul} from './alat.js?v=c4db60d8';
+import {bibitSawit,buatKol} from './desa.js?v=c4db60d8';
 const PI=Math.PI,halus=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},naikTurun=(t,a,b,c,d)=>halus((t-a)/(b-a))*(1-halus((t-c)/(d-c))),buat=(f,b=TANAHLIAT)=>{const t=new Tumpuk;f(t);return t.jadi(b)},G=(...m)=>{const g=new T.Group;g.add(...m);g.visible=false;g.rotation.order='YXZ';return g};
 // d: lama gerakan, j: jarak berdiri dari sasaran, x: saat hasilnya terjadi
 export const GERAK={tanam:{d:2.3,j:.72,x:1.3,n:'Tanam bibit'},pupuk:{d:2.6,j:1.0,x:1.9,n:'Tebar pupuk'},siram:{d:3,j:1.12,x:2.5,n:'Siram bibit'},panen:{d:3.1,j:1.42,x:1.5,n:'Panen tandan'},kol:{d:1.9,j:.72,x:1.15,n:'Potong kol'},padi:{d:1.9,j:.72,x:1.15,n:'Sabit padi'},muat:{d:1.9,j:.85,x:1.05,n:'Muat ke gerobak'},ronda:{d:2,x:1.8,n:'Periksa sekitar'},antar:{d:1.8,j:.98,x:.9,n:'Serahkan pesanan'}};

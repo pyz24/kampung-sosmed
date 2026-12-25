@@ -1,7 +1,7 @@
 // Alun-alun: lantai batu berpola, air mancur bertingkat dengan ikan koi, pagar batu, pilar gerbang, dan tiang bendera.
-import {T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=06178302';
-import {tanahNyata,U} from './nyata.js?v=06178302';
-import {dalam} from './denah.js?v=06178302';
+import {RINGAN,T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=c4db60d8';
+import {tanahNyata,U} from './nyata.js?v=c4db60d8';
+import {dalam} from './denah.js?v=c4db60d8';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(23),BT='#cfc6b6',BT2='#b7ad9b',BG='#8f8676',EM='#b8893a';
 // lantai belah ketupat. Titik lokal: a ke timur laut, b ke tenggara. Sisi timur laut dan barat laut berpaving untuk kios
 const lantai=()=>{const N=2048,S=43,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),k=N/S,P=v=>N/2+v*k,lk=(r,w)=>{x.fillStyle=w;x.beginPath();x.arc(P(0),P(0),r*k,0,7);x.fill()},jl=(a,b,e,f,w)=>{x.fillStyle=w;x.fillRect(P(a),P(b),(e-a)*k,(f-b)*k)};x.fillStyle='#8a8273';x.fillRect(0,0,N,N);
@@ -13,7 +13,7 @@ const lantai=()=>{const N=2048,S=43,c=document.createElement('canvas');c.width=c
  lk(10.2,'#7d7465');lk(10,'#bfb5a5');for(const[r0,r1,n]of[[8.9,9.9,72],[7.4,8.75,54],[5.2,7.25,40]])for(let i=0;i<n;i++){const a=i/n*PI*2,b=(i+1)/n*PI*2;x.fillStyle=i%2?'#a89d8c':'#bcb2a2';if(acak()>.85)x.fillStyle='#c6bdaf';x.beginPath();x.arc(P(0),P(0),r1*k-2,a+.004,b-.004);x.arc(P(0),P(0),r0*k+2,b-.004,a+.004,true);x.fill()}
  for(const r of[8.82,7.32]){x.strokeStyle='#7a4f3a';x.lineWidth=.13*k;x.beginPath();x.arc(P(0),P(0),r*k,0,7);x.stroke()}for(let i=0;i<16;i++){const a=i/16*PI*2,b=PI/16,q=(r,d)=>[P(Math.cos(a+d)*r),P(Math.sin(a+d)*r)];for(const[s,w]of[[1,'#8b5e46'],[-1,'#6f4a38']]){x.fillStyle=w;x.beginPath();x.moveTo(...q(8.72,0));x.lineTo(...q(5.5,s*b*.62));x.lineTo(...q(5.5,0));x.fill()}}
  lkGaris(x,P,k);x.strokeStyle='#d8cfbf';x.lineWidth=.5*k;x.strokeRect(P(-21.2),P(-21.2),42.4*k,42.4*k);
- const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const m=new T.Mesh(new T.PlaneGeometry(S,S).rotateX(-PI/2).rotateY(PI/4),tanahNyata(new T.MeshStandardMaterial({map:t,roughness:.85})));m.position.y=.025;m.receiveShadow=true;return m};
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=RINGAN?3:8;const m=new T.Mesh(new T.PlaneGeometry(S,S).rotateX(-PI/2).rotateY(PI/4),tanahNyata(new T.MeshStandardMaterial({map:t,roughness:.85})));m.position.y=.025;m.receiveShadow=true;return m};
 // petak rumput dalam titik lokal lantai. Sisi kios (a besar dan b kecil) lebih pendek
 const PETAK=()=>{const L=[],w=1.75,d=2.35,o=19.4,s=13.3;const T8=(X,Y,dx)=>{const A=Math.sqrt(10.6*10.6-w*w),r=10.6/Math.SQRT2,e=d/Math.SQRT2,q=[];q.push([A,w]);const a1=Math.atan2(w,A),a2=PI/4-Math.asin(d/10.6);for(let i=1;i<6;i++){const a=a1+(a2-a1)*i/5;q.push([Math.cos(a)*10.6,Math.sin(a)*10.6])}if(X-d*Math.SQRT2>q[q.length-1][0]+.3)q.push([X,X-d*Math.SQRT2]);q.push([X,w]);return q};
  for(const[f,X]of[[([a,b])=>[a,b],s],[([a,b])=>[b,a],o],[([a,b])=>[-b,a],o],[([a,b])=>[-a,b],o],[([a,b])=>[-a,-b],o],[([a,b])=>[-b,-a],s],[([a,b])=>[b,-a],s],[([a,b])=>[a,-b],s]]){if(X<11.5)continue;L.push(T8(X,X).map(f))}return L};

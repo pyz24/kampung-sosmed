@@ -1,5 +1,5 @@
 // Film untuk TV di rumah. Kalau film/daftar.json berisi video, video itu yang diputar. Kalau kosong, film pendek bawaan (digambar langsung) yang tayang.
-import {T} from './alat.js?v=06178302';
+import {T} from './alat.js?v=c4db60d8';
 const W=768,H=432,PI=Math.PI,mul=(a,b,u)=>a+(b-a)*u,jp=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),hl=u=>u*u*(3-2*u);
 export const JUDUL='Si Oren dan Bulan',LAMA=84;
 let x;const bulat=(a,b,r,w)=>{x.fillStyle=w;x.beginPath();x.arc(a,b,r,0,7);x.fill()},lon=(a,b,p,q,w,r=0)=>{x.fillStyle=w;x.beginPath();x.ellipse(a,b,p,q,r,0,7);x.fill()},kt=(a,b,p,q,w)=>{x.fillStyle=w;x.fillRect(a,b,p,q)},seg=(w,...p)=>{x.fillStyle=w;x.beginPath();x.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.fill()};
