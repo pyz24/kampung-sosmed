@@ -1,14 +1,14 @@
 // GoSOSMED: antar penumpang. FoodSOSMED: antar makanan. Tiga orderan sekali narik, dibayar tiap orderan sampai.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,kotakB} from './alat.js?v=4bd76400';
-import {Tokoh} from './tokoh.js?v=4bd76400';
-import {papan,tabrak,bukitT,halangan,KURSI} from './desa.js?v=4bd76400';
-import {JALUR,titikJalan,jarakGaris} from './denah.js?v=4bd76400';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,kotakB} from './alat.js?v=08526cd5';
+import {Tokoh} from './tokoh.js?v=08526cd5';
+import {papan,tabrak,bukitT,halangan,KURSI} from './desa.js?v=08526cd5';
+import {JALUR,titikJalan,jarakGaris} from './denah.js?v=08526cd5';
 export const tarifJarak=m=>Math.round((17000+m*170)/1000)*1000;
 const PI=Math.PI,pilih=L=>L[Math.random()*L.length|0],putar=(o,a,k)=>{const e=Math.atan2(Math.sin(a-o.rotation.y),Math.cos(a-o.rotation.y));o.rotation.y+=e*Math.min(1,k)};
 export const PANGKAL=[23.9,20.9],ARAH=-PI*.75,diPangkal=(x,z)=>{const c=Math.cos(ARAH),s=Math.sin(ARAH);return[PANGKAL[0]+x*c+z*s,PANGKAL[1]-x*s+z*c]};
 export const LAYANAN={ojek:{n:'GoSOSMED',w:'#1450d2',d:'Jemput 3 penumpang, lalu antar sampai tujuan.'},food:{n:'FoodSOSMED',w:'#d7261e',d:'Ambil 3 pesanan makanan, lalu antar ke rumah pembeli.'}};
 const cw=(k,b,w,o)=>['cowo',{kulit:k,rambut:'crop',baju:b,wBaju:w,celana:'panjang',wCelana:'#22252e',sepatu:'sneaker',wSepatu:'#ffffff',...o}],ce=(b,w,h)=>['cewe',{rambut:'hijab_segiempat',wHijab:h,baju:b,wBaju:w,...(b==='gamis'?{}:{celana:'panjang',wCelana:'#2b3552'}),sepatu:'sneaker',wSepatu:'#ffffff'}];
-const ORANG=[['Mbak Sinta','cewe',ce('kemeja','#ffd028','#22252e')],['Mas Bayu','cowo',cw('#c98d62','kaos','#39b7a5')],['Bu Ratna','ibu',ce('kemeja','#7a4fd0','#ece4d8')],['Pak Hadi','bapak',cw('#9a6440','kemeja','#ffffff')],['Mbak Dewi','cewe',ce('kemeja','#ff8fb0','#7d1730')],['Mas Reza','cowo',cw('#e9b48a','hoodie','#d7261e')],['Pak Slamet','bapak',cw('#c98d62','jaket','#6b7a4a')],['Mas Dimas','cowo',cw('#e9b48a','kaos','#22252e')]];
+export const ORANG=[['Mbak Sinta','cewe',ce('kemeja','#ffd028','#22252e')],['Mas Bayu','cowo',cw('#c98d62','kaos','#39b7a5')],['Bu Ratna','ibu',ce('kemeja','#7a4fd0','#ece4d8')],['Pak Hadi','bapak',cw('#9a6440','kemeja','#ffffff')],['Mbak Dewi','cewe',ce('kemeja','#ff8fb0','#7d1730')],['Mas Reza','cowo',cw('#e9b48a','hoodie','#d7261e')],['Pak Slamet','bapak',cw('#c98d62','jaket','#6b7a4a')],['Mas Dimas','cowo',cw('#e9b48a','kaos','#22252e')]];
 // titik tunggu di pinggir jalan terdekat. Kalau jalannya jauh, tunggu di depan tempatnya
 const tepi=p=>{let b=null;for(const j of JALUR)for(const[x,z]of titikJalan(j.p,1.5)){const d=Math.hypot(x-p[0],z-p[1]);if(!b||d<b.d)b={d,x,z,w:j.w/2+.9}}if(b.d>14||b.d<b.w)return p;const u=b.w/b.d,v={x:b.x+(p[0]-b.x)*u,y:0,z:b.z+(p[1]-b.z)*u};tabrak(v,.5);return jarakGaris([[b.x,b.z],[b.x+.01,b.z]],v.x,v.z)>7?p:[v.x,v.z]};
 export class Ojek{
@@ -31,7 +31,7 @@ export class Ojek{
  teks(){const m=this.k.misi(),q=this.q,s=m.n>1?` (${m.i+1} dari ${m.n})`:'';if(m.f===2)return`Menunggu bintang dari ${q.o[0]}`;return q.j==='food'?m.f?`Antar ${q.m} ke ${q.o[0]}${q.w?'':' di '+q.nb}${s}`:`Ambil ${q.m} di ${q.na}${s}`:m.f?`Antar ${q.o[0]} ke ${q.nb}${s}`:`Jemput ${q.o[0]}${q.w?'':' di '+q.na}${s}`}
  kartu(){const m=this.k.misi(),q=this.q,k=this.k;return`<h2>Orderan ${LAYANAN[q.j].n}</h2><p><b>${k.esc(q.o[0])}</b>${q.w?' (pemain lain)':''}, orderan ${m.i+1} dari ${m.n}</p><div class="ks"><b>${q.j==='food'?`Ambil ${q.m}`:'Jemput'}</b>${q.na}</div><div class="ks"><b>Antar ke</b>${q.nb}, sekitar ${Math.round(q.jauh/10)*10} meter</div><div class="ks"><b>Ongkos ${k.rp(q.tarif)}</b>${q.w?'Pemesannya yang memberi bintang dan tip.':'Tepat waktu dapat bintang 5 dan tip Rp5.000.'}</div><div class="bw"><button class="b" data-oj="ambil">Ambil orderan</button><button class="b w" data-oj="lain">Cari yang lain</button></div>`}
  // pesanan dari pemain sungguhan. Penumpang dan pembelinya bergerak, jadi titiknya selalu mengikuti orangnya
- daftar(){const k=this.k;return[...k.LW().values()].filter(w=>w.ps&&w.o&&!w.ps.s&&!w.ps.b&&k.TITIK[w.ps.t]&&!this.tolak.has(w.id+w.ps.no)&&(!w.ps.j||k.menu(w.ps.t)?.[w.ps.m]))}
+ daftar(){const k=this.k;return[...k.LW().values()].filter(w=>w.ps&&w.o&&!w.ps.s&&!w.ps.d&&!w.ps.b&&k.TITIK[w.ps.t]&&!this.tolak.has(w.id+w.ps.no)&&(!w.ps.j||k.menu(w.ps.t)?.[w.ps.m]))}
  dariWarga(w){const k=this.k,s=w.ps,j=s.j?'food':'ojek',T=k.TITIK[s.t],t=k.nama(s.t),v=w.o.root.position,L=()=>{const q=k.LW().get(w.id)?.o?.root.position;return q?[q.x,q.z]:[v.x,v.z]};return{w:w.id,no:s.no,j,o:[w.nama,w.jk==='cewe'?'cewe':'cowo',null],a:'',b:'',na:j==='food'?t:'tempatnya sekarang',nb:j==='food'?'tempatnya sekarang':t,get A(){return j==='food'?T:L()},get B(){return j==='food'?L():this.Bt},Bt:tepi(T),jauh:Math.hypot(v.x-T[0],v.z-T[1])*1.25,tarif:s.u,m:j==='food'?k.menu(s.t)[s.m]:''}}
  ambilWarga(w){const m=this.k.misi();if(!m||m.f)return;m.L[m.i]=this.dariWarga(w);this.terima();this.k.kabar(`Orderan ${w.nama} kamu ambil. Ikuti panah dan peta.`,2800)}
  terima(){const m=this.k.misi();m.terima=m.L[m.i];m.L[m.i].amb=performance.now();if(this.P&&!this.P.pergi)this.P.pergi=performance.now();this.k.hai();this.k.hud()}

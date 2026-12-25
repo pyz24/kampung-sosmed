@@ -2,10 +2,10 @@
 // Jalur utamanya server Cloudflare (folder server). Kalau tidak bisa dihubungi, otomatis lewat kampung_dunia di Supabase.
 // Ruang teman (pakai kode) tetap lewat Supabase Realtime karena mic-nya bisa butuh jalur server.
 // Yang dikirim nama karakter, baju, posisi, sapaan, like, dan chat yang sudah disaring.
-import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=4bd76400';
-import {saring} from './obrolan.js?v=4bd76400';
-import {AKSI} from './aksi.js?v=4bd76400';
-import {sahBk,sahVp} from './kunci.js?v=4bd76400';
+import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=08526cd5';
+import {saring} from './obrolan.js?v=08526cd5';
+import {AKSI} from './aksi.js?v=08526cd5';
+import {sahBk,sahVp} from './kunci.js?v=08526cd5';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
@@ -26,8 +26,10 @@ const gaya=(g,jk)=>{const a=AWAL[jk];g=g&&typeof g==='object'?g:{};const o={kuli
 const IDW=v=>typeof v==='string'&&/^[a-z0-9]{9}$/.test(v)?v:'',angka=(v,b)=>Number.isFinite(v)?Math.max(-b,Math.min(b,v)):0;
 // lanjutan gerak dari titik, arah laju, dan laju belok (radian per detik) sesudah t detik
 const lanjut=(p,h,t)=>{const v=Math.hypot(h[0],h[1]),y=h[2]||0,a=Math.atan2(h[0],h[1]);return Math.abs(y)<.02||v<.05?[p[0]+h[0]*t,p[1]+h[1]*t]:[p[0]+v/y*(Math.cos(a)-Math.cos(a+y*t)),p[1]+v/y*(Math.sin(a+y*t)-Math.sin(a))]},naikK=s=>s>=10&&s<90||s>=100&&s<116,lingkar=a=>Math.atan2(Math.sin(a),Math.cos(a));
+// driver warga buatan: {o nomor orang, f tahap, a dari, b ke, w jam berangkat}
+const sahD=d=>d&&typeof d==='object'&&Number.isInteger(d.o)&&d.o>=0&&d.o<8&&[0,1,2,3].includes(d.f)&&[d.a,d.b].every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&Math.abs(v)<230))&&Number.isFinite(d.w)?{o:d.o,f:d.f,a:d.a,b:d.b,w:d.w}:null;
 // pekerjaan driver: {j jenis, f tahap, o nomor warga buatan, x z titik tunggu, ke pemesan, no}. Pesanan: {j, t tempat, m menu, no, u ongkos, s driver, b bintang, tp tip}
-const bl=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b,sahOj=o=>o&&typeof o==='object'&&bl(o.j,0,1)&&bl(o.f,0,2)?{j:o.j,f:o.f,o:bl(o.o,0,7)?o.o:-1,x:angka(o.x,230),z:angka(o.z,230),ke:IDW(o.ke),no:bl(o.no,1,99999)?o.no:0}:null,sahPs=o=>o&&typeof o==='object'&&bl(o.j,0,1)&&typeof o.t==='string'&&/^[a-z]{3,10}[1-6]?$/.test(o.t)&&bl(o.m,0,40)&&bl(o.no,1,99999)&&bl(o.u,1000,150000)?{j:o.j,t:o.t,m:o.m,no:o.no,u:o.u,s:IDW(o.s),b:bl(o.b,1,5)?o.b:0,tp:[5000,10000].includes(o.tp)?o.tp:0}:null;
+const bl=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b,sahOj=o=>o&&typeof o==='object'&&bl(o.j,0,1)&&bl(o.f,0,2)?{j:o.j,f:o.f,o:bl(o.o,0,7)?o.o:-1,x:angka(o.x,230),z:angka(o.z,230),ke:IDW(o.ke),no:bl(o.no,1,99999)?o.no:0}:null,sahPs=o=>o&&typeof o==='object'&&bl(o.j,0,1)&&typeof o.t==='string'&&/^[a-z]{3,10}[1-6]?$/.test(o.t)&&bl(o.m,0,40)&&bl(o.no,1,99999)&&bl(o.u,1000,150000)?{j:o.j,t:o.t,m:o.m,no:o.no,u:o.u,s:IDW(o.s),b:bl(o.b,1,5)?o.b:0,tp:[5000,10000].includes(o.tp)?o.tp:0,d:sahD(o.d)}:null;
 export class Jaring{
  // k: {profil(), posisi(), masuk(w), keluar(id), baju(w), sapa(w,teks), like(w), status(teks)}
  constructor(k){this.k=k;this.id=acak();this.warga=new Map;this.sembunyi=new Set;this.ruang=1;this.nyala=false;this.ref=1;this.lastLike=new Map;this.kode=''}

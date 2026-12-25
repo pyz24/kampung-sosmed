@@ -1,7 +1,7 @@
 // Masak di rumah: ambil bahan di kulkas, masak di kompor, sajikan di meja, lalu siapa pun di rumah itu bisa makan.
-import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar,kapsul} from './alat.js?v=4bd76400';
-import {sajian,POSE,campur,lengan} from './jajan.js?v=4bd76400';
-import {DAPUR} from './rumah.js?v=4bd76400';
+import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar,kapsul} from './alat.js?v=08526cd5';
+import {sajian,POSE,campur,lengan} from './jajan.js?v=08526cd5';
+import {DAPUR} from './rumah.js?v=08526cd5';
 const PI=Math.PI,LAMA=8.5,buat=(f,b=KILAP)=>{const t=new Tumpuk;f(t);return t.jadi(b)};
 // [nama, energi, bahan, alat, warna bahan di panci]
 export const RESEP=[['Sop ayam',50,'ayam, wortel, kentang, seledri','panci',['#e8c79a','#e8812a','#f2dc8a','#4f9a3c']],['Mi rebus',42,'mi, telur, sawi, daun bawang','panci',['#f0cf6a','#fff6e0','#4f9a3c','#f0cf6a']],['Nasi goreng',46,'nasi, telur, kecap, bawang','wajan',['#c98a45','#e0b070','#5cab4c','#ffcf5a']],['Telur dadar',32,'telur, daun bawang, cabai','wajan',['#f5c542','#ffd968','#4f9a3c','#d7261e']],['Tumis kangkung',34,'kangkung, bawang, cabai','wajan',['#3f8a36','#5aa347','#2f6d2a','#d7261e']],['Ayam goreng',55,'ayam, bumbu kuning, lalapan','wajan',['#b5681f','#c97a30','#a85a1e','#d99a45']]];
