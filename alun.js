@@ -1,7 +1,7 @@
 // Alun-alun: lantai batu berpola, air mancur bertingkat dengan ikan koi, pagar batu, pilar gerbang, dan tiang bendera.
-import {T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=17e10480';
-import {tanahNyata,U} from './nyata.js?v=17e10480';
-import {dalam} from './denah.js?v=17e10480';
+import {T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=b1835528';
+import {tanahNyata,U} from './nyata.js?v=b1835528';
+import {dalam} from './denah.js?v=b1835528';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(23),BT='#cfc6b6',BT2='#b7ad9b',BG='#8f8676',EM='#b8893a';
 // lantai belah ketupat. Titik lokal: a ke timur laut, b ke tenggara. Sisi timur laut dan barat laut berpaving untuk kios
 const lantai=()=>{const N=2048,S=43,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),k=N/S,P=v=>N/2+v*k,lk=(r,w)=>{x.fillStyle=w;x.beginPath();x.arc(P(0),P(0),r*k,0,7);x.fill()},jl=(a,b,e,f,w)=>{x.fillStyle=w;x.fillRect(P(a),P(b),(e-a)*k,(f-b)*k)};x.fillStyle='#8a8273';x.fillRect(0,0,N,N);
