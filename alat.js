@@ -23,7 +23,9 @@ float computeSpecularOcclusion(const in float a,const in float b,const in float 
  C.normal_fragment_maps=C.normal_fragment_maps.replace('normal = perturbNormalArb( - vViewPosition, normal, dHdxy_fwd(), faceDirection );','');C.lights_physical_fragment=C.lights_physical_fragment.replace(/vec3 dxy = [^;]+;\s*float geometryRoughness = [^;]+;/,'float geometryRoughness = 0.0;')}
 // ringan: lampu yang padam atau jauh tidak dihitung, dan bayangan cukup sembilan contoh yang dihaluskan
 {const C=T.ShaderChunk,L=C.lights_fragment_begin,a=L.indexOf('getPointLightInfo( pointLight'),b=L.indexOf('RE_Direct(',a);if(a>0&&b>0)C.lights_fragment_begin=L.slice(0,b)+'if ( directLight.visible ) '+L.slice(b);
- const P=C.lights_pars_begin,p=P.indexOf('void getPointLightInfo'),q=P.indexOf('light.visible',p);if(p>0&&q>0){const e=P.indexOf(';',q);C.lights_pars_begin=P.slice(0,q)+'light.visible = max( light.color.r, max( light.color.g, light.color.b ) ) > 0.002'+P.slice(e)}
+ const P=C.lights_pars_begin,p=P.indexOf('void getPointLightInfo'),q=P.indexOf('light.visible',p);if(p>0&&q>0){const e=P.indexOf(';',q);C.lights_pars_begin=(P.slice(0,q)+'light.visible = max( light.color.r, max( light.color.g, light.color.b ) ) > 0.002'+P.slice(e)).replace(/(void getPointLightInfo\([^)]*\) \{)/,'$1\nif(max(pointLight.color.r,max(pointLight.color.g,pointLight.color.b))<=0.002){light.color=vec3(0.);light.direction=vec3(0.,1.,0.);light.visible=false;return;}')}
+ // sisi yang membelakangi matahari sudah gelap, jadi bayangannya tidak perlu dicari
+ {const L=C.lights_fragment_begin,k='( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap[ i ]';if(L.includes(k))C.lights_fragment_begin=L.replace(k,'( directLight.visible && receiveShadow && dot( geometryNormal, directLight.direction ) > 0.0 ) ? getShadow( directionalShadowMap[ i ]');else console.warn('bayang arah')}
  const E=C.lights_fragment_maps,r0='radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );';if(E.includes(r0))C.lights_fragment_maps=E.replace(r0,'if ( material.roughness > 0.6 ) radiance += iblIrradiance * 0.3183; else '+r0);else console.warn('pantulan');
  const S=C.shadowmap_pars_fragment,s=S.indexOf('defined( SHADOWMAP_TYPE_PCF_SOFT )'),i=S.indexOf('\n',s),j=S.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )',i);if(s>0&&j>0)C.shadowmap_pars_fragment=S.slice(0,i)+(RINGAN?`
  vec2 tx=1./shadowMapSize,sp=shadowCoord.xy*shadowMapSize-.5,f=fract(sp),c=(floor(sp)+.5)*tx;float z=shadowCoord.z;
@@ -50,7 +52,7 @@ function halus(g){g.computeVertexNormals();return g}
 const M=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,P=new T.Vector3,S=new T.Vector3,N=new T.Matrix3,V=new T.Vector3,C=new T.Color;
 // mesh yang hanya tampil dari dekat: [mesh, x, z, jarak]
 // jarak pandang: f pengali jarak benda kecil, k ukuran terkecil di layar yang masih digambar, b batas jauh dalam meter
-export const JP={dekat:{f:.7,k:.030,b:95},sedang:{f:1,k:.014,b:1e4},jauh:{f:1.35,k:0,b:1e4}};export const PANDANG={n:'sedang',...JP.sedang};
+export const JP={dekat:{f:.7,k:.030,b:95},sedang:{f:1,k:RINGAN?.018:.014,b:1e4},jauh:{f:1.35,k:0,b:1e4}};export const PANDANG={n:'sedang',...JP.sedang};
 export const aturPandang=n=>{n=JP[n]?n:'sedang';Object.assign(PANDANG,JP[n]);PANDANG.n=n};
 export const DEKAT=[];export const aturDekat=p=>{const f=PANDANG.f;for(const d of DEKAT)d[0].visible=(d[1]-p.x)**2+(d[2]-p.z)**2<(d[3]*f)**2};
 // benda yang terlalu jauh atau terlalu kecil di layar tidak dikirim ke kartu grafis
