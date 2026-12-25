@@ -1,6 +1,6 @@
 // Adzan, langkah wudhu, wirid, dan doa sesudah sholat. Adzan: rekaman Mishary Rashid Alafasy dari koleksi github.com/Kiwifu/adhan-mp3.
 // Zikir: rekaman mNamaz. Ayat Kursi dan doa dari Al-Qur'an: qari Mishary Rashid Alafasy (QuranHub/quran-audio-hafs-alafasy).
-import {QURAN} from './quran.js?v=ad8dd36e';import {SENDI,IBADAH} from './pose.js?v=ad8dd36e';
+import {QURAN} from './quran.js?v=443ed7c5';import {SENDI,IBADAH} from './pose.js?v=443ed7c5';
 // [arab, latin, detik, rekaman, nama]
 const TB=['اَللهُ أَكْبَرُ، اَللهُ أَكْبَرُ','Allāhu akbar, Allāhu akbar'],S1=['أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ','Asyhadu allā ilāha illallāh'],S2=['أَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللهِ','Asyhadu anna Muḥammadar rasūlullāh'],H1=['حَيَّ عَلَى الصَّلَاةِ','Ḥayya ‘alaṣ-ṣalāh'],H2=['حَيَّ عَلَى الْفَلَاحِ','Ḥayya ‘alal-falāḥ'],KN=['اَلصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ','Aṣ-ṣalātu khairum minan-naum'],LA=['لَا إِلٰهَ إِلَّا اللهُ','Lā ilāha illallāh'];
 const rangkai=(n,L,D)=>L.map(([a,l],i)=>[a,l,D[i],`${n}-${i+1}`,'']);

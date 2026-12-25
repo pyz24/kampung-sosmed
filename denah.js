@@ -3,7 +3,9 @@ const PI=Math.PI,hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*
 export const IR={x0:-98,x1:128,z0:-102,z1:108};// daerah yang tanahnya digambar rinci
 // ---- garis lengkung halus dari titik-titik, satu titik tiap jarak d
 export const haluskan=(P,d=1)=>{const q=(a,b,c,e,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-e)*t*t+(3*b-a-3*c+e)*t*t*t),L=[];for(let i=0;i<P.length-1;i++){const a=P[i-1]||[2*P[0][0]-P[1][0],2*P[0][1]-P[1][1]],b=P[i],c=P[i+1],e=P[i+2]||[2*c[0]-b[0],2*c[1]-b[1]],n=Math.max(2,Math.round(Math.hypot(c[0]-b[0],c[1]-b[1])/d));for(let k=0;k<n;k++)L.push([q(a[0],b[0],c[0],e[0],k/n),q(a[1],b[1],c[1],e[1],k/n)])}L.push(P[P.length-1]);return L};
-export const jarakGaris=(L,x,z)=>{let d=1e9;for(let i=1;i<L.length;i++){const[a,b]=L[i-1],e=L[i][0]-a,f=L[i][1]-b,u=Math.max(0,Math.min(1,((x-a)*e+(z-b)*f)/(e*e+f*f||1)));d=Math.min(d,Math.hypot(x-a-e*u,z-b-f*u))}return d};
+export const jarakGaris=(L,x,z)=>{let d=1e18;for(let i=1,p=L[0];i<L.length;i++){const q=L[i],a=x-p[0],b=z-p[1],e=q[0]-p[0],f=q[1]-p[1];let u=(a*e+b*f)/(e*e+f*f||1);u=u<0?0:u>1?1:u;const g=a-e*u,h=b-f*u,s=g*g+h*h;if(s<d)d=s;p=q}return Math.sqrt(d)};
+// batas luar garis, supaya jalan yang jauh tidak perlu dihitung titik demi titik
+const BTS=new WeakMap,diLuar=(L,x,z)=>{let k=BTS.get(L);if(!k){k=[1e9,1e9,-1e9,-1e9];for(const[a,b]of L){k[0]=Math.min(k[0],a);k[1]=Math.min(k[1],b);k[2]=Math.max(k[2],a);k[3]=Math.max(k[3],b)}BTS.set(L,k)}const a=Math.max(k[0]-x,0,x-k[2]),b=Math.max(k[1]-z,0,z-k[3]);return Math.sqrt(a*a+b*b)};
 // ---- pantai di timur dan sungai besar yang bermuara ke laut
 const PT=[[-320,70],[-120,80],[-100,84],[-80,87],[-60,92],[-40,98],[-25,105],[-15,110],[-8,106],[-2,101],[8,101],[22,105],[40,110],[60,115],[72,117.5],[90,120],[120,124],[320,150]];
 export const garisPantai=z=>{let i=0;while(i<PT.length-2&&z>PT[i+1][0])i++;const[a,p]=PT[i],[b,q]=PT[i+1];return p+(q-p)*Math.max(0,Math.min(1,(z-a)/(b-a)))};
@@ -24,7 +26,7 @@ export const JALUR=[
  {n:'Jalan Perumahan',p:[[J-1,0],[91,0]],w:4.8,g:1},{n:'Jalan Melati',b:'Blok A',p:[[46,0],[46,80]],w:4.6},{n:'Jalan Kenanga',b:'Blok B',p:[[91,0],[91,46.5]],w:4.6},{n:'Jalan Mawar',b:'Blok C',p:[[46,23],[91,23]],w:4.6},{n:'Jalan Anggrek',b:'Blok D',p:[[46,46.5],[106,46.5]],w:4.8}];
 // jalan setapak
 export const SETAPAK=[haluskan([[-54.6,-20],[-57.2,-29],[-57.4,-42],[-57.4,-56]],2),haluskan([[30,-66],[24,-75],[13,-84],[9,-93],[12,-104]],2),haluskan([[52,-45],[58,-40],[62,-38]],2),haluskan([[73,-38],[78,-38]],2),haluskan([[-42,-10],[-52,2],[-62,14],[-67.3,22]],2),[[-67.3,20],[-67.3,64]],[[-86,62.8],[-46,62.8]],haluskan([[-46,62.8],[-40,58],[-33,52]],2),haluskan([[44,62.6],[40,64.4],[34,68],[29,74],[25.5,80],[27.5,87],[33,92],[35,99],[36,110]],2)];
-export const jarakJalan=(x,z)=>{let d=99;for(const j of JALUR)d=Math.min(d,jarakGaris(j.p,x,z)-j.w/2);return d},jarakSetapak=(x,z)=>{let d=99;for(const L of SETAPAK)d=Math.min(d,jarakGaris(L,x,z)-.95);return d};
+export const jarakJalan=(x,z)=>{let d=99;for(const j of JALUR)if(diLuar(j.p,x,z)-j.w/2<d)d=Math.min(d,jarakGaris(j.p,x,z)-j.w/2);return d},jarakSetapak=(x,z)=>{let d=99;for(const L of SETAPAK)if(diLuar(L,x,z)-.95<d)d=Math.min(d,jarakGaris(L,x,z)-.95);return d};
 // titik tiap jarak s di sepanjang jalan: [x, z, arah]
 export const titikJalan=(P,s,o=0)=>{const L=[];let u=o;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],l=Math.hypot(P[i][0]-a,P[i][1]-b),e=(P[i][0]-a)/l,f=(P[i][1]-b)/l;while(u<l){L.push([a+e*u,b+f*u,Math.atan2(e,f)]);u+=s}u-=l}return L};
 // ---- bagian lama yang diputar setengah lingkaran lalu dipindah: titik baru = c dikurangi titik lama

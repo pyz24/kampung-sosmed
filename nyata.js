@@ -1,6 +1,6 @@
 // Tampilan realistis: tanaman bertekstur, tanah dan dinding dengan butiran halus, kaca, air laut, langit berawan, dan gunung.
-import {pantai,PETALAUT} from './denah.js?v=ad8dd36e';
-import {RINGAN,T,Tumpuk,TANAHLIAT,KILAP,tabung,bola} from './alat.js?v=ad8dd36e';
+import {pantai,PETALAUT} from './denah.js?v=443ed7c5';
+import {RINGAN,T,Tumpuk,TANAHLIAT,KILAP,tabung,bola} from './alat.js?v=443ed7c5';
 const PI=Math.PI,VQ='?a=a30d110d',J=new URL('./tekstur/',import.meta.url).href,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(41);
 export const U={waktu:{value:0},malam:{value:0},rinci:{value:null},arahSurya:{value:new T.Vector3(0,1,0)},cahL:{value:new T.Color(.7,.75,.8)},cahS:{value:new T.Color(.8,.78,.7)}};
 const abu=new T.DataTexture(new Uint8Array([128,128,128,255]),1,1);abu.needsUpdate=true;U.rinci.value=abu;
@@ -26,9 +26,9 @@ vec3 gr=cw*(.42+1.05*a1.r)*(.72+.56*a2.r);gr=mix(gr,gr*vec3(1.28,1.05,.62),smoot
 vec3 ap=cw*(.62+.76*a1.g)*(.8+.4*a3.b);vec3 tn=cw*(.62+.62*a1.b)*(.82+.36*a2.g);
 kt=mix(mix(a1.b,a1.g,as),a1.r,rm);diffuseColor.rgb=mix(mix(tn,ap,as),gr,rm);`,'normal=gores(normal,kt,.022);');
 // ---- kartu bertekstur untuk daun
-const siap=(n,m)=>muat(n).then(i=>{const W=i.width,h=i.height/2,c=document.createElement('canvas');c.width=W;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);const s=x.getImageData(0,0,W,i.height).data,o=x.createImageData(W,h),d=o.data,N=W*h;for(let k=0;k<N;k++){d[k*4]=s[k*4];d[k*4+1]=s[k*4+1];d[k*4+2]=s[k*4+2];d[k*4+3]=s[(k+N)*4]}
+const siap=(n,m)=>muat(n).then(i=>{const W=i.width,h=i.height/2,c=document.createElement('canvas');c.width=W;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);const s=x.getImageData(0,0,W,i.height).data,o=x.createImageData(W,h),d=o.data,N=W*h,s32=new Uint32Array(s.buffer),d32=new Uint32Array(d.buffer);for(let k=0;k<N;k++)d32[k]=s32[k]&16777215|(s32[k+N]&255)<<24;
  // alfa di mipmap kecil dipertahankan supaya daun jauh tidak menghilang
- const L=[o];let w=W,q=h,p=d;while(w>1||q>1){const a=Math.max(1,w>>1),b=Math.max(1,q>>1),z=new ImageData(a,b),e=z.data;for(let y=0;y<b;y++)for(let i=0;i<a;i++){const A=(Math.min(q-1,y*2)*w+Math.min(w-1,i*2))*4,B=(Math.min(q-1,y*2)*w+Math.min(w-1,i*2+1))*4,C=(Math.min(q-1,y*2+1)*w+Math.min(w-1,i*2))*4,D=(Math.min(q-1,y*2+1)*w+Math.min(w-1,i*2+1))*4,t=(y*a+i)*4;for(let v=0;v<3;v++)e[t+v]=(p[A+v]+p[B+v]+p[C+v]+p[D+v])/4;e[t+3]=Math.min(255,(p[A+3]+p[B+3]+p[C+3]+p[D+3])/4*1.13)}L.push(z);p=e;w=a;q=b}
+ const L=[o];let w=W,q=h,p=d;while(w>1||q>1){const a=Math.max(1,w>>1),b=Math.max(1,q>>1),z=new ImageData(a,b),e=z.data;for(let y=0;y<b;y++)for(let i=0;i<a;i++){const A=(Math.min(q-1,y*2)*w+Math.min(w-1,i*2))*4,B=(Math.min(q-1,y*2)*w+Math.min(w-1,i*2+1))*4,C=(Math.min(q-1,y*2+1)*w+Math.min(w-1,i*2))*4,D=(Math.min(q-1,y*2+1)*w+Math.min(w-1,i*2+1))*4,t=(y*a+i)*4;e[t]=p[A]+p[B]+p[C]+p[D]+2>>2;e[t+1]=p[A+1]+p[B+1]+p[C+1]+p[D+1]+2>>2;e[t+2]=p[A+2]+p[B+2]+p[C+2]+p[D+2]+2>>2;e[t+3]=Math.min(255,(p[A+3]+p[B+3]+p[C+3]+p[D+3])/4*1.13)}L.push(z);p=e;w=a;q=b}
  const t=new T.Texture(o);t.mipmaps=L;t.generateMipmaps=false;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;t.onUpdate=()=>{t.mipmaps=[];t.image={width:W,height:h};t.onUpdate=null};m.map=t;m.visible=true;m.needsUpdate=true;const J={daun:DAUNJ,pelepah:PELEPAHJ}[n];if(J){J.map=t;J.visible=true;J.needsUpdate=true}}).catch(e=>console.warn('tekstur',n,e));
 // mode ringan: cahaya daun dihitung per sudut kartu, bukan per titik layar
 const daunR=goyang=>{const m=new T.MeshBasicMaterial({alphaTest:.42,side:T.DoubleSide,vertexColors:true,visible:false});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uWaktu:U.waktu,uGy:{value:+goyang},uCL:U.cahL,uCS:U.cahS,uSy:U.arahSurya});s.vertexShader='uniform float uWaktu,uGy;uniform vec3 uCL,uCS,uSy;varying vec3 vCh;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
