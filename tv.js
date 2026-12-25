@@ -1,7 +1,7 @@
 // Kampung SOSMED TV: siaran di televisi rumah.
-import {T} from './alat.js?v=08526cd5';
-import {Film,JUDUL} from './film.js?v=08526cd5';
-import {TELEVISI} from './desa.js?v=08526cd5';
+import {T} from './alat.js?v=29ff7c2c';
+import {Film,JUDUL} from './film.js?v=29ff7c2c';
+import {TELEVISI} from './desa.js?v=29ff7c2c';
 const W=768,H=432,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // Program: "file" (video di folder tv, hanya milik sendiri atau yang sudah diizinkan pembuatnya) diputar di TV. "ig" dibuka di Instagram pembuatnya.
 export class Tv{

@@ -1,11 +1,11 @@
 // Tampilan realistis: tanaman bertekstur, tanah dan dinding dengan butiran halus, kaca, air laut, langit berawan, dan gunung.
-import {pantai,PETALAUT} from './denah.js?v=08526cd5';
-import {RINGAN,T,Tumpuk,TANAHLIAT,KILAP,tabung,bola} from './alat.js?v=08526cd5';
+import {pantai,PETALAUT} from './denah.js?v=29ff7c2c';
+import {RINGAN,T,Tumpuk,TANAHLIAT,KILAP,tabung,bola} from './alat.js?v=29ff7c2c';
 const PI=Math.PI,VQ='?a=a30d110d',J=new URL('./tekstur/',import.meta.url).href,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(41);
 export const U={waktu:{value:0},malam:{value:0},rinci:{value:null},arahSurya:{value:new T.Vector3(0,1,0)},cahL:{value:new T.Color(.7,.75,.8)},cahS:{value:new T.Color(.8,.78,.7)}};
 const abu=new T.DataTexture(new Uint8Array([128,128,128,255]),1,1);abu.needsUpdate=true;U.rinci.value=abu;
 const muat=n=>new Promise((y,t)=>{const i=new Image;i.onload=()=>y(i);i.onerror=t;i.src=J+n+'.webp'+VQ});
-muat('rinci').then(i=>{const t=new T.Texture(i);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=RINGAN?2:8;t.needsUpdate=true;U.rinci.value=t}).catch(()=>{});
+muat('rinci').then(i=>{const t=new T.Texture(i);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=RINGAN?1:8;t.needsUpdate=true;U.rinci.value=t}).catch(()=>{});
 // ---- dinding, kayu, logam: warna bongkahan diberi butiran, noda dekat tanah, dan jendela kaca
 const BUMP=RINGAN?`vec3 gores(vec3 n,float h,float k){return n;}`:`vec3 gores(vec3 n,float h,float k){vec3 a=dFdx(-vViewPosition),b=dFdy(-vViewPosition),r1=cross(b,n),r2=cross(n,a);float d=dot(a,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(d)*n-k*g);}`;
 const nyatakan=(m,isi,akhir='')=>{m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uRinci:U.rinci,uMalam:U.malam,uWaktu:U.waktu});
@@ -14,14 +14,14 @@ const nyatakan=(m,isi,akhir='')=>{m.onBeforeCompile=s=>{Object.assign(s.uniforms
 #ifdef USE_INSTANCING
 q=instanceMatrix*q;nn=mat3(instanceMatrix)*nn;
 #endif
-vW=(modelMatrix*q).xyz;vNW=normalize(mat3(modelMatrix)*nn);}`);
+vW=(modelMatrix*q).xyz;vNW=normalize(mat3(modelMatrix)*nn);${RINGAN&&isi.includes('vA3')?'vA3=textureLod(uRinci,vW.xz*.021,3.).b;':''}}`);if(RINGAN&&isi.includes('vA3')){s.vertexShader='uniform sampler2D uRinci;varying float vA3;\n'+s.vertexShader;s.fragmentShader='varying float vA3;\n'+s.fragmentShader}
  s.fragmentShader='varying vec3 vW;varying vec3 vNW;uniform sampler2D uRinci;uniform float uMalam,uWaktu;float kc=0.,kt=.5;\n'+s.fragmentShader.replace('#include <common>','#include <common>\n'+BUMP).replace('#include <color_fragment>','#include <color_fragment>\n'+isi).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(clamp(roughness+(kt-.5)*.35,.05,1.),.07,kc);').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+(akhir||'if(kc<.5)normal=gores(normal,kt,.0032);')).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=kc*uMalam*vec3(1.,.66,.3)*.9;')};m.customProgramCacheKey=()=>isi+akhir;m.needsUpdate=true;return m};
 const DINDING=`vec3 an=abs(vNW);vec2 uvd=an.y>.6?vW.xz:an.x>an.z?vW.zy:vW.xy;vec3 r1=texture2D(uRinci,uvd*.42).rgb,r2=texture2D(uRinci,uvd*.071+.31).rgb;kt=r1.g*.6+r2.b*.4;
 kc=step(distance(vColor.rgb,vec3(1.,.815,.423)),.035);float lm=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(vec3(lm),diffuseColor.rgb,.80);diffuseColor.rgb*=.82+.32*kt;
 diffuseColor.rgb*=1.-(1.-smoothstep(.0,1.1,vW.y-r2.b*.5))*.26*(1.-step(.6,an.y));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.035,.05,.062)+uMalam*vec3(.10,.07,.03),kc);`;
 nyatakan(TANAHLIAT,DINDING);nyatakan(KILAP,DINDING.replace('.76+.42*kt','.95+.08*kt').replace('.26*(1.','.0*(1.'),'normal=normal;');
 export const tanahNyata=m=>nyatakan(m,`vec3 cw=diffuseColor.rgb;float mx=max(cw.r,max(cw.g,cw.b)),mn=min(cw.r,min(cw.g,cw.b));float rm=smoothstep(1.10,1.32,cw.g/max(cw.b,.001))*smoothstep(.98,1.12,cw.g/max(cw.r,.001)),as=(1.-smoothstep(.03,.075,mx-mn))*(1.-smoothstep(.10,.2,mx));
-vec3 a1=texture2D(uRinci,vW.xz*.40).rgb,a2=texture2D(uRinci,vW.zx*.093+.37).rgb,a3=texture2D(uRinci,vW.xz*.021).rgb;
+vec3 a1=texture2D(uRinci,vW.xz*.40).rgb,a2=texture2D(uRinci,vW.zx*.093+.37).rgb${RINGAN?',a3=vec3(vA3)':',a3=texture2D(uRinci,vW.xz*.021).rgb'};
 vec3 gr=cw*(.42+1.05*a1.r)*(.72+.56*a2.r);gr=mix(gr,gr*vec3(1.28,1.05,.62),smoothstep(.45,.75,a3.b)*.55);
 vec3 ap=cw*(.62+.76*a1.g)*(.8+.4*a3.b);vec3 tn=cw*(.62+.62*a1.b)*(.82+.36*a2.g);
 kt=mix(mix(a1.b,a1.g,as),a1.r,rm);diffuseColor.rgb=mix(mix(tn,ap,as),gr,rm);`,'normal=gores(normal,kt,.022);');
@@ -29,7 +29,7 @@ kt=mix(mix(a1.b,a1.g,as),a1.r,rm);diffuseColor.rgb=mix(mix(tn,ap,as),gr,rm);`,'n
 const siap=(n,m)=>muat(n).then(i=>{const W=i.width,h=i.height/2,c=document.createElement('canvas');c.width=W;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);const s=x.getImageData(0,0,W,i.height).data,o=x.createImageData(W,h),d=o.data,N=W*h,s32=new Uint32Array(s.buffer),d32=new Uint32Array(d.buffer);for(let k=0;k<N;k++)d32[k]=s32[k]&16777215|(s32[k+N]&255)<<24;
  // alfa di mipmap kecil dipertahankan supaya daun jauh tidak menghilang
  const L=[o];let w=W,q=h,p=d;while(w>1||q>1){const a=Math.max(1,w>>1),b=Math.max(1,q>>1),z=new ImageData(a,b),e=z.data;for(let y=0;y<b;y++)for(let i=0;i<a;i++){const A=(Math.min(q-1,y*2)*w+Math.min(w-1,i*2))*4,B=(Math.min(q-1,y*2)*w+Math.min(w-1,i*2+1))*4,C=(Math.min(q-1,y*2+1)*w+Math.min(w-1,i*2))*4,D=(Math.min(q-1,y*2+1)*w+Math.min(w-1,i*2+1))*4,t=(y*a+i)*4;e[t]=p[A]+p[B]+p[C]+p[D]+2>>2;e[t+1]=p[A+1]+p[B+1]+p[C+1]+p[D+1]+2>>2;e[t+2]=p[A+2]+p[B+2]+p[C+2]+p[D+2]+2>>2;e[t+3]=Math.min(255,(p[A+3]+p[B+3]+p[C+3]+p[D+3])/4*1.13)}L.push(z);p=e;w=a;q=b}
- const t=new T.Texture(o);t.mipmaps=L;t.generateMipmaps=false;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;t.onUpdate=()=>{t.mipmaps=[];t.image={width:W,height:h};t.onUpdate=null};m.map=t;m.visible=true;m.needsUpdate=true;const J={daun:DAUNJ,pelepah:PELEPAHJ}[n];if(J){J.map=t;J.visible=true;J.needsUpdate=true}}).catch(e=>console.warn('tekstur',n,e));
+ const t=new T.Texture(o);t.mipmaps=L;t.generateMipmaps=false;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=RINGAN?1:4;t.needsUpdate=true;t.onUpdate=()=>{t.mipmaps=[];t.image={width:W,height:h};t.onUpdate=null};m.map=t;m.visible=true;m.needsUpdate=true;const J={daun:DAUNJ,pelepah:PELEPAHJ}[n];if(J){J.map=t;J.visible=true;J.needsUpdate=true}}).catch(e=>console.warn('tekstur',n,e));
 // mode ringan: cahaya daun dihitung per sudut kartu, bukan per titik layar
 const daunR=goyang=>{const m=new T.MeshBasicMaterial({alphaTest:.42,side:T.DoubleSide,vertexColors:true,visible:false});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uWaktu:U.waktu,uGy:{value:+goyang},uCL:U.cahL,uCS:U.cahS,uSy:U.arahSurya});s.vertexShader='uniform float uWaktu,uGy;uniform vec3 uCL,uCS,uSy;varying vec3 vCh;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
 {vec3 o=vec3(0.),nn=normal;
@@ -84,13 +84,13 @@ export const laut=()=>{const PL=petaLaut(),m=new T.MeshStandardMaterial({color:'
 // ---- langit: gradasi, cahaya di sekitar matahari, dan awan bergerak
 // mode ringan: awan dibaca dari satu gambar yang dihitung sekali, bukan dihitung ulang tiap titik layar tiap saat
 const petaAwan=()=>{const N=256,U8=new Uint8Array(N*N),A=[0,1,2,3].map(o=>{const m=16<<o,g=new Float32Array(m*m);for(let i=0;i<g.length;i++)g[i]=Math.random();return[m,g]}),h=v=>v*v*(3-2*v);for(let j=0;j<N;j++)for(let i=0;i<N;i++){let v=0,k=.5;for(const[m,g]of A){const x=i/N*m,y=j/N*m,a=x|0,b=y|0,p=h(x-a),q=h(y-b),c=(a+1)%m,d=(b+1)%m;v+=k*((g[b*m+a]*(1-p)+g[b*m+c]*p)*(1-q)+(g[d*m+a]*(1-p)+g[d*m+c]*p)*q);k*=.5}U8[j*N+i]=v*255}const t=new T.DataTexture(U8,N,N,T.RedFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t};
-export const kubah=()=>new T.Mesh(new T.SphereGeometry(540,40,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{a:{value:new T.Color},b:{value:new T.Color},s:U.arahSurya,w:{value:new T.Color},malam:U.malam,uWaktu:U.waktu,...(RINGAN?{aw0:{value:petaAwan()}}:{})},vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`uniform vec3 a,b,s,w;uniform float malam,uWaktu;varying vec3 d;
+export const kubah=()=>Object.assign(new T.Mesh(new T.SphereGeometry(540,40,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{a:{value:new T.Color},b:{value:new T.Color},s:U.arahSurya,w:{value:new T.Color},malam:U.malam,uWaktu:U.waktu,...(RINGAN?{aw0:{value:petaAwan()}}:{})},vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w*.9999999;}',fragmentShader:`uniform vec3 a,b,s,w;uniform float malam,uWaktu;varying vec3 d;
 float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 ${RINGAN?'uniform sampler2D aw0;float fb(vec2 p){return texture2D(aw0,p*.0625).r;}':'float fb(vec2 p){float v=0.,k=.5;for(int i=0;i<4;i++){v+=k*n(p);p=p*2.03+17.1;k*=.5;}return v;}'}
 void main(){vec3 r=normalize(d);float y=max(r.y,0.),m=max(dot(r,normalize(s)),0.);vec3 c=mix(b,a,pow(y,.5));float si=1.-malam;c+=w*(pow(m,6.)*.22+pow(m,48.)*.35)*si;
 vec2 p=r.xz/(y+.12)*1.15+uWaktu*vec2(.0045,.002);float q=fb(p),e=fb(p+normalize(s.xz+1e-4)*.16);float t=smoothstep(.50,.74,q)*smoothstep(.02,.2,y);float g=clamp(.62+(q-e)*2.6,0.,1.);vec3 aw=mix(mix(b*.62,a,.25),mix(vec3(1.),w,.35)*1.03,g);aw=mix(aw,b*.75+.02,malam*.85);c=mix(c,aw,t*(.86-.35*malam));gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
-}`}));
+}`})),{renderOrder:3});
 
 // ---- rumput helai per helai di sekitar pemain. peta(x,z) memberi 1 kalau tanahnya berumput, tinggi(x,z) tinggi tanahnya
 export class Rumput{
