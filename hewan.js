@@ -1,7 +1,7 @@
 // Hewan kampung dan langit. Semua digambar sendiri dari bentuk kecil supaya tetap bagus dilihat dari dekat.
-import {kubah,U} from './nyata.js?v=cfedbc40';
-import {RINGAN,T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat} from './alat.js?v=cfedbc40';
-import {tabrak,diRumah,bukitT} from './desa.js?v=cfedbc40';
+import {kubah,U} from './nyata.js?v=4bd76400';
+import {RINGAN,T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat} from './alat.js?v=4bd76400';
+import {tabrak,diRumah,bukitT} from './desa.js?v=4bd76400';
 const PI=Math.PI,G=(isi,b=TANAHLIAT)=>{const t=new Tumpuk;isi(t);return t.jadi(b)},taruh=(m,x,y,z,i)=>{const g=new T.Group;g.position.set(x,y,z);m&&g.add(m);i.add(g);return g};
 const ac=(x,y=0,z=0)=>{const f=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return f-Math.floor(f)},ns=(x,y,z)=>{const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z),h=t=>t*t*(3-2*t),u=h(x-i),v=h(y-j),w=h(z-k),l=(a,b,t)=>a+(b-a)*t;return l(l(l(ac(i,j,k),ac(i+1,j,k),u),l(ac(i,j+1,k),ac(i+1,j+1,k),u),v),l(l(ac(i,j,k+1),ac(i+1,j,k+1),u),l(ac(i,j+1,k+1),ac(i+1,j+1,k+1),u),v),w)};
 // ---- badan utuh dari beberapa kapsul yang melebur. L: [dari, ke, jari-jari awal, jari-jari akhir]

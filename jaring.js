@@ -2,10 +2,10 @@
 // Jalur utamanya server Cloudflare (folder server). Kalau tidak bisa dihubungi, otomatis lewat kampung_dunia di Supabase.
 // Ruang teman (pakai kode) tetap lewat Supabase Realtime karena mic-nya bisa butuh jalur server.
 // Yang dikirim nama karakter, baju, posisi, sapaan, like, dan chat yang sudah disaring.
-import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=cfedbc40';
-import {saring} from './obrolan.js?v=cfedbc40';
-import {AKSI} from './aksi.js?v=cfedbc40';
-import {sahBk,sahVp} from './kunci.js?v=cfedbc40';
+import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=4bd76400';
+import {saring} from './obrolan.js?v=4bd76400';
+import {AKSI} from './aksi.js?v=4bd76400';
+import {sahBk,sahVp} from './kunci.js?v=4bd76400';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
@@ -26,6 +26,8 @@ const gaya=(g,jk)=>{const a=AWAL[jk];g=g&&typeof g==='object'?g:{};const o={kuli
 const IDW=v=>typeof v==='string'&&/^[a-z0-9]{9}$/.test(v)?v:'',angka=(v,b)=>Number.isFinite(v)?Math.max(-b,Math.min(b,v)):0;
 // lanjutan gerak dari titik, arah laju, dan laju belok (radian per detik) sesudah t detik
 const lanjut=(p,h,t)=>{const v=Math.hypot(h[0],h[1]),y=h[2]||0,a=Math.atan2(h[0],h[1]);return Math.abs(y)<.02||v<.05?[p[0]+h[0]*t,p[1]+h[1]*t]:[p[0]+v/y*(Math.cos(a)-Math.cos(a+y*t)),p[1]+v/y*(Math.sin(a+y*t)-Math.sin(a))]},naikK=s=>s>=10&&s<90||s>=100&&s<116,lingkar=a=>Math.atan2(Math.sin(a),Math.cos(a));
+// pekerjaan driver: {j jenis, f tahap, o nomor warga buatan, x z titik tunggu, ke pemesan, no}. Pesanan: {j, t tempat, m menu, no, u ongkos, s driver, b bintang, tp tip}
+const bl=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b,sahOj=o=>o&&typeof o==='object'&&bl(o.j,0,1)&&bl(o.f,0,2)?{j:o.j,f:o.f,o:bl(o.o,0,7)?o.o:-1,x:angka(o.x,230),z:angka(o.z,230),ke:IDW(o.ke),no:bl(o.no,1,99999)?o.no:0}:null,sahPs=o=>o&&typeof o==='object'&&bl(o.j,0,1)&&typeof o.t==='string'&&/^[a-z]{3,10}[1-6]?$/.test(o.t)&&bl(o.m,0,40)&&bl(o.no,1,99999)&&bl(o.u,1000,150000)?{j:o.j,t:o.t,m:o.m,no:o.no,u:o.u,s:IDW(o.s),b:bl(o.b,1,5)?o.b:0,tp:[5000,10000].includes(o.tp)?o.tp:0}:null;
 export class Jaring{
  // k: {profil(), posisi(), masuk(w), keluar(id), baju(w), sapa(w,teks), like(w), status(teks)}
  constructor(k){this.k=k;this.id=acak();this.warga=new Map;this.sembunyi=new Set;this.ruang=1;this.nyala=false;this.ref=1;this.lastLike=new Map;this.kode=''}
@@ -78,7 +80,7 @@ export class Jaring{
  gabung(){this.siap=false;this.lama=this.topik;this.jr=String(this.ref);this.mentah(this.topik,'phx_join',{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[],private:false}})}
  kirim(o){if(!this.kode)return this.antre(o);if(this.siap)this.mentah(this.topik,'broadcast',{type:'broadcast',event:'k',payload:{i:this.id,...o}})}
  hai(b){if(!this.kode){this.dh=true;this.segera(300);return}this.kirim(this.diri(b))}
- diri(b){const p=this.k.profil(),q=this.k.posisi();return{t:'hai',b:b?1:0,j:p.jk,n:p.nama,g:p.gaya,p:q,k:p.k,us:p.usaha,rm:p.rumah,bk:p.buka,vp:p.pinVila,nk:p.nikah,tp:this.k.tumpang?.()||undefined,mp:this.k.mp?.()||undefined}}
+ diri(b){const p=this.k.profil(),q=this.k.posisi();return{t:'hai',b:b?1:0,j:p.jk,n:p.nama,g:p.gaya,p:q,k:p.k,us:p.usaha,rm:p.rumah,bk:p.buka,vp:p.pinVila,nk:p.nikah,tp:this.k.tumpang?.()||undefined,oj:p.oj,ps:p.ps,mp:this.k.mp?.()||undefined}}
  detak(){const n=Date.now();if(this.ws?.readyState===1&&n-(this.dt||0)>25000){this.dt=n;this.mentah('phoenix','heartbeat',{})}
   for(const[id,w]of this.warga)if(n-w.lihat>(this.kode?48000:20000)&&!(!this.kode&&(this.cf||n-(this.dok||0)>9000&&n-(this.dok||0)<40000)))this.hapus(id);if(this.kode&&this.siap&&n-(this.tg||0)>(this.warga.size?17000:12000)){this.tg=n;if(this.warga.size)this.gerak(true);else this.hai(1)}}
  // dipanggil tiap frame; hanya mengirim kalau ada orang lain dan memang bergerak, supaya hemat kuota
@@ -107,7 +109,7 @@ export class Jaring{
  terima(m){if(m.event==='phx_reply'&&m.topic===this.topik&&m.ref===this.jr){if(m.payload?.status==='ok'){this.siap=true;this.gagal=0;this.k.status('nyala');this.hai(1);}else{this.k.status('gagal');this.nyala&&this.ws.close()}return}
   if(m.event!=='broadcast'||m.topic!==this.topik)return;const d=m.payload?.payload;if(!d||typeof d.i!=='string'||d.i.length>12||d.i===this.id||this.sembunyi.has(d.i))return;
   let w=this.warga.get(d.i);const pos=Array.isArray(d.p)?[angka(d.p[0],230),angka(d.p[1],230),angka(d.p[2],100),Math.abs(angka(d.p[3],1)),Math.max(-2,angka(d.p[4],25)),Math.max(0,Math.min(199,Math.round(angka(d.p[5],199)))),Math.max(0,Math.round(angka(d.p[6],99)))]:null;
-  if(d.t==='hai'){const jk=d.j==='cewe'?'cewe':'cowo',baru=!w;if(baru&&this.warga.size>=(this.kode?7:170))return;const g=gaya(d.g,jk),us=USAHA.filter(u=>Array.isArray(d.us)&&d.us.includes(u)),rm=[...new Set(Array.isArray(d.rm)?d.rm:[])].filter(r=>typeof r==='string'&&/^rumah[1-6]$/.test(r)),tanda=JSON.stringify([jk,g,us,d.nk?.s]);if(baru){w={id:d.i,x:pos?.[0]??0,z:pos?.[1]??18,p:pos};this.warga.set(d.i,w)}w.asli=rapi(d.n);w.nama=this.k.resmi?.(d.i)?w.asli:bersih(d.n);w.lihat=Date.now();if(pos)w.p=pos;const ganti=w.tanda!==tanda;w.jk=jk;w.gaya=g;w.usaha=us;w.rumah=rm;w.bk=sahBk(d.bk);w.nk=typeof d.nk?.s==='string'&&/^[0-9a-f]{12}$/.test(d.nk.s)?d.nk.s:'';w.nn=w.nk?bersih(d.nk.n):'';if(pos){w.n=IDW(d.tp);w.h=null}{const mp=d.mp===1||d.mp===2?d.mp:0;if(mp!==(w.mp||0)){w.mp=mp;if(!baru)this.k.mic?.(w)}}w.vp=sahVp(d.vp);w.tanda=tanda;if(typeof d.k==='string'&&d.k.length<120&&!w.cek){w.cek=1;sahKades(d.k,d.i).then(y=>{if(y&&this.warga.get(d.i)===w){w.kades=true;this.k.kades(w)}})}if(baru)this.k.masuk(w);else if(ganti)this.k.baju(w);if(this.kode&&(d.b||baru)){const n=Date.now();if(n-(w.balas||0)>3000){w.balas=n;setTimeout(()=>this.hai(0),Math.random()*500)}}return}
+  if(d.t==='hai'){const jk=d.j==='cewe'?'cewe':'cowo',baru=!w;if(baru&&this.warga.size>=(this.kode?7:170))return;const g=gaya(d.g,jk),us=USAHA.filter(u=>Array.isArray(d.us)&&d.us.includes(u)),rm=[...new Set(Array.isArray(d.rm)?d.rm:[])].filter(r=>typeof r==='string'&&/^rumah[1-6]$/.test(r)),tanda=JSON.stringify([jk,g,us,d.nk?.s]);if(baru){w={id:d.i,x:pos?.[0]??0,z:pos?.[1]??18,p:pos};this.warga.set(d.i,w)}w.asli=rapi(d.n);w.nama=this.k.resmi?.(d.i)?w.asli:bersih(d.n);w.lihat=Date.now();if(pos)w.p=pos;const ganti=w.tanda!==tanda;w.jk=jk;w.gaya=g;w.usaha=us;w.rumah=rm;w.bk=sahBk(d.bk);w.nk=typeof d.nk?.s==='string'&&/^[0-9a-f]{12}$/.test(d.nk.s)?d.nk.s:'';w.nn=w.nk?bersih(d.nk.n):'';if(pos){w.n=IDW(d.tp);w.h=null}{const mp=d.mp===1||d.mp===2?d.mp:0;if(mp!==(w.mp||0)){w.mp=mp;if(!baru)this.k.mic?.(w)}}w.vp=sahVp(d.vp);w.oj=sahOj(d.oj);w.ps=sahPs(d.ps);w.tanda=tanda;if(typeof d.k==='string'&&d.k.length<120&&!w.cek){w.cek=1;sahKades(d.k,d.i).then(y=>{if(y&&this.warga.get(d.i)===w){w.kades=true;this.k.kades(w)}})}if(baru)this.k.masuk(w);else if(ganti)this.k.baju(w);if(this.kode&&(d.b||baru)){const n=Date.now();if(n-(w.balas||0)>3000){w.balas=n;setTimeout(()=>this.hai(0),Math.random()*500)}}return}
   if(!w){if(this.kode&&d.t==='g'&&Date.now()-(this.tanya||0)>2500){this.tanya=Date.now();this.hai(1)}return}w.lihat=Date.now();
   if(d.t==='g'&&pos){w.p=pos;w.n=IDW(d.n);w.h=Array.isArray(d.h)?[angka(d.h[0],30),angka(d.h[1],30),angka(d.h[2],3)]:null;w.ht=0;if(naikK(pos[5])){const k=performance.now(),S=Number.isSafeInteger(d.s)?d.s:0;let t=k-(d.u>0?d.u*1000:0);if(S){const o=t-S;w.jd=w.jd===undefined||Math.abs(o-w.jd)>3000||o<w.jd?o:w.jd+(o-w.jd)*.03;t=S+w.jd}const B=w.jl??=[];if(B.length&&t<=B[B.length-1].t+20){if(t<B[B.length-1].t-3000)B.length=0;else B.pop()}B.push({t,p:[pos[0],pos[1],pos[2]],h:w.h?[...w.h]:[0,0,0]});if(B.length>12)B.shift()}else w.jl=null;if(d.u>0)this.ramal(w,Math.min(d.u,RAMAL))}
   if(d.t==='mp'&&[0,1,2].includes(d.m)&&Date.now()-(w.tmp||0)>300){w.tmp=Date.now();w.mp=d.m;this.k.mic?.(w)}
