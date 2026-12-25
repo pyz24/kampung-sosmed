@@ -1,4 +1,4 @@
-import {lamaGerak,surahUntuk} from './bacaan.js?v=a3930bec';
+import {lamaGerak,surahUntuk} from './bacaan.js?v=ad8dd36e';
 // Jadwal sholat dihitung dari letak matahari (subuh 20 derajat, isya 18 derajat, ashar satu bayangan, ditambah dua menit), dan urutan gerakan tiap sholat.
 const DR=Math.PI/180,KOTA={420:[-6.87,109.13,7,'Tegal'],480:[-5.15,119.43,8,'Makassar'],540:[-2.53,140.72,9,'Jayapura']};
 export const SHOLAT=[['Subuh',2],['Dzuhur',4],['Ashar',4],['Maghrib',3],['Isya',4],['Dhuha',2],['Jumat',2]];

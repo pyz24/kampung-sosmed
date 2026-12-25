@@ -1,6 +1,6 @@
 // Bacaan sholat: Al-Fatihah tiap rakaat, surah pendek juz 30, dan bacaan tiap gerakan.
 // Ayat: rekaman qari Mishary Rashid Alafasy (versebyversequran.com) dari github.com/QuranHub/quran-audio-hafs-alafasy, cadangannya cdn.islamic.network. Bacaan gerakan (versi Syafi'i) dan aamiin: rekaman mNamaz, github.com/mmuminovic/mNamaz-assets.
-import {QURAN} from './quran.js?v=a3930bec';
+import {QURAN} from './quran.js?v=ad8dd36e';
 // pasangan surah rakaat pertama dan kedua, urut seperti di mushaf
 const PS=[[93,112],[97,108],[99,112],[103,108],[105,106],[107,108],[109,112],[110,112],[111,112],[113,114],[97,112],[108,112],[103,110],[106,111]];
 export const surahUntuk=(b,r)=>r>2?0:PS[Math.abs(b|0)%PS.length][r-1];
