@@ -1,9 +1,9 @@
 // Kebun sawit di luar kampung, di ujung terusan Jalan Utama: pohon dewasa berbaris segitiga, jalan panen, tumpukan tandan, pos kebun, dan parit.
-import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=b1835528';
-import {PELEPAH,sawitTuaG,bibitG} from './nyata.js?v=b1835528';
-import {diSawit,KEBUN,JALUR,jarakKebun} from './denah.js?v=b1835528';
-import {tanahNyata} from './nyata.js?v=b1835528';
-import {kebunT} from './kota.js?v=b1835528';
+import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=9fdf76e0';
+import {PELEPAH,sawitTuaG,bibitG} from './nyata.js?v=9fdf76e0';
+import {diSawit,KEBUN,JALUR,jarakKebun} from './denah.js?v=9fdf76e0';
+import {tanahNyata} from './nyata.js?v=9fdf76e0';
+import {kebunT} from './kota.js?v=9fdf76e0';
 const PI=Math.PI,JX=-150,JZ=-144,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(77);
 const jalan=(x,z,m=0)=>Math.abs(x-JX)<1.9+m||Math.abs(z-JZ)<1.7+m;
 // baris segitiga, 7,4 meter antar pohon

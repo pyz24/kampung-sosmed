@@ -1,5 +1,5 @@
 // Bayangan hemat: benda diam digambar sekali lalu disalin, yang bergerak digambar tiap saat
-import {T} from './alat.js?v=b1835528';
+import {T} from './alat.js?v=9fdf76e0';
 // lapis 1 = benda diam. Kamera utama melihat lapis 0 dan 1
 export const pasangBayang=(R,D,K,M,diam)=>{K.layers.enable(1);const SM=R.shadowMap,asli=SM.render,gl=R.getContext(),W=new T.Vector3,Y={mati:!gl.blitFramebuffer,basi:true,hitung:0};let L=[],A=null,cx=1e9,cy=0,cz=0,cu=9;
  const sama=(e,q)=>{const s=q.s;return Math.abs(s[0]-e[12])<.002&&Math.abs(s[1]-e[13])<.002&&Math.abs(s[2]-e[14])<.002&&Math.abs(s[3]-e[0])<.001&&Math.abs(s[4]-e[2])<.001&&Math.abs(s[5]-e[5])<.001};

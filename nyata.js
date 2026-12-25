@@ -1,6 +1,6 @@
 // Tampilan realistis: tanaman bertekstur, tanah dan dinding dengan butiran halus, kaca, air laut, langit berawan, dan gunung.
-import {pantai,PETALAUT} from './denah.js?v=b1835528';
-import {RINGAN,T,Tumpuk,TANAHLIAT,KILAP,tabung,bola} from './alat.js?v=b1835528';
+import {pantai,PETALAUT} from './denah.js?v=9fdf76e0';
+import {RINGAN,T,Tumpuk,TANAHLIAT,KILAP,tabung,bola} from './alat.js?v=9fdf76e0';
 const PI=Math.PI,VQ='?a=a30d110d',J=new URL('./tekstur/',import.meta.url).href,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(41);
 export const U={waktu:{value:0},malam:{value:0},rinci:{value:null},arahSurya:{value:new T.Vector3(0,1,0)},cahL:{value:new T.Color(.7,.75,.8)},cahS:{value:new T.Color(.8,.78,.7)}};
 const abu=new T.DataTexture(new Uint8Array([128,128,128,255]),1,1);abu.needsUpdate=true;U.rinci.value=abu;

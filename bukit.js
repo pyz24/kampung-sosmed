@@ -1,9 +1,9 @@
 // Bukit Kabut: dataran tinggi berundak dengan sawah terasering, kol, wortel, ubi, dan teh. Kabut turun malam sampai pagi.
-import {T,Tumpuk,TANAHLIAT,tabung,kotakB,bola,kapsul,donat} from './alat.js?v=b1835528';
-import {tanahNyata,U,BTANAM,DAUN} from './nyata.js?v=b1835528';
-import {kebunT} from './kota.js?v=b1835528';
-import {dakiT} from './daki.js?v=b1835528';
-import {hijauT,putar,PUTAR} from './denah.js?v=b1835528';
+import {T,Tumpuk,TANAHLIAT,tabung,kotakB,bola,kapsul,donat} from './alat.js?v=9fdf76e0';
+import {tanahNyata,U,BTANAM,DAUN} from './nyata.js?v=9fdf76e0';
+import {kebunT} from './kota.js?v=9fdf76e0';
+import {dakiT} from './daki.js?v=9fdf76e0';
+import {hijauT,putar,PUTAR} from './denah.js?v=9fdf76e0';
 const PI=Math.PI,CX=-27,CZ=-53,AX=23.5,AZ=13.2,JL=-25,K=5,NA=1.25,KP=K*1.12,Z0=-39.7,Z1=-49.7,ATAS=K*NA,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(91),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 const mentah=(x,z)=>(1-Math.hypot((x-CX)/AX,(z-CZ)/AZ)+.045*Math.sin(x*.33+1)+.035*Math.sin(z*.47+x*.21)+.018*Math.sin(x*.93-z*.4))*KP;
 const tepi=()=>1;
