@@ -1,4 +1,4 @@
-import {baca,tulis,entriVideo,utuhkan} from './rata.js?v=29ff7c2c';
+import {baca,tulis,entriVideo,utuhkan} from './rata.js?v=b073012d';
 // Mode video: kamera bergerak sendiri seperti di film, tombol lain disembunyikan, dan hasilnya bisa direkam.
 const GR=[['putar','Putar'],['maju','Maju'],['drone','Drone'],['ikut','Ikut'],['samping','Samping'],['wajah','Wajah'],['bebas','Bebas']],MAKS=60,MAKSS=300,UK=[[2160,'4K',32e6,['avc1.640033','avc1.640034','avc1.4d0033']],[1440,'2K',2e7,['avc1.640032','avc1.640033','avc1.4d0032']],[1080,'HD',12e6,['avc1.640028','avc1.4d0028','avc1.42e028']],[720,'720p',7e6,['avc1.64001f','avc1.4d001f','avc1.42e01f','avc1.42001f']]],hl=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
 export class Sinema{

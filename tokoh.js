@@ -1,8 +1,8 @@
 // Karakter realistis. Bentuk tubuh, baju, dan rambut dari MakeHuman (CC0), diolah ulang; kain, sablon, sarung, hoodie, hijab, dan peci dibuat sendiri.
-import{SENDI,DUDUK}from'./pose.js?v=29ff7c2c';
-import {T,RINGAN,lepasKanvas} from './alat.js?v=29ff7c2c';
-import {Ponsel} from './ponsel.js?v=29ff7c2c';
-import {poseAksi} from './aksi.js?v=29ff7c2c';
+import{SENDI,DUDUK}from'./pose.js?v=b073012d';
+import {T,RINGAN,lepasKanvas} from './alat.js?v=b073012d';
+import {Ponsel} from './ponsel.js?v=b073012d';
+import {poseAksi} from './aksi.js?v=b073012d';
 const PI=Math.PI,JALUR=new URL('./orang/',import.meta.url).href,VQ='?a=a30d110d';
 // data padat (.kps): gzip, selisih antar titik, dipisah per bita. HP lama yang belum bisa membukanya memakai .bin
 const buka=async(n,lapor,kira=7e5)=>{const padat=typeof DecompressionStream!=='undefined',r=await fetch(JALUR+n+(padat?'.kps':'.bin')+VQ);if(!r.ok)throw new Error(n);let b;if(lapor&&r.body?.getReader){const g=r.body.getReader(),q=[];let k=0;for(;;){const{done,value}=await g.read();if(done)break;q.push(value);k+=value.length;lapor(Math.min(1,k/(padat?kira:kira*2.2)))}b=await new Blob(q).arrayBuffer()}else b=await r.arrayBuffer();
@@ -115,7 +115,9 @@ export class Tokoh{
     const ds=this.duduk===3,G=ds?this.rokan?['simpuh']:this.jk==='cewe'?['sila']:['sila','lutut']:this.rokan?['condong','santai']:['santai','silang','condong'],gy=!ds&&this.gayaD||ds&&this.gayaL||G[Math.floor(wkt/38+this.fase0*2.7)%G.length],P=DUDUK[this.jk][gy],u=P[1]?Math.max(-.3,Math.min(1.1,-(this.tl??-.08)/.2)):0,lg=!this.pose,h=Math.sin(wkt*1.5+this.fase0*3),l=Math.sin(wkt*.29+this.fase0*5);if(ds)y-=gy==='simpuh'?.02:.03;
     SENDI.forEach((n,i)=>{const a=P[0][i];if(!lg&&(i<5||i>10))return;if(!u)return k(n,a[0],a[1],a[2]);const b=P[1][i];k(n,a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u)});
     if(lg){const q=Q.dada,e=Q.kepala;q[0]+=h*.012;Q.leher[0]-=h*.008;e[0]+=Math.sin(wkt*.6)*.03;e[1]+=l*Math.abs(l)*.34;Q.leher[1]+=l*Math.abs(l)*.12}}
-   if(this.duduk===2)for(const[S,x]of[['L',1],['R',-1]]){k('lenganA'+S,-.88,0,-x*.02);k('lenganB'+S,-.62,0,-x*.12);k('pinggul',-.14)}}
+   if(this.duduk===2)for(const[S,x]of[['L',1],['R',-1]]){k('lenganA'+S,-.88,0,-x*.02);k('lenganB'+S,-.62,0,-x*.12);k('pinggul',-.14)}
+   // di dalam mobil kaki selonjor ke depan supaya tidak menembus lantai
+   if(this.kabin&&this.duduk<3)for(const[S,x]of[['L',1],['R',-1]]){k('paha'+S,-1.42,0,x*.05);k('betis'+S,.42);k('kaki'+S,.12)}}else this.kabin=0;
   // 4 menyetir motor, 5 dibonceng, 6 rebahan, 7 berenang
   if(this.duduk===4||this.duduk===5){const p=this.duduk===4;for(const[S,x]of[['L',1],['R',-1]]){k('paha'+S,p?-1.18:-1.02,0,x*(p?.26:.42));k('betis'+S,p?1.38:1.30);k('kaki'+S,.10);if(p){k('lenganA'+S,-.98,0,x*.20);k('lenganB'+S,-.42,0,-x*.10);k('jari'+S,0,0,-x*.9)}else{k('lenganA'+S,-.62,0,x*.10);k('lenganB'+S,-.95,0,-x*.30)}}k('pinggul',p?.16:.04);k('perut',p?.14:.06);k('dada',.05);k('leher',-.12);k('kepala',-.12)}
   // tangan tepat di setang dan kaki tepat di pijakan, beda untuk tiap jenis motor
