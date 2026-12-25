@@ -1,5 +1,5 @@
 // Ipong 18 Promax: HP rekaan Kampung SOSMED. Modul kamera bulat, lambang S, dan layar depannya dirancang sendiri.
-import {T} from './alat.js?v=a9c77b2b';
+import {T} from './alat.js?v=cfedbc40';
 const PI=Math.PI,P=.0385,L=.080,TB=.0088;let bagian=null,layarT=null;
 const kotak=(w,h,r)=>{const s=new T.Shape,x=-w,y=-h;s.moveTo(x+r,y);s.lineTo(w-r,y);s.quadraticCurveTo(w,y,w,y+r);s.lineTo(w,h-r);s.quadraticCurveTo(w,h,w-r,h);s.lineTo(x+r,h);s.quadraticCurveTo(x,h,x,h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s};
 const datar=(w,h,r)=>{const g=new T.ShapeGeometry(kotak(w,h,r),10),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/w/2+.5,p.getY(i)/h/2+.5);return g};

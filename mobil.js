@@ -1,5 +1,5 @@
 // Mobil: bodi dibentuk dari irisan melintang, lampu, grill, pintu, dan kaca dilukis per model. Semua model dan mereknya rekaan sendiri.
-import {T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=a9c77b2b';
+import {T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=cfedbc40';
 const PI=Math.PI,HL=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},kurva=(P,x)=>{if(x<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(x<=P[i][0]){const a=P[i-1],b=P[i],p=P[i-2]||a,q=P[i+1]||b,t=(x-a[0])/(b[0]-a[0]),m0=(b[1]-p[1])/(b[0]-p[0]||1)*(b[0]-a[0]),m1=(q[1]-a[1])/(q[0]-a[0]||1)*(b[0]-a[0]),t2=t*t,t3=t2*t;return(2*t3-3*t2+1)*a[1]+(t3-2*t2+t)*m0+(-2*t3+3*t2)*b[1]+(t3-t2)*m1}return P[P.length-1][1]};
 // z = 1 di hidung, -1 di buritan. at: tinggi bodi, lb: setengah lebar, bw: bawah, kc: kaki kaca depan, awal atap, akhir atap, kaki kaca belakang
 export const MOBIL=[

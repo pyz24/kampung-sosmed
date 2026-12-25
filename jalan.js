@@ -1,5 +1,5 @@
 // Nama jalan: papan hijau di tiap simpang, tulisan saat masuk jalan baru, dan alamat rumah.
-import * as T from './three.module.min.js?v=a9c77b2b';import {Tumpuk,tabung,bola} from './alat.js?v=a9c77b2b';import {JALUR,jarakGaris} from './denah.js?v=a9c77b2b';
+import * as T from './three.module.min.js?v=cfedbc40';import {Tumpuk,tabung,bola} from './alat.js?v=cfedbc40';import {JALUR,jarakGaris} from './denah.js?v=cfedbc40';
 const PI=Math.PI;
 // alamat rumah: nomor jalan di JALUR, nomor rumah (sama dengan nomor di sertifikat)
 export const ALAMAT={vila:[7,1],rumah1:[7,2],rumah2:[7,3],rumah3:[6,4],rumah5:[6,5],rumah6:[7,6]};
