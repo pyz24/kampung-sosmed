@@ -1,8 +1,8 @@
 // Karakter realistis. Bentuk tubuh, baju, dan rambut dari MakeHuman (CC0), diolah ulang; kain, sablon, sarung, hoodie, hijab, dan peci dibuat sendiri.
-import{SENDI,DUDUK}from'./pose.js?v=ec02d1e7';
-import {T,RINGAN,lepasKanvas} from './alat.js?v=ec02d1e7';
-import {Ponsel} from './ponsel.js?v=ec02d1e7';
-import {poseAksi} from './aksi.js?v=ec02d1e7';
+import{SENDI,DUDUK}from'./pose.js?v=a9c77b2b';
+import {T,RINGAN,lepasKanvas} from './alat.js?v=a9c77b2b';
+import {Ponsel} from './ponsel.js?v=a9c77b2b';
+import {poseAksi} from './aksi.js?v=a9c77b2b';
 const PI=Math.PI,JALUR=new URL('./orang/',import.meta.url).href,VQ='?a=a30d110d';
 // data padat (.kps): gzip, selisih antar titik, dipisah per bita. HP lama yang belum bisa membukanya memakai .bin
 const buka=async(n,lapor,kira=7e5)=>{const padat=typeof DecompressionStream!=='undefined',r=await fetch(JALUR+n+(padat?'.kps':'.bin')+VQ);if(!r.ok)throw new Error(n);let b;if(lapor&&r.body?.getReader){const g=r.body.getReader(),q=[];let k=0;for(;;){const{done,value}=await g.read();if(done)break;q.push(value);k+=value.length;lapor(Math.min(1,k/(padat?kira:kira*2.2)))}b=await new Blob(q).arrayBuffer()}else b=await r.arrayBuffer();

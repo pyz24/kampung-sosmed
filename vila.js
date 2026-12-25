@@ -1,7 +1,7 @@
 // Halaman vila kepala desa: pagar jaring kawat, gerbang geser otomatis, garasi, kebun buah, rumput Jepang, dan sungai kecil yang bermuara ke laut.
-import {T,Tumpuk,bola,kapsul,tabung,donat,kotak,kotakB} from './alat.js?v=ec02d1e7';
-import {U} from './nyata.js?v=ec02d1e7';
-import {putar,PUTAR} from './denah.js?v=ec02d1e7';
+import {T,Tumpuk,bola,kapsul,tabung,donat,kotak,kotakB} from './alat.js?v=a9c77b2b';
+import {U} from './nyata.js?v=a9c77b2b';
+import {putar,PUTAR} from './denah.js?v=a9c77b2b';
 const PI=Math.PI,HT='#17191c',LAMPUW='#fff0b8',rn=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(41);
 export const VILA=[-49.4,21],LOT={x1:-65.4,x2:-26.6,z1:5,z2:34},GB={x:-44.5,w:2.8,z:34};
 // ---- sungai: titik tengah, lalu jarak ke alirannya

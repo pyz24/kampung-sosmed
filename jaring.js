@@ -2,10 +2,10 @@
 // Jalur utamanya server Cloudflare (folder server). Kalau tidak bisa dihubungi, otomatis lewat kampung_dunia di Supabase.
 // Ruang teman (pakai kode) tetap lewat Supabase Realtime karena mic-nya bisa butuh jalur server.
 // Yang dikirim nama karakter, baju, posisi, sapaan, like, dan chat yang sudah disaring.
-import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=ec02d1e7';
-import {saring} from './obrolan.js?v=ec02d1e7';
-import {AKSI} from './aksi.js?v=ec02d1e7';
-import {sahBk,sahVp} from './kunci.js?v=ec02d1e7';
+import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=a9c77b2b';
+import {saring} from './obrolan.js?v=a9c77b2b';
+import {AKSI} from './aksi.js?v=a9c77b2b';
+import {sahBk,sahVp} from './kunci.js?v=a9c77b2b';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
@@ -24,6 +24,8 @@ export const bersih=n=>{const s=rapi(n);return KASAR.test(s.replace(/ /g,''))?'W
 const pilih=(v,L,a)=>L.some(x=>(Array.isArray(x)?x[0]:x)===v)?v:a;
 const gaya=(g,jk)=>{const a=AWAL[jk];g=g&&typeof g==='object'?g:{};const o={kulit:pilih(g.kulit,PILIHAN.kulit,a.kulit),rambut:pilih(rambutBaru(g.rambut),PILIHAN.rambut[jk],a.rambut),baju:pilih(g.baju,PILIHAN.baju[jk],a.baju),celana:pilih(g.celana,PILIHAN.celana[jk],a.celana),sepatu:pilih(g.sepatu,PILIHAN.sepatu,a.sepatu)};for(const w of['wRambut','wBaju','wCelana','wSepatu','wHp','wHijab'])o[w]=pilih(g[w],PILIHAN[w],a[w]);return o};
 const IDW=v=>typeof v==='string'&&/^[a-z0-9]{9}$/.test(v)?v:'',angka=(v,b)=>Number.isFinite(v)?Math.max(-b,Math.min(b,v)):0;
+// lanjutan gerak dari titik, arah laju, dan laju belok (radian per detik) sesudah t detik
+const lanjut=(p,h,t)=>{const v=Math.hypot(h[0],h[1]),y=h[2]||0,a=Math.atan2(h[0],h[1]);return Math.abs(y)<.02||v<.05?[p[0]+h[0]*t,p[1]+h[1]*t]:[p[0]+v/y*(Math.cos(a)-Math.cos(a+y*t)),p[1]+v/y*(Math.sin(a+y*t)-Math.sin(a))]},naikK=s=>s>=10&&s<90||s>=100&&s<116,lingkar=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export class Jaring{
  // k: {profil(), posisi(), masuk(w), keluar(id), baju(w), sapa(w,teks), like(w), status(teks)}
  constructor(k){this.k=k;this.id=acak();this.warga=new Map;this.sembunyi=new Set;this.ruang=1;this.nyala=false;this.ref=1;this.lastLike=new Map;this.kode=''}
@@ -60,7 +62,7 @@ export class Jaring{
  segera(ms){const n=performance.now(),k=Math.max(ms,(this.da||0)+(this.cf?250:Math.max(600,this.warga.size*9))-n);if(this.dw&&this.dw<=n+k)return;this.dw=n+k;clearTimeout(this.dt1);this.dt1=setTimeout(()=>this.tik(),k)}
  pergi(){if(this.cf)return this.cs({q:1});try{this.k.rpc?.('dunia',{p_id:this.id,p_pergi:true},{keepalive:true})?.catch?.(()=>{})}catch{}}
  async tik(){if(!this.nyala)return;clearTimeout(this.dt1);this.dw=0;
-  if(this.cf){const kode=this.kode,L=(this.dk||[]).splice(0,8),h=this.dh&&!kode,pp=this.dp,o={};this.da=performance.now();this.dp=null;this.dh=false;if(!kode&&(pp||h))o.p=pp?{...pp,p:bulat(pp.p)}:{p:bulat(this.k.posisi()),n:this.k.tumpang?.()||undefined};if(h)o.h=this.diri(0);if(L.length)o.k=L;this.cs(o);this.dt1=setTimeout(()=>this.tik(),this.dk?.length?250:40000);return}
+  if(this.cf){const kode=this.kode,L=(this.dk||[]).splice(0,8),h=this.dh&&!kode,pp=this.dp,o={};this.da=performance.now();this.dp=null;this.dh=false;/* yang dikirim posisi saat ini, bukan posisi saat pesannya mulai mengantre */if(pp&&this.kr){const q=this.k.posisi().map(v=>Math.round(v*50)/50),e=this.ak?.h||[0,0],g=Math.hypot(e[0],e[1])<.05?[0,0]:e.map((v,i)=>Math.round(v*(i<2?20:50))/(i<2?20:50));pp.p=q;pp.h=g[0]||g[1]?g:undefined;pp.s=naikK(q[5])?Math.round(this.da):undefined;this.kr={p:q,h:g,t:this.da}}if(!kode&&(pp||h))o.p=pp?{...pp,p:bulat(pp.p)}:{p:bulat(this.k.posisi()),n:this.k.tumpang?.()||undefined};if(h)o.h=this.diri(0);if(L.length)o.k=L;this.cs(o);this.dt1=setTimeout(()=>this.tik(),this.dk?.length?250:40000);return}
   if(this.cw&&!this.dS&&(this.cg||0)<2&&!this.cq){this.cq=1;this.dt1=setTimeout(()=>this.tik(),3000);return}if(this.sibuk){this.lagi=1;return}
   if(!this.k.masuk2?.()){this.k.status('gagal');this.segera(5000);return}if(document.hidden){this.dw=0;this.dt1=setTimeout(()=>this.tik(),4000);if(performance.now()-(this.da||0)<30000&&!this.dk?.length)return}
   this.sibuk=true;const n=this.da=performance.now(),kode=this.kode,L=(this.dk||[]).splice(0,8),h=this.dh&&!kode,jauh=!kode&&(!this.dS||n-(this.dF||-1e9)>5000),pp=this.dp;let ok=false;this.dp=null;this.dh=false;
@@ -82,15 +84,21 @@ export class Jaring{
  // dipanggil tiap frame; hanya mengirim kalau ada orang lain dan memang bergerak, supaya hemat kuota
  // Penerima meneruskan gerak sendiri dari arah dan kecepatan terakhir (h), jadi pesan baru cukup dikirim saat perkiraannya meleset.
  // Makin jauh orang terdekat dan makin ramai ruangnya, makin jarang dikirim
- gerak(paksa){if(!this.siap||!this.warga.size)return;const n=performance.now(),q=this.k.posisi(),A=this.ak??={x:q[0],z:q[1],t:n,h:[0,0]},da=(n-A.t)/1000;
-  if(da>=.12){const x=(q[0]-A.x)/da,z=(q[1]-A.z)/da;A.h=Math.hypot(x,z)>30?[0,0]:[x,z];A.x=q[0];A.z=q[1];A.t=n}
-  const L=this.kr,h=A.h,v=Math.hypot(h[0],h[1]);if(!paksa&&L){const dt=(n-L.t)/1000,m=this.warga.size,sesak=this.cf&&!this.kode?Math.max(0,Math.min(1,(Math.max(m,this.jml||0)-40)/160)):0,lama=RAMAL+sesak;if(dt<(this.kode?Math.max(.25,m*.045):.3+sesak*.5))return;
-   if(q[5]===L.p[5]&&q[6]===L.p[6]&&Math.abs(q[4]-L.p[4])<.25){let d=1e9;if(!this.kode&&!this.cf&&dt<this.jeda*.7)return;for(const w of this.warga.values())if(w.p)d=Math.min(d,Math.hypot(w.p[0]-q[0],w.p[1]-q[1]));
-    const u=Math.min(dt,lama),e=Math.hypot(L.p[0]+L.h[0]*u-q[0],L.p[1]+L.h[1]*u-q[1]),b=Math.max(.35+v*.05,Math.min(4,d*.03))*(1+sesak*.8),diam=v<.05&&(L.h[0]||L.h[1]),putar=Math.abs(Math.sin((q[2]-L.p[2])/2))>.3;
-    if(!diam&&e<b&&!(putar&&v<.05&&d<40)&&!(v>.05&&dt>=lama)&&!(e>.05&&v<.05))return}}
-  const p=q.map(v=>Math.round(v*50)/50),g=v<.05?[0,0]:h.map(v=>Math.round(v*20)/20);this.kr={p,h:g,t:n};this.tg=Date.now();const o={p,h:g[0]||g[1]?g:undefined,n:this.k.tumpang?.()||undefined};if(this.kode)this.kirim({t:'g',...o});else{this.dp=o;this.segera(0)}}
+ gerak(paksa){if(!this.siap||!this.warga.size)return;const n=performance.now(),q=this.k.posisi(),kd=naikK(q[5]),A=this.ak??={x:q[0],z:q[1],r:q[2],t:n,h:[0,0]},da=(n-A.t)/1000;
+  if(da>=.12){const x=(q[0]-A.x)/da,z=(q[1]-A.z)/da;const y=kd?Math.max(-2.5,Math.min(2.5,lingkar(q[2]-(A.r??q[2]))/da)):0;A.h=Math.hypot(x,z)>30?[0,0]:y?[x,z,y]:[x,z];A.x=q[0];A.z=q[1];A.r=q[2];A.t=n}
+  const L=this.kr,h=A.h,v=Math.hypot(h[0],h[1]);if(!paksa&&L){const dt=(n-L.t)/1000,m=this.warga.size,sesak=this.cf&&!this.kode?Math.max(0,Math.min(1,(Math.max(m,this.jml||0)-40)/160)):0,lama=RAMAL+sesak;let bareng=false;if(kd)for(const w of this.warga.values())if(w.n===this.id||w.p&&Math.hypot(w.p[0]-q[0],w.p[1]-q[1])<14){bareng=true;break}if(dt<(bareng?this.cf||this.kode?.2:.3:this.kode?Math.max(.25,m*.045):.3+sesak*.5))return;
+   if(q[5]===L.p[5]&&q[6]===L.p[6]&&Math.abs(q[4]-L.p[4])<.25){let d=1e9;if(!bareng&&!this.kode&&!this.cf&&dt<this.jeda*.7)return;for(const w of this.warga.values())if(w.p)d=Math.min(d,Math.hypot(w.p[0]-q[0],w.p[1]-q[1]));
+    const u=Math.min(dt,lama),F=lanjut(L.p,L.h,u),e=Math.hypot(F[0]-q[0],F[1]-q[1]),b=bareng?.12+v*.012:kd?.3+v*.03:Math.max(.35+v*.05,Math.min(4,d*.03))*(1+sesak*.8),diam=v<.05&&(L.h[0]||L.h[1]),putar=kd?Math.abs(lingkar(q[2]-L.p[2]-(L.h[2]||0)*u))>(bareng?.07:.2):Math.abs(Math.sin((q[2]-L.p[2])/2))>.3;
+    if(!(bareng&&v>.05)&&!diam&&e<b&&!(putar&&(kd||v<.05&&d<40))&&!(v>.05&&dt>=lama)&&!(e>.05&&v<.05))return}}
+  const p=q.map(v=>Math.round(v*50)/50),g=v<.05?[0,0]:h.map(v=>Math.round(v*20)/20);if(v>=.05&&h[2])g[2]=Math.round(h[2]*50)/50;this.kr={p,h:g,t:n};this.tg=Date.now();const o={p,h:g[0]||g[1]?g:undefined,n:this.k.tumpang?.()||undefined,s:kd?Math.round(n):undefined};if(this.kode)this.kirim({t:'g',...o});else{this.dp=o;this.segera(0)}}
+ // jam yang majunya serata gambar, pelan-pelan disamakan dengan jam sebenarnya
+ jamRata(dt){const n=performance.now(),j=(this.jm??n)+dt*1000,e=n-j;this.jm=Math.abs(e)>450?n:j+e*Math.min(1,dt*1.5)}
+ // kendaraan orang lain ditampilkan sekitar setengah detik di belakang, di garis lengkung halus antara titik-titik yang sudah diterima.
+ // Hasil: [x, z, arah, laju x, laju z, laju belok]
+ jalur(w){const B=w.jl;if(!B?.length)return null;const t=(this.jm??performance.now())-480;let i=B.length-1;while(i>0&&B[i].t>t)i--;const a=B[i],b=B[i+1],l=q=>q.h[2]||0;if(!b||t<=a.t){const u=t<=a.t?0:Math.min((t-a.t)/1000,RAMAL+1.4),q=lanjut(a.p,a.h,u),y=l(a)*u,c=Math.cos(y),s=Math.sin(y),lp=u<RAMAL+1.4?1:0;return[q[0],q[1],a.p[2]+y,(a.h[0]*c+a.h[1]*s)*lp,(a.h[1]*c-a.h[0]*s)*lp,l(a)*lp]}
+  const T=(b.t-a.t)/1000,u=(t-a.t)/1000/T,u2=u*u,u3=u2*u,R=[0,0,0,0,0,0];for(let k=0;k<3;k++){const p=a.p[k],q=k===2?p+lingkar(b.p[2]-p):b.p[k],m=(k===2?l(a):a.h[k])*T,n=(k===2?l(b):b.h[k])*T;R[k]=(2*u3-3*u2+1)*p+(u3-2*u2+u)*m+(3*u2-2*u3)*q+(u3-u2)*n;R[k+3]=((6*u2-6*u)*(p-q)+(3*u2-4*u+1)*m+(3*u2-2*u)*n)/T}return R}
  // dipanggil tiap gambar untuk pemain lain
- ramal(w,dt){if(!w.h||!w.p)return;w.ht+=dt;if(w.ht>RAMAL+(this.kode?.5:1.4)){w.h=null;return}w.p[0]+=w.h[0]*dt;w.p[1]+=w.h[1]*dt}
+ ramal(w,dt){if(!w.h||!w.p)return;w.ht+=dt;if(w.ht>RAMAL+(this.kode?.5:1.4)){w.h=null;return}const[x,z]=lanjut(w.p,w.h,dt),y=w.h[2];w.p[0]=x;w.p[1]=z;if(y){const c=Math.cos(y*dt),s=Math.sin(y*dt),a=w.h[0],b=w.h[1];w.h[0]=a*c+b*s;w.h[1]=b*c-a*s;w.p[2]+=y*dt}}
  sapa(i){this.kirim({t:'s',s:i})}
  aksi(a,ke){this.kirim({t:'a',a,ke:ke||undefined})}
  like(id){this.kirim({t:'l',ke:id})}
@@ -101,7 +109,7 @@ export class Jaring{
   let w=this.warga.get(d.i);const pos=Array.isArray(d.p)?[angka(d.p[0],230),angka(d.p[1],230),angka(d.p[2],100),Math.abs(angka(d.p[3],1)),Math.max(-2,angka(d.p[4],25)),Math.max(0,Math.min(199,Math.round(angka(d.p[5],199)))),Math.max(0,Math.round(angka(d.p[6],99)))]:null;
   if(d.t==='hai'){const jk=d.j==='cewe'?'cewe':'cowo',baru=!w;if(baru&&this.warga.size>=(this.kode?7:170))return;const g=gaya(d.g,jk),us=USAHA.filter(u=>Array.isArray(d.us)&&d.us.includes(u)),rm=[...new Set(Array.isArray(d.rm)?d.rm:[])].filter(r=>typeof r==='string'&&/^rumah[1-6]$/.test(r)),tanda=JSON.stringify([jk,g,us,d.nk?.s]);if(baru){w={id:d.i,x:pos?.[0]??0,z:pos?.[1]??18,p:pos};this.warga.set(d.i,w)}w.asli=rapi(d.n);w.nama=this.k.resmi?.(d.i)?w.asli:bersih(d.n);w.lihat=Date.now();if(pos)w.p=pos;const ganti=w.tanda!==tanda;w.jk=jk;w.gaya=g;w.usaha=us;w.rumah=rm;w.bk=sahBk(d.bk);w.nk=typeof d.nk?.s==='string'&&/^[0-9a-f]{12}$/.test(d.nk.s)?d.nk.s:'';w.nn=w.nk?bersih(d.nk.n):'';if(pos){w.n=IDW(d.tp);w.h=null}{const mp=d.mp===1||d.mp===2?d.mp:0;if(mp!==(w.mp||0)){w.mp=mp;if(!baru)this.k.mic?.(w)}}w.vp=sahVp(d.vp);w.tanda=tanda;if(typeof d.k==='string'&&d.k.length<120&&!w.cek){w.cek=1;sahKades(d.k,d.i).then(y=>{if(y&&this.warga.get(d.i)===w){w.kades=true;this.k.kades(w)}})}if(baru)this.k.masuk(w);else if(ganti)this.k.baju(w);if(this.kode&&(d.b||baru)){const n=Date.now();if(n-(w.balas||0)>3000){w.balas=n;setTimeout(()=>this.hai(0),Math.random()*500)}}return}
   if(!w){if(this.kode&&d.t==='g'&&Date.now()-(this.tanya||0)>2500){this.tanya=Date.now();this.hai(1)}return}w.lihat=Date.now();
-  if(d.t==='g'&&pos){w.p=pos;w.n=IDW(d.n);w.h=Array.isArray(d.h)?[angka(d.h[0],30),angka(d.h[1],30)]:null;w.ht=0;if(d.u>0)this.ramal(w,Math.min(d.u,RAMAL))}
+  if(d.t==='g'&&pos){w.p=pos;w.n=IDW(d.n);w.h=Array.isArray(d.h)?[angka(d.h[0],30),angka(d.h[1],30),angka(d.h[2],3)]:null;w.ht=0;if(naikK(pos[5])){const k=performance.now(),S=Number.isSafeInteger(d.s)?d.s:0;let t=k-(d.u>0?d.u*1000:0);if(S){const o=t-S;w.jd=w.jd===undefined||Math.abs(o-w.jd)>3000||o<w.jd?o:w.jd+(o-w.jd)*.03;t=S+w.jd}const B=w.jl??=[];if(B.length&&t<=B[B.length-1].t+20){if(t<B[B.length-1].t-3000)B.length=0;else B.pop()}B.push({t,p:[pos[0],pos[1],pos[2]],h:w.h?[...w.h]:[0,0,0]});if(B.length>12)B.shift()}else w.jl=null;if(d.u>0)this.ramal(w,Math.min(d.u,RAMAL))}
   if(d.t==='mp'&&[0,1,2].includes(d.m)&&Date.now()-(w.tmp||0)>300){w.tmp=Date.now();w.mp=d.m;this.k.mic?.(w)}
   if(d.t==='vd'&&!this.kode&&d.ke===this.id&&(d.a==='tawar'||d.a==='jawab')&&typeof d.d==='string'&&d.d.length<9000&&Date.now()-(w.tvd||0)>800){w.tvd=Date.now();this.k.suaraP?.(w,d)}if(d.t==='bye')this.hapus(d.i);if(d.t==='s'&&SAPAAN[d.s]&&Date.now()-(w.ts||0)>700){w.ts=Date.now();this.k.sapa(w,SAPAAN[d.s])}
   if(d.t==='c'&&this.kode)this.terimaObrol('teman',d);
