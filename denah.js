@@ -1,0 +1,80 @@
+// Denah kampung: letak semua tempat, jalan, garis pantai, sungai, dan bentuk tanahnya. x ke timur, z ke selatan, alun-alun di titik nol.
+const PI=Math.PI,hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+export const IR={x0:-98,x1:128,z0:-102,z1:108};// daerah yang tanahnya digambar rinci
+// ---- garis lengkung halus dari titik-titik, satu titik tiap jarak d
+export const haluskan=(P,d=1)=>{const q=(a,b,c,e,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-e)*t*t+(3*b-a-3*c+e)*t*t*t),L=[];for(let i=0;i<P.length-1;i++){const a=P[i-1]||[2*P[0][0]-P[1][0],2*P[0][1]-P[1][1]],b=P[i],c=P[i+1],e=P[i+2]||[2*c[0]-b[0],2*c[1]-b[1]],n=Math.max(2,Math.round(Math.hypot(c[0]-b[0],c[1]-b[1])/d));for(let k=0;k<n;k++)L.push([q(a[0],b[0],c[0],e[0],k/n),q(a[1],b[1],c[1],e[1],k/n)])}L.push(P[P.length-1]);return L};
+export const jarakGaris=(L,x,z)=>{let d=1e9;for(let i=1;i<L.length;i++){const[a,b]=L[i-1],e=L[i][0]-a,f=L[i][1]-b,u=Math.max(0,Math.min(1,((x-a)*e+(z-b)*f)/(e*e+f*f||1)));d=Math.min(d,Math.hypot(x-a-e*u,z-b-f*u))}return d};
+// ---- pantai di timur dan sungai besar yang bermuara ke laut
+const PT=[[-320,70],[-120,80],[-100,84],[-80,87],[-60,92],[-40,98],[-25,105],[-15,110],[-8,106],[-2,101],[8,101],[22,105],[40,110],[60,115],[72,117.5],[90,120],[120,124],[320,150]];
+export const garisPantai=z=>{let i=0;while(i<PT.length-2&&z>PT[i+1][0])i++;const[a,p]=PT[i],[b,q]=PT[i+1];return p+(q-p)*Math.max(0,Math.min(1,(z-a)/(b-a)))};
+export const SUNGAI=haluskan([[66,-150],[69,-118],[71,-100],[73,-82],[75,-66],[70,-50],[67.5,-37],[69,-25],[77,-15],[89,-9.5],[106,-7.5],[124,-7]],6);
+const lebarS=x=>2.7+3*hal(80,108,x),dS=(x,z)=>x<58||z>4?-99:lebarS(x)-jarakGaris(SUNGAI,x,z),dL=(x,z)=>(x-garisPantai(z))*.95;
+export const dLaut=dL,dSungai=dS,pantai=(x,z)=>Math.max(dL(x,z),dS(x,z));
+export const JEMBATAN={x:67.6,z:-38,w:5.2,d:1.35,t:.34};
+const diJembatan=(x,z)=>Math.abs(x-JEMBATAN.x)<JEMBATAN.w&&Math.abs(z-JEMBATAN.z)<JEMBATAN.d;
+// dorong titik supaya tetap di darat, m meter dari garis air, dan tidak masuk hutan di tepi peta
+export const tahanPantai=(p,m=4)=>{if(p.x<-93)return tahanKebun(p);p.z=Math.max(-97,p.z);if(p.z>102){const q=dekatJejak(p.x,p.z);if(q.d<=q.r)return;if(p.z-102<q.d-q.r)p.z=102;else{const k=q.r/q.d;p.x=q.x+(p.x-q.x)*k;p.z=q.z+(p.z-q.z)*k;return}}if(diJembatan(p.x,p.z)){if(pantai(p.x,p.z)>-2)p.z=Math.max(JEMBATAN.z-.95,Math.min(JEMBATAN.z+.95,p.z));return}for(let i=0;i<4;i++){const s=dS(p.x,p.z)>dL(p.x,p.z),f=s?dS:dL,d=f(p.x,p.z)+(s?1.1:m);if(d<=0){if(dL(p.x,p.z)+m<=0&&dS(p.x,p.z)+1.1<=0)return;continue}const e=.05,gx=(f(p.x+e,p.z)-f(p.x-e,p.z))/(2*e),gz=(f(p.x,p.z+e)-f(p.x,p.z-e))/(2*e),l=Math.hypot(gx,gz)||1;p.x-=gx/l*d;p.z-=gz/l*d}};
+// ---- jalan. p = titik, w = lebar aspal, g = garis tengah
+const bulatkan=(P,r=6)=>{const L=[];P.forEach((b,i)=>{const a=P[(i+P.length-1)%P.length],c=P[(i+1)%P.length],u=v=>{const l=Math.hypot(v[0]-b[0],v[1]-b[1]);return[b[0]+(v[0]-b[0])/l*r,b[1]+(v[1]-b[1])/l*r]},A=u(a),B=u(c);for(let k=0;k<=8;k++){const t=k/8;L.push([(1-t)*(1-t)*A[0]+2*t*(1-t)*b[0]+t*t*B[0],(1-t)*(1-t)*A[1]+2*t*(1-t)*b[1]+t*t*B[1]])}});L.push(L[0]);return L};
+const J=35.5;
+export const JALUR=[
+ {n:'Jalan Raya SOSMED',p:[...haluskan([[-150,-111],[-147,-101.5],[-133,-93],[-112,-77.5],[-88,-53],[-62,-26.5],[-J,0]],2),...haluskan([[-J,0],[-18,17.7],[-2,33.6],[6.5,43.6],[11.4,54],[12.8,66],[8.6,79],[-3,91],[-21,100],[-46,110],[-90,128]],2)],w:5.4,g:1},
+ {n:'Jalan Alun-Alun',p:bulatkan([[-J,0],[0,-J],[J,0],[0,J]]),w:5.2,g:1},
+ {n:'Jalan Mushola',p:haluskan([[0,-J],[3.5,-43],[14,-52.5],[26,-61.5],[36,-69],[43,-73]],2),w:4.6,g:1},
+ {n:'Jalan Perumahan',p:[[J-1,0],[91,0]],w:4.8,g:1},{n:'Jalan Melati',b:'Blok A',p:[[46,0],[46,80]],w:4.6},{n:'Jalan Kenanga',b:'Blok B',p:[[91,0],[91,46.5]],w:4.6},{n:'Jalan Mawar',b:'Blok C',p:[[46,23],[91,23]],w:4.6},{n:'Jalan Anggrek',b:'Blok D',p:[[46,46.5],[106,46.5]],w:4.8}];
+// jalan setapak
+export const SETAPAK=[haluskan([[-54.6,-20],[-57.2,-29],[-57.4,-42],[-57.4,-56]],2),haluskan([[30,-66],[24,-75],[13,-84],[9,-93],[12,-104]],2),haluskan([[52,-45],[58,-40],[62,-38]],2),haluskan([[73,-38],[78,-38]],2),haluskan([[-42,-10],[-52,2],[-62,14],[-67.3,22]],2),[[-67.3,20],[-67.3,64]],[[-86,62.8],[-46,62.8]],haluskan([[-46,62.8],[-40,58],[-33,52]],2),haluskan([[44,62.6],[40,64.4],[34,68],[29,74],[25.5,80],[27.5,87],[33,92],[35,99],[36,110]],2)];
+export const jarakJalan=(x,z)=>{let d=99;for(const j of JALUR)d=Math.min(d,jarakGaris(j.p,x,z)-j.w/2);return d},jarakSetapak=(x,z)=>{let d=99;for(const L of SETAPAK)d=Math.min(d,jarakGaris(L,x,z)-.95);return d};
+// titik tiap jarak s di sepanjang jalan: [x, z, arah]
+export const titikJalan=(P,s,o=0)=>{const L=[];let u=o;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],l=Math.hypot(P[i][0]-a,P[i][1]-b),e=(P[i][0]-a)/l,f=(P[i][1]-b)/l;while(u<l){L.push([a+e*u,b+f*u,Math.atan2(e,f)]);u+=s}u-=l}return L};
+// ---- bagian lama yang diputar setengah lingkaran lalu dipindah: titik baru = c dikurangi titik lama
+export const PUTAR={vila:[43.4,86.5],bukit:[-73,27]};
+export const putar=(k,x,z)=>[PUTAR[k][0]-x,PUTAR[k][1]-z];
+// jalankan f di titik lama, lalu semua yang ditambahkannya dipindah ke titik baru. A: {halangan,...}
+export const pindahkan=(k,A,f)=>{const n={};for(const i in A)n[i]=A[i].length;const r=f();const[cx,cz]=PUTAR[k];for(const i in A)for(let j=n[i];j<A[i].length;j++){const q=A[i][j];if(i==='LAMPU'){q[0]=cx-q[0];q[2]=cz-q[2]}else if(i==='KURSI'){q[0]=cx-q[0];q[1]=cz-q[1];q[2]+=PI}else if(i==='LANTAI'){q[0]=cx-q[0];q[1]=cz-q[1]}else if(i==='TANAM'){q[1]=cx-q[1];q[2]=cz-q[2];q[4]=(q[4]||0)+PI}else if(i==='DEKAT'){q[1]=cx-q[1];q[2]=cz-q[2]}else{q.x=cx-q.x;q.z=cz-q.z;if(i==='TELEVISI'||i==='DAPUR')q.ry+=PI}}return r};
+// ---- bukit hijau
+export const HIJAU={x:28,z:84.5,r:13.6,h:6.4};
+export const hijauT=(x,z)=>{const d=Math.hypot(x-HIJAU.x,(z-HIJAU.z)*.95)/HIJAU.r;if(d>=1)return 0;return HIJAU.h*hal(1,0,d)*(1+.10*Math.sin(x*.55)*Math.cos(z*.47))};
+// ---- kios di alun-alun: empat di sisi barat laut, empat di timur laut. Titik lokal: z ke arah pembeli
+const KU=[-11.4,-4.0,3.4,10.8];
+export const KIOS=[...KU.map(u=>[-13.4+u*.7071,-13.4-u*.7071,PI/4]),...KU.map(u=>[13.4-u*.7071,-13.4-u*.7071,-PI/4]).reverse()];
+export const diKios=(k,x,z)=>{const[X,Z,r]=KIOS[k],c=Math.cos(r),s=Math.sin(r);return[X+x*c+z*s,Z-x*s+z*c]};
+export const KIOSKU={angkringan:1,warung:2,alun:5};// tempat makan di kios nomor berapa
+// ---- letak tempat
+export const TEMPAT={gapura:[12.9,63],taman:[0,0],kantor:[-15,-60.5],balai:[-33,-59],mushola:[48,-81],warung:KIOS[2].slice(0,2),angkringan:KIOS[1].slice(0,2),alun:KIOS[5].slice(0,2),kafe:[47,-40],resto:[47,-53],rumah1:[58,33.4],rumah2:[77,32],rumah3:[58,11.4],rumah5:[77.5,11],rumah6:[57.5,60.6],pos:[42.2,8.6],showroom:[-22.5,33],motor:[-12.6,42.9],bukit:[-46,80],sawit:[-141.3,-134.3],vila:[92.8,65.5],sawah:[-67.3,31],bunga:[-62,-64.5],jagung:[-67.5,53],usaha:[34,37],hijau:[28,84.5]};
+export const RUMAH_ARAH={rumah1:0,rumah2:0,rumah3:0,rumah5:0,rumah6:PI};
+export const LAHAN={kafe:[34,24,PI/2],showroom:[34,37,PI/2],angkringan:[34,50,PI/2]};
+export const LADANG=[[-86,24,-69.4,38],[-65.2,24,-50,38],[-84,46,-51,60.8]],TITIKJAGUNG=[-80,-76,-72,-63,-59,-55].map(x=>[x,61]);
+export const KEBUNBUNGA=[-75,-72.4,-49,-57.2];// petak bunga: x0, z0, x1, z1
+export const MENARA=[83,-38];
+// poligon berpaving dan lahan khusus
+const kotakP=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]],miring=(cx,cz,a,b,c,d,r)=>kotakP(a,b,c,d).map(([x,z])=>[cx+x*Math.cos(r)+z*Math.sin(r),cz-x*Math.sin(r)+z*Math.cos(r)]);
+export const PAVING=[kotakP(-41,-67.5,1.5,-43.5),[[-6,-44],[3,-44],[5,-39],[2,-35],[-2,-35]],kotakP(38,-90,62,-70),kotakP(29,-60,54.5,-33.5),miring(-22.5,33,-9,-8.9,22.5,18,-PI/4),miring(-22.5,33,21,-9,26,18,-PI/4),kotakP(54.5,16,61.5,21),kotakP(74,16,81,21)];
+export const CADANGAN=[[41.6,14.5],[41.6,60.5],[22.5,60.5],[17.6,49],[15.6,38]];
+export const dalam=(P,x,z)=>{let k=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[c,d]=P[j];if(b>z!==d>z&&x<(c-a)*(z-b)/(d-b)+a)k=!k}return k};
+// ---- kebun sawit di luar kampung, jauh di barat laut, dicapai lewat terusan Jalan Utama
+export const KEBUN={x0:-216,z0:-210,x1:-95.5,z1:-36,A:[-186,-182,-114,-112]};
+export const diSawit=(x,z,m=0)=>x>KEBUN.A[0]+m&&x<KEBUN.A[2]-m&&z>KEBUN.A[1]+m&&z<KEBUN.A[3]-m;
+const JK=JALUR[0].p.filter(q=>q[0]<-84);
+const dekatJK=(x,z)=>{let b=null;for(let i=1;i<JK.length;i++){const[a,c]=JK[i-1],e=JK[i][0]-a,f=JK[i][1]-c,u=Math.max(0,Math.min(1,((x-a)*e+(z-c)*f)/(e*e+f*f||1))),X=a+e*u,Z=c+f*u,d=Math.hypot(x-X,z-Z);if(!b||d<b.d)b={d,x:X,z:Z}}return b};
+// jarak ke tanah datar kebun dan jalannya: nol atau minus berarti datar
+export const jarakKebun=(x,z)=>{const[a,b,c,e]=KEBUN.A;return Math.min(Math.hypot(Math.max(a-x,x-c,0),Math.max(b-z,z-e,0))-4,dekatJK(x,z).d-7.5)};
+const LK=4.9,tahanKebun=p=>{if(diSawit(p.x,p.z))return;const q=dekatJK(p.x,p.z);if(q.d<=LK)return;const[a,b,c,e]=KEBUN.A,k=LK/q.d,P=[[q.x+(p.x-q.x)*k,q.z+(p.z-q.z)*k],[Math.max(a,Math.min(c,p.x)),Math.max(b,Math.min(e,p.z))],[-93,Math.max(-97,Math.min(102,p.z))]];let m=1e9,h;for(const v of P){const d=Math.hypot(v[0]-p.x,v[1]-p.z);if(d<m){m=d;h=v}}p.x=h[0];p.z=h[1]};
+export const diAlun=(x,z,m=0)=>Math.abs(x)+Math.abs(z)<30.2+m;
+// ---- pemetaan jarak pantai untuk gambar laut
+export const PETALAUT={x0:40,z0:-150,w:130,d:300,n:256};
+JALUR[1].d=JALUR[1].p.slice(0,-1);
+// showroom menghadap Jalan Utama
+export const ARAHSR=PI*.75,diShowroom=(i,x,z)=>{const c=Math.cos(ARAHSR),s=Math.sin(ARAHSR);return[TEMPAT[i][0]+x*c+z*s,TEMPAT[i][1]-x*s+z*c]};
+// sawah berundak melengkung: pusat, jari-jari, jumlah undakan
+export const UNDAK=[[-78,3,14,16.5,6],[-83,84,10,13,5],[-28,70.5,10,7,4],[-10.5,78.5,8,7,4]];
+export const tepiUndak=(U,i,a)=>{const[cx,cz,rx,rz,n]=U,s=(1-i/n)*(1+.10*Math.sin(2*a+cx)+.07*Math.sin(3*a+cz)+.04*Math.sin(5*a+cx*.3));return[cx+Math.cos(a)*rx*s,cz+Math.sin(a)*rz*s]};
+export const diUndak=(x,z,m=0)=>UNDAK.some(U=>Math.hypot((x-U[0])/(U[2]*1.16+m),(z-U[1])/(U[3]*1.16+m))<1);
+// ---- jalur pendakian: dari kaki bukit hijau, naik turun, sampai puncak
+export const DAKI={x0:-10,z0:105,x1:98,z1:207};
+export const JEJAK=haluskan([[35,97],[36,108],[33,116],[24.5,121],[17,126],[18.5,134],[29,137.5],[43,135.5],[56,138.5],[67,146],[63.5,154.5],[53,154],[42,152],[33,157.5],[31.5,166.5],[37.5,173],[45,172]],1);
+const dkJ=(x,z)=>{let k=0,m=1e9;JEJAK.forEach((q,i)=>{const d=(q[0]-x)**2+(q[1]-z)**2;if(d<m){m=d;k=i}});return k};
+// [urutan titik, letak, jari-jari pelataran, arah pandang yang dibersihkan dari pohon]
+export const POSDAKI=[[17,126,4.2,[[0,-1,34]]],[67,146,4.4,[[1,0,34]]],[45,172,5.4,[[0,-1,60],[0,1,40]]]].map(([x,z,r,b])=>[dkJ(x,z),[x,z],r,b]);
+export const JEMBATANDAKI=[dkJ(31,137.3),dkJ(41,135.9)];
+export const dekatJejak=(x,z)=>{let m=1e9,k=0;for(let i=0;i<JEJAK.length;i+=4){const q=JEJAK[i],d=(q[0]-x)*(q[0]-x)+(q[1]-z)*(q[1]-z);if(d<m){m=d;k=i}}let b=null;for(let i=Math.max(1,k-4);i<=Math.min(JEJAK.length-1,k+5);i++){const[a,c]=JEJAK[i-1],e=JEJAK[i][0]-a,f=JEJAK[i][1]-c,u=Math.max(0,Math.min(1,((x-a)*e+(z-c)*f)/(e*e+f*f||1))),X=a+e*u,Z=c+f*u,d=Math.hypot(x-X,z-Z);if(!b||d<b.d)b={d,x:X,z:Z,i:i-1,u}}b.r=b.i>=JEMBATANDAKI[0]&&b.i<JEMBATANDAKI[1]?.62:2.2;for(const[,p,r]of POSDAKI){const d=Math.hypot(b.x-p[0],b.z-p[1]);if(d<r)b.r=Math.max(b.r,Math.min(r,2.2+(r-d)*.75))}return b};
