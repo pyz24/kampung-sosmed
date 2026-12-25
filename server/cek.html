@@ -1,0 +1,4 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Cek server main bareng</title><p id="p">Mengecek…</p><script>
+// mengetuk server tanpa login: server sehat akan menolak dengan kode 4005
+const t=performance.now(),p=document.getElementById('p');let b=0;const w=new WebSocket('wss://kampung-dunia.afiszee.workers.dev/dunia');w.onopen=()=>{b=performance.now()-t;w.send(JSON.stringify({a:'bukan-token',i:'cekcekcek'}))};w.onclose=e=>p.textContent=e.code===4005?`Server hidup. Tersambung ${Math.round(b)} ms, jawaban ${Math.round(performance.now()-t)} ms.`:`Server bermasalah, kode ${e.code}. Game memakai jalur cadangan.`;
+</script></html>

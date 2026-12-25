@@ -2,10 +2,10 @@
 // Jalur utamanya server Cloudflare (folder server). Kalau tidak bisa dihubungi, otomatis lewat kampung_dunia di Supabase.
 // Ruang teman (pakai kode) tetap lewat Supabase Realtime karena mic-nya bisa butuh jalur server.
 // Yang dikirim nama karakter, baju, posisi, sapaan, like, dan chat yang sudah disaring.
-import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=587d9555';
-import {saring} from './obrolan.js?v=587d9555';
-import {AKSI} from './aksi.js?v=587d9555';
-import {sahBk,sahVp} from './kunci.js?v=587d9555';
+import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=a3930bec';
+import {saring} from './obrolan.js?v=a3930bec';
+import {AKSI} from './aksi.js?v=a3930bec';
+import {sahBk,sahVp} from './kunci.js?v=a3930bec';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
@@ -16,7 +16,7 @@ export const SAPAAN=['Halo!','Salam kenal','Ayo ke warung','Ayo ke taman','Bajum
 const NA=AKSI.length;
 export const USAHA=['kafe','angkringan','showroom'];
 // posisi orang berjalan cukup teliti 10 cm, yang duduk 2 cm. Angkanya jadi pendek dan hemat kuota
-const bulat=q=>q.map((v,i)=>{const k=q[5]||i===2?50:10;return Math.round(v*k)/k}),RAMAL=1.6,DUNIA='dunia',AWAN='',PEC=[5000,10000,20000,50000,100000],acak=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+const bulat=q=>q.map((v,i)=>{const k=q[5]||i===2?50:10;return Math.round(v*k)/k}),RAMAL=1.6,DUNIA='dunia',AWAN='wss://kampung-dunia.afiszee.workers.dev/dunia',PEC=[5000,10000,20000,50000,100000],acak=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
 // nama: huruf dan spasi saja, supaya nomor telepon dan alamat web tidak bisa dititipkan
 const KASAR=/anj(i|e)ng|bangsat|kontol|memek|ngentot|jancok|babi|tolol|goblok|fuck|bitch|kades|kepaladesa|admin|noorpyz/i;
 export const rapi=n=>String(n??'').normalize('NFC').replace(/[^\p{L} ]/gu,'').replace(/\s+/g,' ').trim().slice(0,16)||'Warga';
