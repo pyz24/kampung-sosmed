@@ -1,7 +1,7 @@
 // Ruang ganti: pilih baju seperti di toko online, karakter berputar di studio foto.
-import {T} from './alat.js?v=b953cf0e';
-import {Tokoh,siapkanOrang,PILIHAN,AWAL,rambutBaru,segarkanKain} from './tokoh.js?v=b953cf0e';
-import {bersih as sopan,rapi} from './jaring.js?v=b953cf0e';
+import {T} from './alat.js?v=b4e06409';
+import {Tokoh,siapkanOrang,PILIHAN,AWAL,rambutBaru,segarkanKain} from './tokoh.js?v=b4e06409';
+import {bersih as sopan,rapi} from './jaring.js?v=b4e06409';
 const TAB=[['rambut','Rambut'],['baju','Atasan'],['celana','Bawahan'],['sepatu','Alas kaki'],['kulit','Kulit'],['hp','HP']],WN={kulit:'kulit',rambut:'wRambut',baju:'wBaju',celana:'wCelana',sepatu:'wSepatu',hp:'wHp'},FOK={rambut:[1.5,1.75],kulit:[1.42,2.1],baju:[1.18,2.9],celana:[.62,3.3],sepatu:[.16,2.1],hp:[1.36,2.3],semua:[.88,5.2]};
 const JW={rambut:'Warna rambut',baju:'Warna',celana:'Warna',sepatu:'Warna',kulit:'Warna kulit',hp:'Warna Ipong 18 Promax'},V=new URL(import.meta.url).search;
 export const lengkapi=g=>{const o={cowo:{...AWAL.cowo,...g?.cowo},cewe:{...AWAL.cewe,...g?.cewe}};for(const k in o)o[k].rambut=rambutBaru(o[k].rambut);return o};

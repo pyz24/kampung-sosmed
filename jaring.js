@@ -2,10 +2,10 @@
 // Jalur utamanya server Cloudflare (folder server). Kalau tidak bisa dihubungi, otomatis lewat kampung_dunia di Supabase.
 // Ruang teman (pakai kode) tetap lewat Supabase Realtime karena mic-nya bisa butuh jalur server.
 // Yang dikirim nama karakter, baju, posisi, sapaan, like, dan chat yang sudah disaring.
-import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=b953cf0e';
-import {saring} from './obrolan.js?v=b953cf0e';
-import {AKSI} from './aksi.js?v=b953cf0e';
-import {sahBk,sahVp} from './kunci.js?v=b953cf0e';
+import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=b4e06409';
+import {saring} from './obrolan.js?v=b4e06409';
+import {AKSI} from './aksi.js?v=b4e06409';
+import {sahBk,sahVp} from './kunci.js?v=b4e06409';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
