@@ -1,7 +1,7 @@
 // Orang ronda di pos: dua orang duduk lesehan sambil ngopi, satu lagi berkeliling Blok A kalau malam.
-import {tabung,bola,T} from './alat.js?v=69e23bdd';
-import {Tokoh} from './tokoh.js?v=69e23bdd';
-import {TEMPAT} from './denah.js?v=69e23bdd';
+import {tabung,bola,T} from './alat.js?v=83eb02bf';
+import {Tokoh} from './tokoh.js?v=83eb02bf';
+import {TEMPAT} from './denah.js?v=83eb02bf';
 const PI=Math.PI,[X,Z]=TEMPAT.pos,LT=.83,SR={celana:'bawah',sepatu:'sandal',wSepatu:'#22252e'};
 // letak di pos: [x, z, arah hadap]
 const ORANG=[['Pak Darto',[X+.15,Z-1.05],-PI/2+.55,{kulit:'#c98d62',rambut:'peci',wRambut:'#1f1512',baju:'jaket',wBaju:'#22252e',...SR,wCelana:'#7a1e35'}],['Mas Joko',[X+.55,Z+1.15],-PI/2-.55,{rambut:'cepak',baju:'kemeja',wBaju:'#d7261e',...SR,wCelana:'#2b3552'}],['Kang Udin',[X-3.1,Z+2.5],-PI/2,{kulit:'#e9b48a',rambut:'peci',wRambut:'#3b4fa8',baju:'jaket',wBaju:'#39b7a5',celana:'chino',wCelana:'#22252e',sepatu:'sandal',wSepatu:'#8a5429'}]];

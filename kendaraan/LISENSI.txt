@@ -1,0 +1,9 @@
+Model kendaraan di folder ini berasal dari model 3D berlisensi terbuka, lalu diolah untuk Kampung SOSMED (jumlah segitiga diringkas, bahan disederhanakan, logo merek dilepas, plat dan bagian tambahan dibuat sendiri).
+
+sport : "Car Concept" oleh Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, dari Khronos glTF Sample Assets.
+        https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+        Lisensi CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+mpv, matik, maxi, bebek : "Luxury MPV", "Maxi scooter, elegant", "Maxi scooter, sport", "Underbone motorcycle" oleh PandhuWibowo, dari Asia 3D Assets.
+        https://github.com/PandhuWibowo/asia-3d-assets
+        Lisensi CC BY 4.0, https://creativecommons.org/licenses/by/4.0/

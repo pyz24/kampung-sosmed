@@ -1,12 +1,14 @@
 // Motor: matik, bebek, naked, sport, dan klasik. Semua model dan mereknya rekaan sendiri. Menghadap +z
-import {T,Tumpuk,tabung,donat,kotakB,putar,bola,kapsul} from './alat.js?v=69e23bdd';
+import {T,Tumpuk,tabung,donat,kotakB,putar,bola,kapsul} from './alat.js?v=83eb02bf';
+import {BARUM,rangkaMotor} from './kendaraan.js?v=83eb02bf';
+import {LAMPUM,plat} from './mobil.js?v=83eb02bf';
 const PI=Math.PI;
 export const MOTOR=[
  {n:'Kliwir Matic 125',s:'Matic',h:300000,v:11.5,r:.245,w:1.26},
  {n:'Jago Bebek 110',s:'Bebek',h:250000,v:11,r:.29,w:1.24},
  {n:'Klasik Senja 200',s:'Klasik',h:700000,v:12.5,r:.31,w:1.36},
  {n:'Taring Naked 250',s:'Naked',h:900000,v:16,r:.305,w:1.36},
- {n:'Halilintar R250',s:'Sport',h:1500000,v:19,r:.305,w:1.38}];
+ {n:'Halilintar Maxi 250',s:'Maxi',h:1500000,v:19,r:.305,w:1.38}];
 const CAT=w=>new T.MeshPhysicalMaterial({color:w,roughness:.3,metalness:.35,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.5}),LG=new T.MeshStandardMaterial({vertexColors:true,roughness:.25,metalness:.85,envMapIntensity:1.4}),HT=new T.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:.05}),LAMPU=new T.MeshPhysicalMaterial({color:'#aebac6',emissive:'#fff6e0',emissiveIntensity:.18,roughness:.12,metalness:.6,clearcoat:1}),KUNING=new T.MeshStandardMaterial({color:'#d9780f',emissive:'#ff8a1a',emissiveIntensity:.2,roughness:.25}),STOP=new T.MeshStandardMaterial({color:'#8f0a10',emissive:'#ff1a1a',emissiveIntensity:.45,roughness:.2}),KACA=new T.MeshPhysicalMaterial({color:'#1a2228',transparent:true,opacity:.45,roughness:.04,side:T.DoubleSide,envMapIntensity:2});
 // lempeng dari garis tepi di bidang samping (z, y), ditebalkan ke x dengan tepi membulat
 const lempeng=(P,tebal,b=.018,lengkung=.0)=>{const v=P.map(([z,y])=>new T.Vector2(z,y)),k=new T.SplineCurve([...v,v[0]]),s=new T.Shape(k.getPoints(P.length*7)),g=new T.ExtrudeGeometry(s,{depth:Math.max(.001,tebal-2*b),bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:6});g.translate(0,0,-(tebal-2*b)/2);g.rotateY(-PI/2);if(lengkung){const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setX(i,x*(1-lengkung*((p.getY(i)-.7)**2)*4))}}g.computeVertexNormals();return halus(g)};
@@ -18,7 +20,8 @@ const RD=new Map,rodaM=(jenis,r)=>{const k=jenis+r;if(RD.has(k))return RD.get(k)
  if(jenis==='klasik'||jenis==='bebek')for(let i=0;i<28;i++){const a=i/28*PI*2;p.isi(tabung(.0022,.0022,ri,5),'#d5d9de',{p:[(i%2?1:-1)*.02,Math.cos(a)*ri/2,Math.sin(a)*ri/2],r:[a,0,(i%2?1:-1)*.13]})}else{const n=jenis==='matik'?5:7,c=jenis==='matik'?'#b9bec6':'#2b2e34';for(let i=0;i<n;i++){const a=i/n*PI*2;p.isi(kotakB(.030,ri,.030,.008),c,{p:[0,Math.cos(a)*ri/2,Math.sin(a)*ri/2],r:[a,0,0]})}}
  p.isi(tabung(r*.48,r*.48,.006,30),'#a7adb5',{p:[.062,0,0],r:[0,0,PI/2]});p.isi(tabung(r*.24,r*.24,.008,24),'#3a3d44',{p:[.063,0,0],r:[0,0,PI/2]});const v=[b.jadi(BAN).geometry,p.jadi(LG).geometry];RD.set(k,v);return v},BAN=new T.MeshStandardMaterial({vertexColors:true,roughness:.9});
 const mesin=(t,z,y,s=1,c='#8d9299')=>{t.isi(gumpal([[-.17,0,.09,.07,3],[-.15,0,.115,.10,3],[.10,0,.115,.105,3],[.15,0,.09,.075,3]],18),c,{p:[0,y,z],s});t.isi(tabung(.085,.085,.05,24),'#6d727a',{p:[.115*s,y,z-.06],r:[0,0,PI/2],s});t.isi(tabung(.07,.07,.05,24),'#6d727a',{p:[-.115*s,y,z+.03],r:[0,0,PI/2],s});for(let i=0;i<7;i++)t.isi(kotakB(.165,.012,.15,.004),'#7d828a',{p:[0,y+.10*s+i*.024*s,z+.10+i*.007],r:[.25,0,0],s});t.isi(kotakB(.13,.08,.13,.02),'#5d6168',{p:[0,y+.29*s,z+.155],r:[.25,0,0],s})};
-export function buatMotor(j,w){const m=MOTOR[j]||MOTOR[0],jn=['matik','bebek','klasik','naked','sport'][j]||'matik',q=new T.Group,g=new T.Group,zb=-m.w/2,zd=m.w/2,r=m.r,c=new Tumpuk,h=new Tumpuk,l=new Tumpuk,cat=CAT(w),tm=(a,M,p,ro)=>{const s=new T.Mesh(a,M);if(p)s.position.set(...p);if(ro)s.rotation.set(...ro);s.castShadow=s.receiveShadow=true;g.add(s);return s};q.add(g);
+export function buatMotor(j,w){const I=BARUM[j];if(!I)return buatLamaM(j,w);const q=rangkaMotor(I,w,LAMPUM,g=>{for(const r of q.userData.roda)r.visible=false;g.add(buatLamaM(j,w))}),[y,z,l]=I.plat,p=new T.Mesh(new T.PlaneGeometry(l,l*.3),new T.MeshStandardMaterial({map:plat(),roughness:.5}));p.position.set(0,y,z-.004);p.rotation.set(-.40,PI,0,'YXZ');q.userData.isi.add(p);return q}
+export function buatLamaM(j,w){const m=MOTOR[j]||MOTOR[0],jn=['matik','bebek','klasik','naked','sport'][j]||'matik',q=new T.Group,g=new T.Group,zb=-m.w/2,zd=m.w/2,r=m.r,c=new Tumpuk,h=new Tumpuk,l=new Tumpuk,cat=CAT(w),tm=(a,M,p,ro)=>{const s=new T.Mesh(a,M);if(p)s.position.set(...p);if(ro)s.rotation.set(...ro);s.castShadow=s.receiveShadow=true;g.add(s);return s};q.add(g);
  // garpu depan dan setang, bisa dibelokkan
  const F=new T.Group,fh=new Tumpuk,fl=new Tumpuk,fc=new Tumpuk,mir=jn==='klasik'?.44:.40,yh={matik:.98,bebek:.97,klasik:1.0,naked:1.0,sport:.90}[jn],zh=zd-(yh-r)*Math.tan(mir);F.position.set(0,yh,zh);g.add(F);const kF=(y,z)=>[y-yh,z-zh],pjg=(yh-.06-r)/Math.cos(mir);
  for(const s of[-1,1]){const x=s*(jn==='matik'||jn==='bebek'?.062:.092);fl.isi(tabung(.017,.017,pjg*.95,14),jn==='sport'?'#c9a13a':'#c9ced6',{p:[x,(r+yh-.06)/2-yh,(zd+zh)/2-zh],r:[-mir,0,0]});fh.isi(tabung(.026,.024,pjg*.46,14),'#26282d',{p:[x,(r*1.75)-yh,zd-(r*.75)*Math.tan(mir)-zh],r:[-mir,0,0]})}
@@ -46,5 +49,5 @@ export function buatMotor(j,w){const m=MOTOR[j]||MOTOR[0],jn=['matik','bebek','k
  const sd=new T.Mesh(tabung(.009,.009,.26,8),new T.MeshStandardMaterial({color:'#17181b',roughness:.5}));sd.position.set(.16,.13,-.05);sd.rotation.z=.62;sd.castShadow=true;g.add(sd);for(const s of[-1,1])h.isi(tabung(.014,.014,.10,10),'#17181b',{p:[s*(step[0]+.02),step[1]-.02,step[2]],r:[0,0,PI/2]});
  g.add(h.jadi(HT),l.jadi(LG));F.add(fh.jadi(HT),fl.jadi(LG));if(fc.p.length){const a=fc.jadi(cat);F.add(a)}
  const[ba,pe]=rodaM(jn,r),rd=(P,x,y,z)=>{const e=new T.Group;for(const[a,M]of[[ba,BAN],[pe,LG]]){const s=new T.Mesh(a,M);s.castShadow=a===ba;e.add(s)}e.position.set(x,y,z);P.add(e);return e},R=[rd(g,0,r,zb),rd(F,0,r-yh,zd-zh)];
- q.userData={roda:R,r,duduk:[jok,dudukZ],motor:jn,F,badan:g,step,setang,standar:sd};return q}
+ q.userData={roda:R,r,duduk:[jok,dudukZ],motor:jn,F,badan:g,step,setang,standar:sd,knalpot:[{matik:[-.17,.32,-.80],bebek:[-.14,.30,-.72],klasik:[-.17,.32,-.90],naked:[-.17,.60,-.80],sport:[-.17,.60,-.80]}[jn]],isi:g};return q}
 const HTm=new T.MeshStandardMaterial({color:'#17181b',roughness:.7}),COK=new T.MeshStandardMaterial({color:'#5b3a24',roughness:.6});

@@ -1,11 +1,11 @@
 // Karakter realistis. Bentuk tubuh, baju, dan rambut dari MakeHuman (CC0), diolah ulang; kain, sablon, sarung, hoodie, hijab, dan peci dibuat sendiri.
-import{SENDI,DUDUK}from'./pose.js?v=69e23bdd';
-import {T,RINGAN,lepasKanvas} from './alat.js?v=69e23bdd';
-import {Ponsel} from './ponsel.js?v=69e23bdd';
-import {poseAksi} from './aksi.js?v=69e23bdd';
-const PI=Math.PI,JALUR=new URL('./orang/',import.meta.url).href,VQ='?a=f11e9f61';
+import{SENDI,DUDUK}from'./pose.js?v=83eb02bf';
+import {T,RINGAN,lepasKanvas} from './alat.js?v=83eb02bf';
+import {Ponsel} from './ponsel.js?v=83eb02bf';
+import {poseAksi} from './aksi.js?v=83eb02bf';
+const PI=Math.PI,JALUR=new URL('./orang/',import.meta.url).href,VQ='?a=de82a363';
 // data padat (.kps): gzip, selisih antar titik, dipisah per bita. HP lama yang belum bisa membukanya memakai .bin
-const buka=async(n,lapor,kira=7e5)=>{const padat=typeof DecompressionStream!=='undefined',r=await fetch(JALUR+n+(padat?'.kps':'.bin')+VQ);if(!r.ok)throw new Error(n);let b;if(lapor&&r.body?.getReader){const g=r.body.getReader(),q=[];let k=0;for(;;){const{done,value}=await g.read();if(done)break;q.push(value);k+=value.length;lapor(Math.min(1,k/(padat?kira:kira*2.2)))}b=await new Blob(q).arrayBuffer()}else b=await r.arrayBuffer();
+export const buka=async(n,lapor,kira=7e5)=>{const padat=typeof DecompressionStream!=='undefined',r=await fetch(JALUR+n+(padat?'.kps':'.bin')+VQ);if(!r.ok)throw new Error(n);let b;if(lapor&&r.body?.getReader){const g=r.body.getReader(),q=[];let k=0;for(;;){const{done,value}=await g.read();if(done)break;q.push(value);k+=value.length;lapor(Math.min(1,k/(padat?kira:kira*2.2)))}b=await new Blob(q).arrayBuffer()}else b=await r.arrayBuffer();
  if(!padat){const k=new Uint32Array(b,0,1)[0];return{h:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,k))),b,o:4+k}}
  b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();const k=new Uint32Array(b,0,1)[0],{h,s,t}=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,k))),D=new Uint8Array(b,4+k),O=new ArrayBuffer(t);let p=0;for(const[o,n,c,w]of s){const L=n*c,X=w===2?new Uint16Array(O,o,L):new Uint8Array(O,o,L);for(let j=0;j<c;j++){let a=0,q=p+j*n;for(let i=0;i<n;i++,q++){const z=w===2?D[q]|D[q+L]<<8:D[q];a+=z&1?-(z+1>>1):z>>1;X[i*c+j]=a}}p+=L*w}return{h,b:O,o:0}};
 export const PILIHAN={
@@ -73,7 +73,7 @@ const GAYA_R=Object.fromEntries('mukena '.concat('low_taper crop tengah ikal mul
 // letak HP di telapak kanan dan sikap tangannya
 export const GENGGAM={p:[.0659,-.1219,.0346],r:[3.0828,1.0348,-.2630],a:[-.42,0,.2],b:[-1.62,-.65,.42],t:[.1,-1.1,0],j:[0,0,-.1]};
 // sudut badan, lengan, dan kaki saat naik motor, dihitung dari letak setang dan pijakan
-const NAIK={matik:{cowo:[[0.01,0.03,0.02],[0.12,0.08,-0.51,-1.15,0.15],[-1.21,-0.04,1.56]],cewe:[[0.02,0.05,0.03],[-0.09,-0.04,-0.2,-0.99,-0.17],[-1.17,-0.09,1.41]]},bebek:{cowo:[[0.04,0.07,0.04],[0.12,0.07,-0.2,-1.3,-0.14],[-0.99,-0.09,1.58]],cewe:[[0.04,0.07,0.04],[-0.04,0.08,-0.3,-1.03,-0.19],[-0.92,-0.13,1.4]]},klasik:{cowo:[[0.08,0.1,0.05],[-0.52,0.05,-0.29,-0.91,0.06],[-1.27,-0.15,1.61]],cewe:[[0.08,0.1,0.05],[-0.77,0.04,-0.25,-0.52,-0.09],[-1.22,-0.19,1.46]]},naked:{cowo:[[0.16,0.18,0.08],[-0.47,-0.04,-0.26,-1.12,0.06],[-1.07,-0.12,1.81]],cewe:[[0.17,0.19,0.09],[-0.64,0.03,-0.28,-0.89,-0.12],[-1.04,-0.18,1.66]]},sport:{cowo:[[0.31,0.35,0.15],[-1.08,0.04,-0.01,-0.67,-0.23],[-1.24,-0.12,1.83]],cewe:[[0.37,0.42,0.19],[-1.29,0,-0.22,-0.65,-0.11],[-1.28,-0.19,1.71]]}};
+const NAIK={skuter:{cowo:[[.05,.07,.04],[-.14,-.02,-.54,-1.01,.3],[-1.14,.06,1.57]],cewe:[[.05,.07,.04],[-.42,-.02,-.18,-.6,-.19],[-1.08,.02,1.42]]},kuda:{cowo:[[.05,.08,.04],[-.21,-.27,-.07,-1.02,.09],[-1.08,-.06,1.14]],cewe:[[.05,.08,.04],[-.43,.13,-.31,-.54,-.1],[-.97,-.09,.92]]},matik:{cowo:[[0.01,0.03,0.02],[0.12,0.08,-0.51,-1.15,0.15],[-1.21,-0.04,1.56]],cewe:[[0.02,0.05,0.03],[-0.09,-0.04,-0.2,-0.99,-0.17],[-1.17,-0.09,1.41]]},bebek:{cowo:[[0.04,0.07,0.04],[0.12,0.07,-0.2,-1.3,-0.14],[-0.99,-0.09,1.58]],cewe:[[0.04,0.07,0.04],[-0.04,0.08,-0.3,-1.03,-0.19],[-0.92,-0.13,1.4]]},klasik:{cowo:[[0.08,0.1,0.05],[-0.52,0.05,-0.29,-0.91,0.06],[-1.27,-0.15,1.61]],cewe:[[0.08,0.1,0.05],[-0.77,0.04,-0.25,-0.52,-0.09],[-1.22,-0.19,1.46]]},naked:{cowo:[[0.16,0.18,0.08],[-0.47,-0.04,-0.26,-1.12,0.06],[-1.07,-0.12,1.81]],cewe:[[0.17,0.19,0.09],[-0.64,0.03,-0.28,-0.89,-0.12],[-1.04,-0.18,1.66]]},sport:{cowo:[[0.31,0.35,0.15],[-1.08,0.04,-0.01,-0.67,-0.23],[-1.24,-0.12,1.83]],cewe:[[0.37,0.42,0.19],[-1.29,0,-0.22,-0.65,-0.11],[-1.28,-0.19,1.71]]}};
 
 // ---- cara jalan: telapak yang menapak dikunci di tanah, lalu sudut paha, lutut, dan mata kaki dihitung dari letaknya
 const TAU=PI*2,{sin,cos,min,max,abs,hypot,atan2,acos}=Math,jep=(x,a,b)=>x<a?a:x>b?b:x,lm=x=>{x=jep(x,0,1);return x*x*(3-2*x)};
@@ -82,11 +82,12 @@ const UKUR={},ukur=jk=>UKUR[jk]||(UKUR[jk]=(()=>{const J=Object.fromEntries(H.tu
 const TPK=[0,0,0],tumpu=(p,G,ha)=>{const f=p<.18?-G.fs*(1-p/.18)**1.5:p>G.nk?G.fe*((p-G.nk)/(1-G.nk))**1.6:0,z=G.T*(G.cf-p),s=sin(f),c=cos(f),L=f>0?.165:-.05;TPK[0]=z+L+ha*s-L*c;TPK[1]=ha*c+L*s;TPK[2]=f;return TPK};
 const ayunK=(u,G,ha)=>{if(u<G.d)return tumpu(u/G.d,G,ha);const s=(u-G.d)/(1-G.d);tumpu(1,G,ha);const z0=TPK[0],y0=TPK[1],f0=TPK[2];tumpu(0,G,ha);const z1=TPK[0],y1=TPK[1],m=-G.T*.55,s2=s*s,s3=s2*s;TPK[0]=(2*s3-3*s2+1)*z0+(s3-2*s2+s)*m+(3*s2-2*s3)*z1+(s3-s2)*m;TPK[1]=y0+(y1-y0)*lm(s*1.25)+G.H*sin(PI*s**.82);TPK[2]=f0*(1-lm(s/.62))-G.fs*lm((s-.55)/.45);return TPK};
 // ---- kendaraan: miring saat belok, mengangguk saat rem dan gas. Dibaca dari perpindahannya, jadi sama untuk semua orang
-export const ayun=(m,dt)=>{const ud=m.userData,p=m.position,h=m.rotation.y,i=max(dt,.004),d=ud.dn||(ud.dn={x:p.x,z:p.z,h,v:0,a:0,w:0,p:0,q:0,s:0,j:0,r:0}),dx=p.x-d.x,dz=p.z-d.z,j=hypot(dx,dz),dh=atan2(sin(h-d.h),cos(h-d.h));
+let EFEK=null;export const pasangEfek=f=>EFEK=f;
+export const ayun=(m,dt)=>{ayun0(m,dt);EFEK?.(m,dt)};const ayun0=(m,dt)=>{const ud=m.userData,p=m.position,h=m.rotation.y,i=max(dt,.004),d=ud.dn||(ud.dn={x:p.x,z:p.z,h,v:0,a:0,w:0,p:0,q:0,s:0,j:0,r:0}),dx=p.x-d.x,dz=p.z-d.z,j=hypot(dx,dz),dh=atan2(sin(h-d.h),cos(h-d.h));
  if(j<3){const s=dx*sin(h)+dz*cos(h),v0=d.v;d.v+=(s/i-d.v)*min(1,dt*12);d.a+=(jep((d.v-v0)/i,-14,14)-d.a)*min(1,dt*7);d.w+=(jep(dh/i,-3,3)-d.w)*min(1,dt*9);d.j+=abs(s)}else d.v=d.a=d.w=0;d.x=p.x;d.z=p.z;d.h=h;
  d.s+=((abs(d.v)<.7?1:0)-d.s)*min(1,dt*(abs(d.v)<.7?4:9));const mt=ud.motor,t=jep(-d.a*(mt?.0040:.0032),-.022,.026);for(let n=0,e=min(dt,.05)/2;n<2;n++){d.q+=((t-d.p)*110-d.q*11)*e;d.p+=d.q*e}
  if(mt){const g=ud.badan,F=ud.F.rotation;g.rotation.z+=(-jep(d.w*abs(d.v)*.055,-.5,.5)-.05*d.s-g.rotation.z)*min(1,dt*6);g.rotation.x=d.p;g.position.y=.004*sin(d.j*3.1)*min(1,abs(d.v)/3);F.y+=(jep(d.w*.35/(1+abs(d.v)*.12),-.45,.45)-F.y)*min(1,dt*8)}
- else{const g=ud.roda[0].parent;d.r+=(jep(d.w*d.v*.006,-.034,.034)-d.r)*min(1,dt*5);g.rotation.z=d.r;g.rotation.x=d.p;for(const w of ud.roda){const y=w.userData.y0??(w.userData.y0=w.position.y);w.position.y=y-w.position.x*d.r+w.position.z*d.p}}};
+ else{const g=ud.roda[0].parent;d.r+=(jep(d.w*d.v*.006,-.034,.034)-d.r)*min(1,dt*5);g.rotation.z=d.r;g.rotation.x=d.p;for(const w of ud.roda){const y=w.userData.y0??(w.userData.y0=w.position.y);w.position.y=y-w.position.x*d.r+w.position.z*d.p}if(ud.depan){const L=ud.L*.62,v=abs(d.v),t=v<.6?0:jep(Math.atan(L*d.w/max(v,2.2)*Math.sign(d.v||1)),-.55,.55);d.st=(d.st||0)+(t-(d.st||0))*min(1,dt*9);for(const w of ud.depan)w.rotation.y=d.st}}};
 const BAWAH={pahaL:1,pahaR:1,betisL:1,betisR:1,kakiL:1,kakiR:1,pinggul:1};
 // kilap rambut: cahaya memantul sepanjang helai, jadi terlihat pita terang yang bergeser saat kepala bergerak. Satu pantulan putih tipis, satu lagi berwarna rambut
 const kilapRambut=q=>{q.fragmentShader=q.fragmentShader.replace('#include <opaque_fragment>',`{vec3 at=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),V=normalize(vViewPosition),nn=normal;float hl=diffuseColor.a>0.?texture2D(map,vMapUv).r:.6;vec3 tg=at-nn*dot(at,nn);tg=normalize(tg+nn*(hl-.62)*.9+vec3(1e-4));vec3 ls=vec3(0.),ld=at;

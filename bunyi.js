@@ -67,6 +67,7 @@ export class Bunyi{
    case'cebur':s('lowpass',2600,380,.75,.42);s('bandpass',1300,3200,.5,.18,{tunda:.06});for(let i=0;i<9;i++)b(260+acak()*300,700+acak()*700,.08,.05,{tunda:.15+acak()*.6});break;
    case'starter':for(let i=0;i<4;i++)b(70,95,.10,.16,{tipe:'sawtooth',saring:700,tunda:i*.10});break;
    case'rem':s('bandpass',2600,1500,.42,.16);b(1900,1300,.34,.05,{tipe:'sawtooth',saring:2600});break;
+   case'nos':s('highpass',900,5200,.55,.20);s('lowpass',1700,240,1.5,.26,{tunda:.05});b(90,210,1.1,.12,{tipe:'sawtooth',saring:900,naik:.12});break;
    case'atap':b(150,210,2.2,.10,{tipe:'sawtooth',saring:600,naik:.2});break;
    case'peluk':s('lowpass',700,400,.5,.10);break;
    case'klakson':b(392,392,.42,.12,{tipe:'square',saring:1500});b(494,494,.42,.12,{tipe:'square',saring:1500});break;

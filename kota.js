@@ -1,11 +1,10 @@
 // Bangunan dan alam kampung menurut denah: gambar tanah, lereng pantai, perbukitan jauh, balai desa, mushola, kios, lahan perumahan, dan hutan tepi.
-import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB,putar,kapsul,DEKAT,GANDA} from './alat.js?v=69e23bdd';
-import {U,tanahNyata,DAUNJ,PELEPAHJ,pohonJ,kelapaJ,tajukJ} from './nyata.js?v=69e23bdd';
-import {bahan,jadiU} from './istana.js?v=69e23bdd';
-import {genteng,atapG} from './rumah.js?v=69e23bdd';
-import {buatMobil} from './mobil.js?v=69e23bdd';
-import {buatMotor} from './motor.js?v=69e23bdd';
-import {IR,JALUR,SETAPAK,PAVING,CADANGAN,LADANG,KEBUNBUNGA,HIJAU,hijauT,dLaut,dSungai,pantai,garisPantai,dalam,diAlun,diSawit,jarakJalan,jarakSetapak,titikJalan,PUTAR,JEMBATAN,TEMPAT,LAHAN,KIOS,diKios,SUNGAI,UNDAK,tepiUndak,diUndak} from './denah.js?v=69e23bdd';
+import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB,putar,kapsul,DEKAT,GANDA} from './alat.js?v=83eb02bf';
+import {U,tanahNyata,DAUNJ,PELEPAHJ,pohonJ,kelapaJ,tajukJ} from './nyata.js?v=83eb02bf';
+import {bahan,jadiU} from './istana.js?v=83eb02bf';
+import {genteng,atapG} from './rumah.js?v=83eb02bf';
+import {muatK,datar,BARU,BARUM} from './kendaraan.js?v=83eb02bf';
+import {IR,JALUR,SETAPAK,PAVING,CADANGAN,LADANG,KEBUNBUNGA,HIJAU,hijauT,dLaut,dSungai,pantai,garisPantai,dalam,diAlun,diSawit,jarakJalan,jarakSetapak,titikJalan,PUTAR,JEMBATAN,TEMPAT,LAHAN,KIOS,diKios,SUNGAI,UNDAK,tepiUndak,diUndak} from './denah.js?v=83eb02bf';
 const PI=Math.PI,LAMPUW='#fff0b8',acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(2027),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 const LB=IR.x1-IR.x0,DL=IR.z1-IR.z0;let PETAR=null;const NR=900;
 export const rumputDi=(x,z)=>{const i=Math.floor((x-IR.x0)/LB*NR),j=Math.floor((z-IR.z0)/DL*NR);return PETAR&&i>=0&&j>=0&&i<NR&&j<NR?PETAR[j*NR+i]:0};
@@ -44,7 +43,7 @@ const lembut=(bulat=0)=>{const n=64,c=document.createElement('canvas');c.width=c
 // ---- perbukitan dan gunung di luar kampung. Timur tetap laut
 const h1=x=>{const f=Math.sin(x*127.1)*43758.5453;return f-Math.floor(f)},ns=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,s=t=>t*t*(3-2*t),q=(a,b)=>h1(a+b*57.31);return(q(i,j)*(1-s(u))+q(i+1,j)*s(u))*(1-s(v))+(q(i,j+1)*(1-s(u))+q(i+1,j+1)*s(u))*s(v)};
 export const GUNUNG={x:50,z:338,r:198,h:166};
-import {DAKI,dekatJejak,KEBUN,jarakKebun} from './denah.js?v=69e23bdd';
+import {DAKI,dekatJejak,KEBUN,jarakKebun} from './denah.js?v=83eb02bf';
 // punggung bukit di jalur pendakian: x, z, jari-jari, tinggi
 const GUNDUK=[[45,172,60,34],[50,208,34,-15],[17,126,17,8],[67,147,19,12],[36,137,10,-2],[57,155,9,-2.5]];
 export const luarT=(x,z)=>{const e=Math.max(IR.x0+3-x,IR.z0+3-z,z-IR.z1+3,0);if(e&&x>KEBUN.x0+12&&x<-99&&z>KEBUN.z0+12&&z<KEBUN.z1-12)return -9;if(e&&x>DAKI.x0+12&&x<DAKI.x1-12&&z<DAKI.z1-12&&z>107)return -9;if(!e)return Math.min(x-IR.x0,z-IR.z0,IR.z1-z)>12||pantai(x,z)>-9?-6:-.4;return alamT(x,z)};
@@ -141,15 +140,13 @@ export const lahanCadangan=({g,t,papan,blok,bulat,tanam})=>{const X=21.5,Z=35.2;
  for(let z=16;z<61;z+=4.6)for(const x of[21,26.7,29.3,41]){if(!dalam(CADANGAN,x,z)||Object.values(LAHAN).some(q=>Math.abs(q[0]-x)<6.5&&Math.abs(q[1]-z)<6))continue;t.isi(kotakB(.10,.42,.10,.01),'#f3efe2',{p:[x,.2,z]});t.isi(kotakB(.104,.10,.104,.01),'#c8352a',{p:[x,.38,z]})}
  for(let i=0;i<CADANGAN.length;i++){const[a,b]=CADANGAN[i],[c,d]=CADANGAN[(i+1)%CADANGAN.length],n=Math.round(Math.hypot(c-a,d-b)/2.6);for(let k=0;k<n;k++){const u=k/n;if(acak()<.75)tanam(k%3?'semak':'bunga',a+(c-a)*u+(acak()-.5)*.4,b+(d-b)*u+(acak()-.5)*.4,.62+acak()*.2)}}};
 export const jembatan=({t,RIMBUN})=>{const{x:X,z:Z,w,d,t:H}=JEMBATAN,n=40;for(let i=0;i<n;i++){const u=(i+.5)/n*2-1,y=H-.02-.22*u*u*u*u;t.isi(kotakB(w*2/n-.02,.07,d*2+.1,.01),i%2?'#8f6846':'#9c7450',{p:[X+u*w,y,Z]})}for(const s of[-1,1]){t.isi(kotakB(w*2,.18,.14,.02),'#5b3d28',{p:[X,.18,Z+s*d*.9]});for(let i=0;i<7;i++){const u=i/6*2-1;t.isi(kotakB(.12,1.15,.12,.02),'#5b3d28',{p:[X+u*w*.97,.82,Z+s*(d+.02)]})}t.isi(kotakB(w*2,.09,.13,.02),'#8f6846',{p:[X,1.38,Z+s*(d+.02)]});t.isi(kotakB(w*2,.06,.07,.02),'#8f6846',{p:[X,.90,Z+s*(d+.02)]})}for(const u of[-.5,.5])for(const s of[-1,1])t.isi(tabung(.13,.15,2.4,10),'#4b3828',{p:[X+u*w,-.9,Z+s*d*.85]})};
-// gabungkan banyak model jadi dua benda (mengilap dan kusam), titik yang berdekatan disatukan
-const ringkas=(M,s)=>{M.updateMatrixWorld(true);const R=[[],[]],K=new T.Matrix3;M.traverse(m=>{if(!m.isMesh)return;for(const b of[].concat(m.material)){if(b.map)continue;const g=m.geometry,P=g.attributes.position,N=g.attributes.normal,C=b.vertexColors&&g.attributes.color,I=g.index,q=I?I.count:P.count,kl=b.transparent,o=R[(b.roughness??1)<.45||kl?0:1],e=m.matrixWorld.elements,f=K.getNormalMatrix(m.matrixWorld).elements,w=kl?new T.Color('#12161b'):b.color;for(let i=0;i<q;i++){const j=I?I.getX(i):i,x=P.getX(j),y=P.getY(j),z=P.getZ(j),u=N.getX(j),v=N.getY(j),t=N.getZ(j),a=f[0]*u+f[3]*v+f[6]*t,c=f[1]*u+f[4]*v+f[7]*t,d=f[2]*u+f[5]*v+f[8]*t,l=1/(Math.sqrt(a*a+c*c+d*d)||1);o.push(e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[2]*x+e[6]*y+e[10]*z+e[14],a*l,c*l,d*l,C?w.r*C.getX(j):w.r,C?w.g*C.getY(j):w.g,C?w.b*C.getZ(j):w.b)}break}});
- // o: sembilan angka tiap titik. Titik yang berdekatan (s meter) jadi satu
- return R.map(o=>{const n=o.length/9,S=new Map,A=new Int32Array(n),J=[],b=v=>Math.round(v*3)/3,L=[];for(let i=0,k=0;i<n;i++,k+=9){const q=((Math.round(o[k]/s)+4096)*8192+Math.round(o[k+1]/s)+4096)*8192+Math.round(o[k+2]/s)+4096;let u=S.get(q);if(u===undefined){S.set(q,u=J.length);J.push(0,0,0,0)}A[i]=u;J[u]+=o[k];J[u+1]+=o[k+1];J[u+2]+=o[k+2];J[u+3]++}for(let i=0;i<n;i+=3){if(A[i]===A[i+1]||A[i+1]===A[i+2]||A[i]===A[i+2])continue;for(let j=i;j<i+3;j++){const k=j*9,u=A[j],c=J[u+3];L.push([J[u]/c,J[u+1]/c,J[u+2]/c,b(o[k+3]),b(o[k+4]),b(o[k+5]),o[k+6],o[k+7],o[k+8]])}}return L})};
-export const kendaraan=({g,halangan})=>{const s=Math.SQRT1_2,B=[new T.MeshStandardMaterial({vertexColors:true,roughness:.22,metalness:.35}),new T.MeshStandardMaterial({vertexColors:true,roughness:.8})],M=[[0,'#f1f1ee'],[1,'#23262b'],[2,'#9aa0a6'],[3,'#a3201c'],[1,'#e8e6e0']].map(q=>{const m=buatMobil(...q);return Object.assign(ringkas(m,.055),{j:ringkas(m,.17)})}),K=[[0,'#b3201a'],[2,'#1c1e22'],[0,'#1f3f7a']].map(q=>{const m=buatMotor(...q);return Object.assign(ringkas(m,.034),{j:ringkas(m,.10)})});
+export const kendaraan=({g,halangan})=>{const s=Math.SQRT1_2,B=[new T.MeshStandardMaterial({vertexColors:true,roughness:.22,metalness:.35}),new T.MeshStandardMaterial({vertexColors:true,roughness:.8})],M=[[1,'#f1f1ee'],[2,'#15171c'],[1,'#23262b'],[4,'#a3201c'],[2,'#9aa0a6']].map(q=>[BARU[q[0]],q[1],0]),K=[[1,'#b3201a'],[0,'#1c1e22'],[4,'#1f3f7a']].map(q=>[BARUM[q[0]],q[1],1]);
+ // bentuknya menyusul setelah berkas model tiba, supaya masuk game tidak menunggu
+ const siapkan=async W=>{if(W.d)return;const D=await muatK(W[0].berkas);W.d=datar(D,1,...W);W.j=datar(D,2,...W)};
  // tiga kendaraan jadi satu kelompok. Yang jauh memakai bentuk sederhana
- const susun=(L,pilih)=>{const A=[new Tumpuk,new Tumpuk];for(const[W,x,z,r]of L){const c=Math.cos(r),e=Math.sin(r);pilih(W).forEach((q,i)=>{const t=A[i];for(const v of q){t.p.push(x+v[0]*c+v[2]*e,v[1],z-v[0]*e+v[2]*c);t.n.push(v[3]*c+v[5]*e,v[4],-v[3]*e+v[5]*c);t.c.push(v[6],v[7],v[8])}})}return A.map((t,i)=>t.jadi(B[i],false))};
+ const susun=(L,pilih)=>{const A=[new Tumpuk,new Tumpuk];for(const[W,x,z,r]of L){const c=Math.cos(r),e=Math.sin(r);pilih(W)?.forEach((q,i)=>{const t=A[i];for(const v of q){t.p.push(x+v[0]*c+v[2]*e,v[1],z-v[0]*e+v[2]*c);t.n.push(v[3]*c+v[5]*e,v[4],-v[3]*e+v[5]*c);t.c.push(v[6],v[7],v[8])}})}return A.map((t,i)=>t.jadi(B[i],false))};
  const armada=(L,j)=>{const P=[],tg=L=>[L.reduce((s,q)=>s+q[1],0)/L.length,L.reduce((s,q)=>s+q[2],0)/L.length],[cx,cz]=tg(L);for(const[,x,z,r,w,d]of L){halangan.push({x,z,w,d,ry:r});P.push([x,z,w*2.5,d*2.35,r])}
-  for(let i=0;i<L.length;i+=3){const K=L.slice(i,i+3),[x,z]=tg(K),q=new T.Group,a=new T.Group,b=new T.Group;a.add(...susun(K,W=>W));b.add(...susun(K,W=>W.j));b.visible=false;q.add(a,b);g.add(q);GANDA.push([a,b,x,z,RINGAN?11:22]);DEKAT.push([q,x,z,j])}
+  for(let i=0;i<L.length;i+=3){const K=L.slice(i,i+3),[x,z]=tg(K),q=new T.Group,a=new T.Group,b=new T.Group;Promise.all(K.map(k=>siapkan(k[0]))).then(()=>{a.add(...susun(K,W=>W.d));b.add(...susun(K,W=>W.j))}).catch(()=>{});b.visible=false;q.add(a,b);g.add(q);GANDA.push([a,b,x,z,RINGAN?11:22]);DEKAT.push([q,x,z,j])}
   const b=new T.Mesh(kwadB(P),bayanganB());b.renderOrder=1;g.add(b);DEKAT.push([b,cx,cz,j])};
  const D=(u,v)=>[-22.5+u*s-v*s,33+u*s+v*s],L=[];for(let i=0;i<9;i++)for(const v of RINGAN?[10]:[10,15.6])if(i!==3||v>11)L.push([M[(i+(v>11?2:0))%5],...D(-4.65+i*2.7,v),PI*.75,.9,2.1]);for(let j=0;j<(RINGAN?2:4);j++)for(let i=0;i<4;i++)if(i||j)L.push([K[j%3],...D(20.6+i*1.15,1.6+j*3.6),PI*.75,.3,.95]);armada(L,85);
  armada([[M[0],-21.8,-46.9,PI,.9,2.1],[M[2],-36.4,-46.9,PI,.9,2.1],...[0,1,2,3].map(i=>[K[i%3],-10.5+i*1.2,-46.6,PI,.3,.95])],70)};
