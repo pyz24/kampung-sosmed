@@ -1,5 +1,5 @@
 // Kerumunan: orang terdekat digambar lengkap, sisanya sosok sederhana yang digambar sekaligus. Jadi 100 orang tetap ringan.
-import {T,RINGAN,Tumpuk,TANAHLIAT,bola,tabung,kapsul} from './alat.js?v=b073012d';
+import {T,RINGAN,Tumpuk,TANAHLIAT,bola,tabung,kapsul} from './alat.js?v=b953cf0e';
 export const PENUH=RINGAN?9:22,JAUHP=RINGAN?34:55;
 const M=new T.Matrix4,Q=new T.Quaternion,P=new T.Vector3,S=new T.Vector3(1,1,1),A=new T.Vector3(0,1,0),C=new T.Color,N=128;
 const bentuk=f=>{const t=new Tumpuk;f(t);const m=t.jadi(TANAHLIAT,false);m.geometry.deleteAttribute('color');return m.geometry};

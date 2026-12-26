@@ -1,10 +1,10 @@
 // Memesan GoSOSMED dan FoodSOSMED ke driver yang benar-benar pemain lain.
 // Statusnya dititipkan di data diri: ps = pesananku, oj = pekerjaan driver. Jadi tidak perlu pesan tambahan ke server.
-import {rute} from './peta.js?v=b073012d';
-import {Tokoh} from './tokoh.js?v=b073012d';
-import {JALUR,titikJalan} from './denah.js?v=b073012d';
-import {bukitT} from './desa.js?v=b073012d';
-import {tarifJarak,ORANG,PANGKAL} from './ojek.js?v=b073012d';
+import {rute} from './peta.js?v=b953cf0e';
+import {Tokoh} from './tokoh.js?v=b953cf0e';
+import {JALUR,titikJalan} from './denah.js?v=b953cf0e';
+import {bukitT} from './desa.js?v=b953cf0e';
+import {tarifJarak,ORANG,PANGKAL} from './ojek.js?v=b953cf0e';
 const jr=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 export const TUJU=['gapura','mushola','kantor','kafe','resto','warung','angkringan','showroom','motor','vila','pos','rumah1','rumah2','rumah3','rumah5','rumah6'],WARUNG=['warung','angkringan','alun','kafe','resto'];
 // pinggir jalan terdekat dari sebuah titik
@@ -19,8 +19,8 @@ class Sopir{
   const V=H.map((q,i)=>{const A=H[Math.max(0,i-3)],B=H[Math.min(n-1,i+3)],h=Math.atan2(q[0]-A[0],q[1]-A[1]),g=Math.atan2(B[0]-q[0],B[1]-q[1]),c=Math.abs(Math.atan2(Math.sin(g-h),Math.cos(g-h)))/3;return Math.min(9,Math.sqrt(2.6/(c+.02)))});V[0]=V[n-1]=.6;for(let i=1;i<n;i++)V[i]=Math.min(V[i],Math.sqrt(V[i-1]**2+5*jr(H[i],H[i-1])));for(let i=n-2;i>=0;i--)V[i]=Math.min(V[i],Math.sqrt(V[i+1]**2+6*jr(H[i],H[i+1])));const W=[0];for(let i=1;i<n;i++)W.push(W[i-1]+2*jr(H[i],H[i-1])/(V[i]+V[i-1]));this.L={H,V,W};this.i=0}
  get sampai(){return !this.L||this.t>=this.L.W[this.L.W.length-1]}
  // ikut: tokoh yang membonceng, atau null
- gerak(dt,wkt,kam,ikut){this.t+=dt;const m=this.mb,L=this.L;let v=0;if(L){const{H,V,W}=L,n=H.length;let i=Math.min(this.i,n-2);while(i<n-2&&W[i+1]<this.t)i++;while(i>0&&W[i]>this.t)i--;this.i=i;const u=Math.max(0,Math.min(1,(this.t-W[i])/(W[i+1]-W[i]||1))),x=H[i][0]+(H[i+1][0]-H[i][0])*u,z=H[i][1]+(H[i+1][1]-H[i][1])*u,A=H[Math.max(0,i-1)],B=H[Math.min(n-1,i+2)];v=this.sampai?0:V[i]+(V[i+1]-V[i])*u;const h=Math.atan2(B[0]-A[0],B[1]-A[1]),e=Math.atan2(Math.sin(h-m.rotation.y),Math.cos(h-m.rotation.y));if(this.t<.4||Math.abs(e)>2)m.rotation.y=h;else m.rotation.y+=e*Math.min(1,dt*7);m.position.set(x,bukitT(x,z),z);m.userData.badan.rotation.z+=(Math.max(-.4,Math.min(.4,-e*v*.09))-m.userData.badan.rotation.z)*Math.min(1,dt*6)}
-  m.userData.roda.forEach(r=>r.rotation.x+=v*dt/m.userData.r);this.p[3]=Math.min(1,v/6);const o=this.o,d=Math.hypot(m.position.x-kam.x,m.position.z-kam.z);m.visible=o.root.visible=d<75;if(this.tas)this.tas.visible=m.visible;if(!m.visible)return;this.k.setir(o,m);o.jarak(d);o.gerak(dt,0,wkt);if(this.tas)this.k.pasangTas(this.tas,m);if(ikut)this.k.bonceng(ikut,m)}
+ gerak(dt,wkt,kam,ikut){this.t+=dt;const m=this.mb,L=this.L;let v=0;if(L){const{H,V,W}=L,n=H.length;let i=Math.min(this.i,n-2);while(i<n-2&&W[i+1]<this.t)i++;while(i>0&&W[i]>this.t)i--;this.i=i;const u=Math.max(0,Math.min(1,(this.t-W[i])/(W[i+1]-W[i]||1))),x=H[i][0]+(H[i+1][0]-H[i][0])*u,z=H[i][1]+(H[i+1][1]-H[i][1])*u,A=H[Math.max(0,i-1)],B=H[Math.min(n-1,i+2)];v=this.sampai?0:V[i]+(V[i+1]-V[i])*u;const h=Math.atan2(B[0]-A[0],B[1]-A[1]),e=Math.atan2(Math.sin(h-m.rotation.y),Math.cos(h-m.rotation.y));if(this.t<.4||Math.abs(e)>2)m.rotation.y=h;else m.rotation.y+=e*Math.min(1,dt*7);m.position.set(x,bukitT(x,z),z)}
+  m.userData.roda.forEach(r=>r.rotation.x+=v*dt/m.userData.r);this.k.ayun(m,dt);this.p[3]=Math.min(1,v/6);const o=this.o,d=Math.hypot(m.position.x-kam.x,m.position.z-kam.z);m.visible=o.root.visible=d<75;if(this.tas)this.tas.visible=m.visible;if(!m.visible)return;this.k.setir(o,m);o.jarak(d);o.gerak(dt,0,wkt);if(this.tas)this.k.pasangTas(this.tas,m);if(ikut)this.k.bonceng(ikut,m)}
  buang(){this.D.remove(this.mb,this.o.root);this.k.buang(this.mb);this.o.buang();if(this.tas)this.D.remove(this.tas)}
 }
 export class Pesan{

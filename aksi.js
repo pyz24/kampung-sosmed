@@ -34,6 +34,8 @@ export class Laci{
   b.addEventListener('click',()=>{this.buka(e.hidden);b.blur()});e.addEventListener('click',v=>{const q=v.target.closest('button');if(q){this.buka(false);pilih(q.dataset.ak)}})}
  buka(y){this.e.hidden=!y;this.b.setAttribute('aria-expanded',y);document.body.classList.toggle('laci',y)}
  tampil(y){for(const i in this.T)this.T[i].hidden=!y;if(!y&&!this.e.hidden)this.buka(false)}
+ // tombol yang butuh sasaran hanya muncul kalau sasarannya dekat
+ dekat(hewan,orang){this.T.tangkap.classList.toggle('jauh',!hewan);this.T.pukul.classList.toggle('jauh',!orang);this.T.salaman.classList.toggle('jauh',!orang)}
  posisi(p){for(const[i,n,k]of[['duduk','Duduk',1],['rebahan','Rebahan',2]]){const b=this.T[i],t=p===k?'Berdiri':n;b.lastChild.textContent=t;b.setAttribute('aria-label',t);b.classList.toggle('isi',p===k)}}
  kunci(y){const b=this.e.querySelector('[data-ak=peluk]');b?.classList.toggle('knc',y);b?.setAttribute('aria-label',y?'Peluk, terbuka setelah menikah':'Peluk')}
  tulis(t){const b=this.T.tangkap,q=b.lastChild;if(q.textContent!==t){q.textContent=t;b.setAttribute('aria-label',t);b.classList.toggle('isi',t!=='Tangkap')}}

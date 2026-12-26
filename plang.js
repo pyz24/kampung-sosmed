@@ -1,5 +1,5 @@
 // Plang di depan rumah: nomor rumah dan nama pemiliknya.
-import {T,Tumpuk,TANAHLIAT,kotakB,tabung} from './alat.js?v=b073012d';
+import {T,Tumpuk,TANAHLIAT,kotakB,tabung} from './alat.js?v=b953cf0e';
 export function buatPlang(no,nama,x,z,ry){const c=document.createElement('canvas');c.width=512;c.height=320;const g=c.getContext('2d');g.fillStyle=nama?'#12335c':'#f6f1e4';g.fillRect(0,0,512,320);g.strokeStyle=nama?'#e2b659':'#8a6440';g.lineWidth=14;g.strokeRect(14,14,484,292);g.textAlign='center';g.textBaseline='middle';
  const tulis=(s,y,u,w)=>{g.fillStyle=w;do{g.font=`${u}px Anton, Impact, sans-serif`;u-=3}while(u>20&&g.measureText(s).width>420);g.fillText(s,256,y)};tulis('No. '+no,96,112,nama?'#ffd98a':'#a0541f');tulis(nama?nama.toUpperCase():'DIJUAL',224,96,nama?'#ffffff':'#5b3a22');
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const o=new T.Group,u=new Tumpuk;u.isi(tabung(.035,.04,1.5),'#2c3a4d',{p:[0,.75,-.06]});u.isi(kotakB(.86,.56,.05,.02),nama?'#0c2340':'#8a6440',{p:[0,1.42,0]});o.add(u.jadi(TANAHLIAT));const m=new T.Mesh(new T.PlaneGeometry(.8,.5),new T.MeshStandardMaterial({map:t,roughness:.5}));m.position.set(0,1.42,.031);o.add(m);o.position.set(x,0,z);o.rotation.y=ry;return o}

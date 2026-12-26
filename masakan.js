@@ -1,7 +1,7 @@
 // Masak di rumah: ambil bahan di kulkas, masak di kompor, sajikan di meja, lalu siapa pun di rumah itu bisa makan.
-import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar,kapsul} from './alat.js?v=b073012d';
-import {sajian,POSE,campur,lengan} from './jajan.js?v=b073012d';
-import {DAPUR} from './rumah.js?v=b073012d';
+import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar,kapsul} from './alat.js?v=b953cf0e';
+import {sajian,POSE,campur,lengan} from './jajan.js?v=b953cf0e';
+import {DAPUR} from './rumah.js?v=b953cf0e';
 const PI=Math.PI,LAMA=8.5,buat=(f,b=KILAP)=>{const t=new Tumpuk;f(t);return t.jadi(b)};
 // [nama, energi, bahan, alat, warna bahan di panci]
 export const RESEP=[['Sop ayam',50,'ayam, wortel, kentang, seledri','panci',['#e8c79a','#e8812a','#f2dc8a','#4f9a3c']],['Mi rebus',42,'mi, telur, sawi, daun bawang','panci',['#f0cf6a','#fff6e0','#4f9a3c','#f0cf6a']],['Nasi goreng',46,'nasi, telur, kecap, bawang','wajan',['#c98a45','#e0b070','#5cab4c','#ffcf5a']],['Telur dadar',32,'telur, daun bawang, cabai','wajan',['#f5c542','#ffd968','#4f9a3c','#d7261e']],['Tumis kangkung',34,'kangkung, bawang, cabai','wajan',['#3f8a36','#5aa347','#2f6d2a','#d7261e']],['Ayam goreng',55,'ayam, bumbu kuning, lalapan','wajan',['#b5681f','#c97a30','#a85a1e','#d99a45']]];
@@ -10,8 +10,10 @@ export class Masak{
  // k: {saya, pos, diRumah, kabar, panel, tutup, mulaiPanel, mode(m), makan(nama,en), kirim, bunyi, foto, hud}
  constructor(D,k){this.D=D;this.k=k;this.h=null;this.a=null;this.SJ=new Map;this.no=0;const b=this.lewati=document.createElement('button');b.className='b w lwt';b.textContent='Lewati';b.hidden=true;b.addEventListener('click',()=>{if(this.a)this.a.t=LAMA});document.body.append(b);const n=this.ket=document.createElement('div');n.className='mskk';n.hidden=true;document.body.append(n)}
  dekat(t,r){const p=this.k.pos();let b=null,d=r;for(let i=0;i<DAPUR.length;i++){const q=DAPUR[i];if(q.t!==t||Math.abs(q.y-p.y)>1.2)continue;const e=Math.hypot(q.x-p.x,q.z-p.z);if(e<d){d=e;b=[i,q,e]}}return b}
- aksi(L){if(this.a||!this.k.diRumah())return;const h=this.h,ks=this.dekat('kulkas',1.7),kp=this.dekat('kompor',1.75),mj=this.dekat('meja',2.3);if(h?.f===2)L.push([.25,mj?'Sajikan di meja':'Bawa ke meja',()=>mj?this.sajikan(mj[0]):this.k.kabar('Dekati meja makan untuk menyajikan.',2200)]);if(h?.f===1)L.push([.25,kp?`Masak ${h.r[0]}`:'Bawa ke kompor',()=>kp?this.masak(kp[1]):this.k.kabar('Dekati kompor untuk memasak.',2200)]);if(ks&&h?.f!==2)L.push([.3,h?'Ganti bahan':'Buka kulkas',()=>this.kulkas()]);
-  if(mj)for(const[id,s]of this.SJ)if(s.i===mj[0]&&s.p>0)L.push([.35,`Makan ${RESEP[s.n][0]}`,()=>this.ambil(id)])}
+ aksi(L){if(this.a||!this.k.diRumah())return;const h=this.h,ks=this.dekat('kulkas',1.7),kp=this.dekat('kompor',1.75),mj=this.dekat('meja',2.3);if(this.k.duduk())return this.makanan(L,this.dekat('meja',3.4));if(h?.f===2)L.push([.25,mj?'Sajikan di meja':'Bawa ke meja',()=>mj?this.sajikan(mj[0]):this.k.kabar('Dekati meja makan untuk menyajikan.',2200)]);if(h?.f===1)L.push([.25,kp?`Masak ${h.r[0]}`:'Bawa ke kompor',()=>kp?this.masak(kp[1]):this.k.kabar('Dekati kompor untuk memasak.',2200)]);if(ks&&h?.f!==2)L.push([.3,h?'Ganti bahan':'Buka kulkas',()=>this.kulkas()]);
+  this.makanan(L,mj)}
+ // makanan yang sudah tersaji bisa diambil sambil berdiri maupun duduk
+ makanan(L,mj){if(mj)for(const[id,s]of this.SJ)if(s.i===mj[0]&&s.p>0)L.push([.05,`Makan ${RESEP[s.n][0]}`,()=>this.ambil(id)])}
  kulkas(){this.k.bunyi('pintu');this.k.mulaiPanel();this.k.panel(`<h2>Isi kulkas</h2><p>Mau masak apa? Bahannya kamu bawa ke kompor.</p><div class="nkl">${RESEP.map((r,i)=>`<button data-ms="${i}"><img src="${this.k.foto(r[0])}" alt="" width="54" height="54"><span><b>${r[0]}</b><small>${r[2]}</small></span></button>`).join('')}</div><div class="bw"><button class="b w" data-a="tutup">Tutup kulkas</button></div>`)}
  klik(b){if(b.dataset.ms===undefined)return false;const r=RESEP[+b.dataset.ms];if(!r)return true;this.k.tutup();this.k.bunyi('tutup');this.pegang({r,n:+b.dataset.ms,f:1});this.k.kabar(`Bahan ${r[0]} sudah di tangan. Bawa ke kompor.`,2800);return true}
  // barang yang dibawa: baskom bahan atau masakan matang
@@ -34,7 +36,7 @@ export class Masak{
  taruh(id,s){const l=this.SJ.get(id);if(l?.m)this.D.remove(l.m);const q=DAPUR[s.i],m=s.m=this.piring(RESEP[s.n][0],1.75);const n=[...this.SJ.values()].filter(x=>x!==l&&x.i===s.i).length,d=(n%2?-1:1)*(.34+(n>>1)*.3);m.position.set(q.x+Math.cos(q.ry)*d,q.m,q.z-Math.sin(q.ry)*d);m.rotation.y=q.ry;s.at=Date.now();this.D.add(m);this.SJ.set(id,s)}
  siar(s){s.ks=Date.now();this.k.kirim({t:'sj',n:s.n,m:s.i,p:s.p,q:s.q})}
  // sajian orang lain
- terima(w,d){if(d.t==='sjm'){const s=this.SJ.get('saya');if(s&&s.q===d.q&&s.p>0){s.p--;this.siar(s);this.k.kabar(`${w.nama} makan ${RESEP[s.n][0]} buatanmu`,2600)}return}if(!RESEP[d.n]||DAPUR[d.m]?.t!=='meja')return;const l=this.SJ.get(w.id);if(l&&l.q===d.q){l.p=Math.min(l.p,d.p);l.at=Date.now();return}if(d.p<1)return;const s={n:d.n,i:d.m,p:d.p,q:d.q,t0:Date.now()};this.taruh(w.id,s);const r=this.k.diRumah();if(r&&r===this.k.diRumah(DAPUR[d.m]))this.k.kabar(`${w.nama} menyajikan ${RESEP[d.n][0]}. Ambil di meja makan!`,3600)}
+ terima(w,d){if(d.t==='sjm'){const s=this.SJ.get('saya');if(s&&s.q===d.q&&s.p>0){s.p--;this.siar(s);this.k.kabar(`${w.nama} makan ${RESEP[s.n][0]} buatanmu`,2600)}return}if(!RESEP[d.n]||DAPUR[d.m]?.t!=='meja')return;const l=this.SJ.get(w.id);if(l&&l.q===d.q){l.p=Math.min(l.p,d.p);l.at=Date.now();return}if(d.p<1)return;const s={n:d.n,i:d.m,p:d.p,q:d.q,t0:Date.now()};this.taruh(w.id,s);const r=this.k.diRumah();if(r&&r===this.k.diRumah(DAPUR[d.m]))this.k.kabar(`${w.nama} menyajikan ${RESEP[d.n][0]}. ${this.k.duduk()&&this.dekat('meja',3.4)?'Ketuk Makan, kamu tidak perlu berdiri.':'Ambil di meja makan!'}`,3600)}
  pergi(id){const s=this.SJ.get(id);if(s){this.D.remove(s.m);this.SJ.delete(id)}}
  ambil(id){const s=this.SJ.get(id);if(!s||s.p<1)return;s.p--;if(id==='saya')this.siar(s);else this.k.kirim({t:'sjm',ke:id,q:s.q});this.k.makan(RESEP[s.n][0],RESEP[s.n][1])}
 }
