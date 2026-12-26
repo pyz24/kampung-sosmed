@@ -36,14 +36,15 @@ float computeSpecularOcclusion(const in float a,const in float b,const in float 
  +(1.-f.x)*texture2DCompare(shadowMap,c+vec2(-tx.x,0.),z)+texture2DCompare(shadowMap,c,z)+f.x*texture2DCompare(shadowMap,c+vec2(tx.x,0.),z)
  +f.y*((1.-f.x)*texture2DCompare(shadowMap,c+vec2(-tx.x,tx.y),z)+texture2DCompare(shadowMap,c+vec2(0.,tx.y),z)+f.x*texture2DCompare(shadowMap,c+tx,z)))*.25;
 `)+S.slice(j)}
+{const C=T.ShaderChunk,a='gl_FragColor.rgb = toneMapping( gl_FragColor.rgb );';if(C.tonemapping_fragment.includes(a))C.tonemapping_fragment=C.tonemapping_fragment.replace(a,a+'\n{vec3 q=gl_FragColor.rgb;q=mix(vec3(dot(q,vec3(.3,.59,.11))),q,1.08);gl_FragColor.rgb=clamp(mix(q,q*q*(3.-2.*q),.16),0.,1.);}');else console.warn('warna akhir')}
 export {T};
 const simpan=new Map(),G=(k,f)=>{if(!simpan.has(k))simpan.set(k,f());return simpan.get(k)};
 // di mode ringan bentuk bulat memakai lebih sedikit sisi
-const sg=(n,k=.6,m=6)=>RINGAN?Math.max(Math.min(n,m),Math.round(n*k)):n;
+const sg=(n,k=.75,m=8)=>RINGAN?Math.max(Math.min(n,m),Math.round(n*k)):n;
 export const bola=(w=20,h=14)=>G('b'+w+h,()=>new T.SphereGeometry(1,sg(w),sg(h,.6,4)));
-export const kapsul=(r,p)=>G(`k${r},${p}`,()=>new T.CapsuleGeometry(r,p,RINGAN?2:6,RINGAN?7:14));
+export const kapsul=(r,p)=>G(`k${r},${p}`,()=>new T.CapsuleGeometry(r,p,RINGAN?3:6,RINGAN?10:14));
 export const tabung=(a,b,t,n=18,buka=false)=>G(`t${a},${b},${t},${n},${buka}`,()=>new T.CylinderGeometry(a,b,t,sg(n),1,buka));
-export const donat=(R,r,l=Math.PI*2)=>G(`d${R},${r},${l}`,()=>new T.TorusGeometry(R,r,RINGAN?5:10,RINGAN?16:28,l));
+export const donat=(R,r,l=Math.PI*2)=>G(`d${R},${r},${l}`,()=>new T.TorusGeometry(R,r,RINGAN?6:10,RINGAN?22:28,l));
 export const kotak=(x,y,z)=>G(`x${x},${y},${z}`,()=>new T.BoxGeometry(x,y,z));
 export const datar=(w,h)=>G(`p${w},${h}`,()=>new T.PlaneGeometry(w,h));
 export const kotakB=(x,y,z,r=.05)=>G(`xb${x},${y},${z},${r}`,()=>{if(RINGAN&&Math.max(x,y,z)<.7)return new T.BoxGeometry(x,y,z);const a=x/2-r,b=y/2-r,s=new T.Shape();const q=Math.min(r,a,b);s.moveTo(-a,-b-0);s.lineTo(a,-b);s.lineTo(a,b);s.lineTo(-a,b);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:Math.max(.001,z-2*r),bevelEnabled:true,bevelSize:r,bevelThickness:r,bevelSegments:RINGAN?1:3,curveSegments:RINGAN?1:4});g.translate(0,0,-(z-2*r)/2);return halus(g)});
@@ -72,7 +73,7 @@ export class Tumpuk{
   for(let i=0;i<n;i++){let k=i;if(balik){const t=i%3;k=i-t+[0,2,1][t]}k=ix?ix.getX(k):k;V.fromBufferAttribute(a,k).applyMatrix4(M);TP.push(V.x,V.y,V.z);V.fromBufferAttribute(b,k).applyMatrix3(N).normalize();TN.push(V.x,V.y,V.z);TC.push(cr,cg,cb)}return this}
  // pecah per petak supaya bagian kampung yang tidak terlihat tidak ikut digambar
  // Benda kecil dipisah dan hanya digambar kalau kamera dekat, jadi pemandangan jauh ringan
- petak(bahan,u=24,bayang=true,jarak=30,ox=0,oz=0){const K=new Map,q=new T.Group,B=this.b,kl=RINGAN?24:12;if(RINGAN){u*=2;jarak*=.55}let e=0;for(let i=0;i<this.p.length;i+=9){while(e+2<B.length&&B[e+2]<=i)e+=2;const kc=B[e+1]<.27,U=kc?kl:u,k=(Math.floor((this.p[i]+this.p[i+3]+this.p[i+6])/3/U)+4096)*16384+(Math.floor((this.p[i+2]+this.p[i+5]+this.p[i+8])/3/U)+4096)*2+(kc?1:0);let t=K.get(k);if(!t){K.set(k,t=[]);t.kc=kc}t.push(i)}const SP=this.p,SN=this.n,SC=this.c;this.p=this.n=this.c=[];K.forEach(l=>{const t=new Tumpuk,q9=l.length*9,TP=t.p=new Float32Array(q9),TN=t.n=new Float32Array(q9),TC=t.c=new Float32Array(q9);let o=0;t.kc=l.kc;for(const i of l)for(let j=i;j<i+9;j++,o++){TP[o]=SP[j];TN[o]=SN[j];TC[o]=SC[j]}l.length=0;const m=t.jadi(bahan,bayang&&!t.kc);if(t.kc){m.geometry.computeBoundingSphere();const s=m.geometry.boundingSphere;DEKAT.push([m,s.center.x+ox,s.center.z+oz,jarak+s.radius*.6])}q.add(m)});return q}
+ petak(bahan,u=24,bayang=true,jarak=30,ox=0,oz=0){const K=new Map,q=new T.Group,B=this.b,kl=RINGAN?24:12;if(RINGAN){u*=2;jarak*=.75}let e=0;for(let i=0;i<this.p.length;i+=9){while(e+2<B.length&&B[e+2]<=i)e+=2;const kc=B[e+1]<.27,U=kc?kl:u,k=(Math.floor((this.p[i]+this.p[i+3]+this.p[i+6])/3/U)+4096)*16384+(Math.floor((this.p[i+2]+this.p[i+5]+this.p[i+8])/3/U)+4096)*2+(kc?1:0);let t=K.get(k);if(!t){K.set(k,t=[]);t.kc=kc}t.push(i)}const SP=this.p,SN=this.n,SC=this.c;this.p=this.n=this.c=[];K.forEach(l=>{const t=new Tumpuk,q9=l.length*9,TP=t.p=new Float32Array(q9),TN=t.n=new Float32Array(q9),TC=t.c=new Float32Array(q9);let o=0;t.kc=l.kc;for(const i of l)for(let j=i;j<i+9;j++,o++){TP[o]=SP[j];TN[o]=SN[j];TC[o]=SC[j]}l.length=0;const m=t.jadi(bahan,bayang&&!t.kc);if(t.kc){m.geometry.computeBoundingSphere();const s=m.geometry.boundingSphere;DEKAT.push([m,s.center.x+ox,s.center.z+oz,jarak+s.radius*.6])}q.add(m)});return q}
  // titik yang sama persis dipakai bersama supaya kartu grafis menghitung jauh lebih sedikit
  jadi(bahan,bayang=true,uv){const P=this.p,NN=this.n,CC=this.c,n=P.length/3,g=new T.BufferGeometry;let h=64;while(h<n*2)h*=2;const H=new Int32Array(h).fill(-1),A=new Float32Array(n*3),N=new Int8Array(n*4),W=new Uint16Array(n*4),V=uv?new Float32Array(n*2):null,I=n>65535?new Uint32Array(n):new Uint16Array(n);let m=0;
   for(let i=0;i<n;i++){const o=i*3,a=Math.fround(P[o]),b=Math.fround(P[o+1]),c=Math.fround(P[o+2]),x=Math.round(NN[o]*127),y=Math.round(NN[o+1]*127),z=Math.round(NN[o+2]*127),r=Math.round(Math.min(1,CC[o])*65535),s=Math.round(Math.min(1,CC[o+1])*65535),t=Math.round(Math.min(1,CC[o+2])*65535),u=uv?uv[i*2]:0,v=uv?uv[i*2+1]:0;let k=Math.imul(a*4096|0,73856093)^Math.imul(b*4096|0,19349663)^Math.imul(c*4096|0,83492791)^Math.imul(x+y*257+z*65537,2654435)^r*31^s;k=(k^k>>>15)&h-1;for(;;){const j=H[k];if(j<0){H[k]=m;A[m*3]=a;A[m*3+1]=b;A[m*3+2]=c;N[m*4]=x;N[m*4+1]=y;N[m*4+2]=z;W[m*4]=r;W[m*4+1]=s;W[m*4+2]=t;W[m*4+3]=65535;if(V){V[m*2]=u;V[m*2+1]=v}I[i]=m++;break}if(A[j*3]===a&&A[j*3+1]===b&&A[j*3+2]===c&&N[j*4]===x&&N[j*4+1]===y&&N[j*4+2]===z&&W[j*4]===r&&W[j*4+1]===s&&W[j*4+2]===t&&(!V||V[j*2]===Math.fround(u)&&V[j*2+1]===Math.fround(v))){I[i]=j;break}k=k+1&h-1}}
@@ -80,7 +81,9 @@ export class Tumpuk{
 }
 export const TANAHLIAT=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,metalness:0});
 export const KILAP=new T.MeshStandardMaterial({vertexColors:true,roughness:.32,metalness:.05});
-export const buang=o=>o?.traverse(m=>{if(m.isMesh&&m.geometry)m.geometry.dispose()});
+// bentuk yang dipakai bersama (roda, bodi kendaraan) diberi tanda tetap supaya tidak ikut terbuang
+export const tetap=L=>{for(const g of Object.values(L||{}))if(g?.isBufferGeometry)g.userData.tetap=1;else if(g&&typeof g==='object'&&!ArrayBuffer.isView(g)&&!g.isMaterial&&!g.isTexture)tetap(g);return L};
+export const buang=o=>o?.traverse(m=>{if(m.isMesh&&m.geometry&&!m.geometry.userData.tetap)m.geometry.dispose()});
 
 // kanvas gambar dikosongkan setelah masuk kartu grafis, supaya memori HP tidak penuh dan game tidak tertutup sendiri
 export const lepasKanvas=t=>{t.onUpdate=()=>{t.onUpdate=null;const c=t.image;if(c?.getContext)c.width=c.height=1};return t};

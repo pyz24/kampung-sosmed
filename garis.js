@@ -1,6 +1,6 @@
 // Pita penunjuk arah di permukaan jalan. Bentuknya dibuat sekali tiap rute, lalu yang bergerak hanya angka di kartu gambar, jadi tidak pernah bergetar.
 // Hanya dilihat pemainnya sendiri: tidak ada yang dikirim ke pemain lain.
-import {T} from './alat.js?v=434c63c9';
+import {T} from './alat.js?v=0e497493';
 const MAKS=420,JARAK=1.25,lm=(a,b,u)=>a+(b-a)*u;
 // sudut tajam dibulatkan, lalu titiknya diratakan jaraknya
 export const luruskan=R=>{let P=[];for(const q of R)if(!P.length||Math.hypot(q[0]-P.at(-1)[0],q[1]-P.at(-1)[1])>1.6)P.push([q[0],q[1]]);const e=R.at(-1);if(P.length>1)P[P.length-1]=[e[0],e[1]];if(P.length<2)return null;

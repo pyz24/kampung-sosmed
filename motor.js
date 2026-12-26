@@ -1,7 +1,7 @@
 // Motor: matik, bebek, naked, sport, dan klasik. Semua model dan mereknya rekaan sendiri. Menghadap +z
-import {T,Tumpuk,tabung,donat,kotakB,putar,bola,kapsul} from './alat.js?v=434c63c9';
-import {BARUM,rangkaMotor} from './kendaraan.js?v=434c63c9';
-import {LAMPUM,plat} from './mobil.js?v=434c63c9';
+import {tetap,T,Tumpuk,tabung,donat,kotakB,putar,bola,kapsul} from './alat.js?v=0e497493';
+import {BARUM,rangkaMotor} from './kendaraan.js?v=0e497493';
+import {LAMPUM,plat} from './mobil.js?v=0e497493';
 const PI=Math.PI;
 export const MOTOR=[
  {n:'Kliwir Matic 125',s:'Matic',h:300000,v:11.5,r:.245,w:1.26},
@@ -18,7 +18,7 @@ const gumpal=(L,n=20)=>{const P=[],I=[],M=L.length;L.forEach(([z,y,w,h,e=2.4])=>
 const pipa=(t,P,r,c)=>{const k=new T.CatmullRomCurve3(P.map(p=>new T.Vector3(...p))),g=new T.TubeGeometry(k,P.length*7,r,9);t.isi(g,c)};
 const RD=new Map,rodaM=(jenis,r)=>{const k=jenis+r;if(RD.has(k))return RD.get(k);const b=new Tumpuk,p=new Tumpuk,tb=jenis==='matik'?.052:jenis==='bebek'?.038:jenis==='klasik'?.05:.062;b.isi(donat(r-tb,tb),'#131416',{r:[0,PI/2,0],s:[1,1,1.05]});const ri=r-tb*1.7;p.isi(donat(ri,.013),jenis==='sport'||jenis==='naked'?'#2b2e34':'#c3c8cf',{r:[0,PI/2,0],s:[1,1,3]});p.isi(tabung(.035,.035,.12,18),'#8f949b',{r:[0,0,PI/2]});
  if(jenis==='klasik'||jenis==='bebek')for(let i=0;i<28;i++){const a=i/28*PI*2;p.isi(tabung(.0022,.0022,ri,5),'#d5d9de',{p:[(i%2?1:-1)*.02,Math.cos(a)*ri/2,Math.sin(a)*ri/2],r:[a,0,(i%2?1:-1)*.13]})}else{const n=jenis==='matik'?5:7,c=jenis==='matik'?'#b9bec6':'#2b2e34';for(let i=0;i<n;i++){const a=i/n*PI*2;p.isi(kotakB(.030,ri,.030,.008),c,{p:[0,Math.cos(a)*ri/2,Math.sin(a)*ri/2],r:[a,0,0]})}}
- p.isi(tabung(r*.48,r*.48,.006,30),'#a7adb5',{p:[.062,0,0],r:[0,0,PI/2]});p.isi(tabung(r*.24,r*.24,.008,24),'#3a3d44',{p:[.063,0,0],r:[0,0,PI/2]});const v=[b.jadi(BAN).geometry,p.jadi(LG).geometry];RD.set(k,v);return v},BAN=new T.MeshStandardMaterial({vertexColors:true,roughness:.9});
+ p.isi(tabung(r*.48,r*.48,.006,30),'#a7adb5',{p:[.062,0,0],r:[0,0,PI/2]});p.isi(tabung(r*.24,r*.24,.008,24),'#3a3d44',{p:[.063,0,0],r:[0,0,PI/2]});const v=[b.jadi(BAN).geometry,p.jadi(LG).geometry];tetap(v);RD.set(k,v);return v},BAN=new T.MeshStandardMaterial({vertexColors:true,roughness:.9});
 const mesin=(t,z,y,s=1,c='#8d9299')=>{t.isi(gumpal([[-.17,0,.09,.07,3],[-.15,0,.115,.10,3],[.10,0,.115,.105,3],[.15,0,.09,.075,3]],18),c,{p:[0,y,z],s});t.isi(tabung(.085,.085,.05,24),'#6d727a',{p:[.115*s,y,z-.06],r:[0,0,PI/2],s});t.isi(tabung(.07,.07,.05,24),'#6d727a',{p:[-.115*s,y,z+.03],r:[0,0,PI/2],s});for(let i=0;i<7;i++)t.isi(kotakB(.165,.012,.15,.004),'#7d828a',{p:[0,y+.10*s+i*.024*s,z+.10+i*.007],r:[.25,0,0],s});t.isi(kotakB(.13,.08,.13,.02),'#5d6168',{p:[0,y+.29*s,z+.155],r:[.25,0,0],s})};
 export function buatMotor(j,w){const I=BARUM[j];if(!I)return buatLamaM(j,w);const q=rangkaMotor(I,w,LAMPUM,g=>{for(const r of q.userData.roda)r.visible=false;g.add(buatLamaM(j,w))}),[y,z,l]=I.plat,p=new T.Mesh(new T.PlaneGeometry(l,l*.3),new T.MeshStandardMaterial({map:plat(),roughness:.5}));p.position.set(0,y,z-.004);p.rotation.set(-.40,PI,0,'YXZ');q.userData.isi.add(p);return q}
 export function buatLamaM(j,w){const m=MOTOR[j]||MOTOR[0],jn=['matik','bebek','klasik','naked','sport'][j]||'matik',q=new T.Group,g=new T.Group,zb=-m.w/2,zd=m.w/2,r=m.r,c=new Tumpuk,h=new Tumpuk,l=new Tumpuk,cat=CAT(w),tm=(a,M,p,ro)=>{const s=new T.Mesh(a,M);if(p)s.position.set(...p);if(ro)s.rotation.set(...ro);s.castShadow=s.receiveShadow=true;g.add(s);return s};q.add(g);
