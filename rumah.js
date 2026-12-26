@@ -1,9 +1,9 @@
 // Enam rumah yang bisa dimasuki: dinding dengan jendela kaca, pintu yang membuka sendiri, perabot tiap ruangan, tangga, dan kolam renang.
 // Titik lokal: x ke kanan, z ke arah jalan. Arah rumah hanya 0 atau PI, jadi balok lantainya selalu lurus.
-import {DEKAT,T,Tumpuk,TANAHLIAT,bola as bolaP,tabung as tabungP,kotak,putar as putarP} from './alat.js?v=3241fe10';
-import {rancang,MALAMI} from './istana.js?v=3241fe10';
-import {U} from './nyata.js?v=3241fe10';
-import {permukaan,kaustik} from './alun.js?v=3241fe10';
+import {DEKAT,T,Tumpuk,TANAHLIAT,bola as bolaP,tabung as tabungP,kotak,putar as putarP} from './alat.js?v=69e23bdd';
+import {rancang,MALAMI} from './istana.js?v=69e23bdd';
+import {U} from './nyata.js?v=69e23bdd';
+import {permukaan,kaustik} from './alun.js?v=69e23bdd';
 // bentuk hemat segitiga, karena satu rumah berisi ratusan benda
 const SM=new Map,ing=(k,f)=>{let g=SM.get(k);if(!g)SM.set(k,g=f());return g},bola=(w=12,h=9)=>bolaP(Math.min(w,12),Math.min(h,8)),tabung=(a,b,t,n=14,c)=>tabungP(a,b,t,Math.min(n,Math.max(a,b)<.03?6:Math.max(a,b)<.1?10:18),c),kapsul=(r,p)=>ing('k'+r+','+p,()=>new T.CapsuleGeometry(r,p,2,7)),donat=(R,r,l=Math.PI*2)=>ing('d'+[R,r,l],()=>new T.TorusGeometry(R,r,5,l>4?18:9,l)),putar=(t,n=18)=>putarP(t,Math.min(n,18)),
  kotakB=(x,y,z,r=.03)=>ing('b'+[x,y,z,r],()=>{if(Math.min(x,y,z)<.035)return kotak(x,y,z);r=Math.min(r,x/2.2,y/2.2,z/2.2);const P=[],N=[],I=[],h=[x/2,y/2,z/2],id={},v=(s,m)=>{const k=s+'|'+m;if(id[k]!==undefined)return id[k];const S=s.split(',').map(Number),p=S.map((q,i)=>q*(h[i]-(i===m?0:r))),n=S.map((q,i)=>q*(i===m?1:.28)),l=Math.hypot(...n);P.push(...p);N.push(...n.map(q=>q/l));return id[k]=P.length/3-1},f=(...q)=>{const a=q.map(i=>new T.Vector3(P[i*3],P[i*3+1],P[i*3+2])),n=a[1].clone().sub(a[0]).cross(a[2].clone().sub(a[0])),c=a[0].clone().add(a[1]).add(a[2]),b=n.dot(c)>0?q:[...q].reverse();for(let i=1;i<b.length-1;i++)I.push(b[0],b[i],b[i+1])};

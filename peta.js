@@ -1,5 +1,5 @@
 // Penunjuk jalan: rute lewat jalan kampung, peta kecil di layar, dan garis rute di Peta HP.
-import {JALUR,SETAPAK,titikJalan,garisPantai,SUNGAI} from './denah.js?v=3241fe10';
+import {JALUR,SETAPAK,titikJalan,garisPantai,SUNGAI} from './denah.js?v=69e23bdd';
 let N=null,E=null;const jr=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const siap=()=>{if(N)return;N=[];E=[];const tb=(P,m,w)=>{const L=titikJalan(P,4).map(q=>[q[0],q[1]]),e=P[P.length-1];if(!L.length||jr(L[L.length-1],e)>.5)L.push([e[0],e[1]]);const a=N.length;L.forEach((q,i)=>{N.push([q[0],q[1],w]);E.push([]);if(i){const d=jr(q,L[i-1])*m;E[a+i].push([a+i-1,d]);E[a+i-1].push([a+i,d])}})};
  for(const j of JALUR)tb(j.p,1,j.w);for(const s of SETAPAK)tb(s,1.5,1.9);
