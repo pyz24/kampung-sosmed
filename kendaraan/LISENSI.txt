@@ -4,6 +4,11 @@ sport : "Car Concept" oleh Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH
         https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
         Lisensi CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
-mpv, matik, maxi, bebek : "Luxury MPV", "Maxi scooter, elegant", "Maxi scooter, sport", "Underbone motorcycle" oleh PandhuWibowo, dari Asia 3D Assets.
+mpv, maxi, bebek : "Luxury MPV", "Maxi scooter, sport", "Underbone motorcycle" oleh PandhuWibowo, dari Asia 3D Assets.
         https://github.com/PandhuWibowo/asia-3d-assets
         Lisensi CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+matik : "Honda Vario Modification" oleh seenkonkgrng (https://sketchfab.com/idnafaakn), dari Sketchfab.
+        https://sketchfab.com/3d-models/honda-vario-modification-6a7938c7fa46451e8f9899be7add00a6
+        Lisensi CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+        Perubahan: warna hitam, bodi dan suspensi ditinggikan, ban dilebarkan, jumlah segitiga diringkas.

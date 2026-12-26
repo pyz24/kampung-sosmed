@@ -1,6 +1,6 @@
 // Kendaraan nyata dari model 3D .glb berlisensi terbuka (lihat kendaraan/LISENSI.txt), diringkas jadi tiga tingkat rincian: dekat, sedang, jauh
-import {T,RINGAN,Tumpuk,tabung,kotakB} from './alat.js?v=777b3267';
-import {buka} from './tokoh.js?v=777b3267';
+import {T,RINGAN,Tumpuk,tabung,kotakB} from './alat.js?v=206fcd1a';
+import {buka} from './tokoh.js?v=206fcd1a';
 const PI=Math.PI,SIAP=new Map;
 export const muatK=n=>{if(!SIAP.has(n)){const j=buka('../kendaraan/'+n).then(({h,b,o})=>({pusat:h.pusat,t:h.t.map(H=>Object.fromEntries(Object.entries(H).map(([bn,L])=>[bn,L.map(d=>{const G=new T.BufferGeometry,a=(C,x,c)=>new C(b,o+x,c),A=(n,v,c,z)=>G.setAttribute(n,new T.BufferAttribute(v,c,z));A('position',Float32Array.from(a(Int16Array,d.p,d.n*3),v=>v/8000),3);A('normal',a(Int8Array,d.r,d.n*4),4,true);if(d.c){A('color',a(Uint8Array,d.c,d.n*4),4,true);A('sifat',a(Uint8Array,d.s,d.n*4),4,true)}G.setIndex(new T.BufferAttribute(a(Uint16Array,d.i,d.m),1));G.computeBoundingSphere();return{k:d.k,G}})])))}));j.catch(()=>SIAP.delete(n));SIAP.set(n,j)}return SIAP.get(n)};
 // satu bahan untuk semua selain cat dan kaca. Kasar, logam, dan jenis lampu dibaca per titik. uL lampu malam, uR rem, uS sein kiri dan kanan
@@ -17,7 +17,7 @@ const kilap=(m,k)=>{m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.repl
 clearcoatRadiance*=${k.toFixed(1)};
 #endif
 radiance*=${(1+(k-1)*.45).toFixed(2)};`);if(RINGAN)s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',LANGITK(k)+'\n#include <opaque_fragment>')};m.customProgramCacheKey=()=>'kilap'+k;return m};
-export const catK=w=>kilap(new T.MeshPhysicalMaterial({color:w,metalness:.6,roughness:.26,clearcoat:1,clearcoatRoughness:.03,side:T.DoubleSide}),new T.Color(w).getHSL({}).l<.12?4.5:1.8);
+export const catK=(w,k=4.5)=>kilap(new T.MeshPhysicalMaterial({color:w,metalness:.6,roughness:.26,clearcoat:1,clearcoatRoughness:.03,side:T.DoubleSide}),new T.Color(w).getHSL({}).l<.12?k:1.8);
 KACA=kilap(new T.MeshPhysicalMaterial({color:'#0a0f12',roughness:.03,metalness:0,transparent:true,opacity:.42,side:T.DoubleSide,depthWrite:false}),2.2);
 const JD=RINGAN?[9,24]:[15,42];
 // pasang tiga tingkat rincian satu bagian ke induknya
@@ -35,12 +35,12 @@ const kit=(g,I,sayap)=>{const m=new T.Group,B=(a,M,p,r)=>{const s=new T.Mesh(a,M
 const S0={berkas:'sport',sk:[.88,.98,.98],as:[1.485,-1.31],rx:.98,r:.38,L:4.33,zb:-1.93,plat:[[.50,-1.955,1]],knalpot:[[-.44,.30,-1.98],[-.31,.30,-1.98],[.31,.30,-1.98],[.44,.30,-1.98]],duduk:[.27,.44],kursi:[[0,.44],[.53,-.10],[-.53,-.10]]};
 export const BARU={2:{...S0,sayap:1},3:{...S0,sayap:0},4:{...S0,sayap:2},1:{berkas:'mpv',sk:[.90,.92,.94],as:[1.53,-1.47],rx:.79,r:.37,L:4.98,zb:-2.45,plat:[[.455,2.512],[.80,-2.508,1]],knalpot:[[-.62,.25,-2.47]],duduk:[.72,.42],kursi:[[-.38,.42],[.38,.42],[.38,-.62],[-.38,-.62]]}};
 BARU[6]={...BARU[1],mod:1};
-export const BARUM={0:{berkas:'matik',jn:'skuter',r:.255,duduk:[.79,-.07],knalpot:[[-.17,.36,-.94]],step:[.18,.34,.08],setang:[1.03,.34],plat:[.60,-1.002,.27]},1:{berkas:'bebek',jn:'kuda',r:.285,duduk:[.775,-.10],knalpot:[[-.17,.30,-.93]],step:[.19,.31,.02],setang:[1.02,.31],plat:[.545,-.983,.235]},4:{berkas:'maxi',jn:'skuter',r:.25,duduk:[.79,-.07],knalpot:[[-.17,.36,-.94]],step:[.18,.34,.08],setang:[1.03,.34],plat:[.60,-1.002,.27]}};
+export const BARUM={0:{berkas:'matik',jn:'skuter',kilap:.8,r:.236,duduk:[.735,-.075],knalpot:[[-.18,.37,-.76]],step:[.18,.27,.08],setang:[.93,.31],plat:[.60,-.925,.24]},1:{berkas:'bebek',jn:'kuda',r:.285,duduk:[.775,-.10],knalpot:[[-.17,.30,-.93]],step:[.19,.31,.02],setang:[1.02,.31],plat:[.545,-.983,.235]},4:{berkas:'maxi',jn:'skuter',r:.25,duduk:[.79,-.07],knalpot:[[-.17,.36,-.94]],step:[.18,.34,.08],setang:[1.03,.34],plat:[.60,-1.002,.27]}};
 // roda: kiri dan kanan memakai bentuk yang sama, dicerminkan
 export function rangkaMobil(I,w,lampu,cadangan){const q=new T.Group,g=new T.Group,u={uL:lampu,uR:{value:0},uS:{value:new T.Vector2}},bhn={cat:catK(w),aneka:aneka(u)},RR=[],DP=[];q.add(g);g.scale.set(...I.sk);for(const s of[-1,1])for(const z of I.as){const h=new T.Group,p=new T.Group;h.rotation.order='YXZ';h.position.set(s*I.rx,I.r,z);if(s<0)p.rotation.y=PI;h.add(p);h.userData.p=p;g.add(h);RR.push(h);if(z>0)DP.push(h)}
  q.userData={roda:RR,depan:DP,r:I.r*I.sk[1],mobil:1,L:I.L*I.sk[2],lampu,rem:u.uR,sein:u.uS.value,u:0,knalpot:I.knalpot.map(a=>a.map((v,i)=>v*I.sk[i])),duduk:[I.duduk[0]*I.sk[1],I.duduk[1]*I.sk[2]],blk:[I.duduk[0]*I.sk[1],I.kursi[I.kursi.length-1][1]*I.sk[2]],kursi:I.kursi.map(([x,z])=>[x*I.sk[0],z*I.sk[2]]),isi:g,siap:null};
  q.userData.siap=muatK(I.berkas).then(D=>{pasang(g,D,'badan',bhn);for(const h of RR)pasang(h.userData.p,D,'roda',bhn,false);if(I.berkas==='sport')kit(g,I,I.sayap)}).catch(()=>cadangan?.(g));return q}
-export function rangkaMotor(I,w,lampu,cadangan){const q=new T.Group,g=new T.Group,F=new T.Group,u={uL:lampu,uR:{value:0},uS:{value:new T.Vector2}},bhn={cat:catK(w),aneka:aneka(u)},a=new T.Group,b=new T.Group;q.add(g);g.add(F,b);F.add(a);const sdg=new T.Group;g.add(sdg);
+export function rangkaMotor(I,w,lampu,cadangan){const q=new T.Group,g=new T.Group,F=new T.Group,u={uL:lampu,uR:{value:0},uS:{value:new T.Vector2}},bhn={cat:catK(w,I.kilap),aneka:aneka(u)},a=new T.Group,b=new T.Group;q.add(g);g.add(F,b);F.add(a);const sdg=new T.Group;g.add(sdg);
  q.userData={roda:[b,a],r:I.r,duduk:I.duduk,motor:I.jn,F,badan:g,step:I.step,setang:I.setang,standar:sdg,rem:u.uR,sein:u.uS.value,knalpot:I.knalpot,isi:g,siap:null};
  q.userData.siap=muatK(I.berkas).then(D=>{const P=D.pusat;F.position.set(...P.setang);a.position.set(P.rodaD[0]-P.setang[0],P.rodaD[1]-P.setang[1],P.rodaD[2]-P.setang[2]);b.position.set(...P.rodaB);pasang(g,D,'badan',bhn);pasang(F,D,'setang',bhn);pasang(a,D,'rodaD',bhn);pasang(b,D,'rodaB',bhn)}).catch(()=>cadangan?.(g));return q}
 // untuk kendaraan parkir kota: titik satu tingkat dijadikan daftar [x,y,z,nx,ny,nz,r,g,b], mengilap dan kusam
