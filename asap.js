@@ -1,5 +1,5 @@
 // Efek kendaraan: asap knalpot, asap ban, cipratan air, api NOS. Semua butir digambar sekali jalan
-import {T,RINGAN} from './alat.js?v=83eb02bf';
+import {T,RINGAN} from './alat.js?v=777b3267';
 const N=RINGAN?120:240,ACAK=Math.random,PI=Math.PI;
 export class Efek{constructor(D,air){this.D=D;this.air=air;const g=this.g=new T.BufferGeometry,A=(n,k)=>{const a=new T.BufferAttribute(new Float32Array(N*k),k);a.setUsage(T.DynamicDrawUsage);g.setAttribute(n,a);return a.array};this.p=A('position',3);this.w=A('warna',4);this.u=A('ukur',2);this.b=Array.from({length:N},()=>({h:0,t:1,x:0,y:0,z:0,a:0,c:0,d:0,s:0,e:0,k:0,o:0}));this.n=0;this.hidup=0;
   const m=this.m=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{T0:{value:600},Lt:{value:1}},vertexShader:`attribute vec4 warna;attribute vec2 ukur;uniform float T0;varying vec4 vW;varying float vR;void main(){vW=warna;vR=ukur.y;vec4 q=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*q;gl_PointSize=min(420.,ukur.x*T0/max(.3,-q.z));}`,

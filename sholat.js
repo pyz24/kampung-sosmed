@@ -1,10 +1,10 @@
 // Sholat di mushola: jamaah bersama imam pada waktunya, memilih imam di luar waktu itu, atau sholat sendiri. Bacaan tidak disuarakan.
-import {T} from './alat.js?v=83eb02bf';
-import {Tokoh} from './tokoh.js?v=83eb02bf';
-import {TEMPAT} from './denah.js?v=83eb02bf';
-import {Ngaji,urutan,keras} from './bacaan.js?v=83eb02bf';
-import {SHOLAT,jadwal,waktuKini,teksJam,susun,lama,cariGerak,terlewat} from './waktu.js?v=83eb02bf';
-import {ADZAN,lamaAdzan,WUDHU,WIRID,DOA,poseIbadah} from './ibadah.js?v=83eb02bf';
+import {T} from './alat.js?v=777b3267';
+import {Tokoh} from './tokoh.js?v=777b3267';
+import {TEMPAT} from './denah.js?v=777b3267';
+import {Ngaji,urutan,keras} from './bacaan.js?v=777b3267';
+import {SHOLAT,jadwal,waktuKini,teksJam,susun,lama,cariGerak,terlewat} from './waktu.js?v=777b3267';
+import {ADZAN,lamaAdzan,WUDHU,WIRID,DOA,poseIbadah} from './ibadah.js?v=777b3267';
 export {SHOLAT,teksJam};
 const PI=Math.PI,[MX,MZ]=TEMPAT.mushola,FL=.49,saf=(i,k)=>[MX-4.7+k*1.175,MZ-3.0+i*1.25];
 export const diMushola=p=>Math.abs(p.x-MX)<5.4&&Math.abs(p.z-MZ)<4.7;
@@ -84,7 +84,7 @@ export class Sholat{
   const L=z.f==='doa'?DOA:WIRID,q=L[z.i],r=this.ng.maju([z.f,z.i,z.t].join(),q[1],t,this.k.suara()?1:0),c=q[2]?Math.max(1,Math.min(q[2],this.ng.i+1)):0;b.textContent=z.f==='doa'?'Berdoa':'Wirid';s.textContent=`${q[0]}${c?`, ${c} dari ${q[2]}`:''}`;sm.textContent=`${z.i+1} dari ${L.length}`;if(r)this.tulis(r);if(t>.6&&!this.ng.sibuk)this.lanjutDzikir()}
  // ---- adzan dan pengingat
  gerakAdzan(d){const w=this.waktu();let e=this.adzan(w),un=w.n;if(e>=0)this.uji0=0;else if(this.uji0){e=(performance.now()-this.uji0)/1000;un=1;if(e>lamaAdzan(1)+40){this.uji0=0;e=-1}}const on=e>=0&&this.k.suara();if(this.k.suara()&&(e>=0||w.n!==0&&w.jamLanjut*3600-this.k.jam()*3600>0&&w.jamLanjut*3600-this.k.jam()*3600<150)&&this.azu!==(e>=0?w.n:w.lanjut)){this.azu=e>=0?w.n:w.lanjut;this.az.simpan(ADZAN[this.azu===0?1:0].map(q=>q[3]))}if(!on){this.az.henti();this.azq=null;return}this.az.buka();const sibuk=this.aku?.solo||this.dz;this.azq=this.az.maju(['az',this.tgk(),un,this.uji0||0].join(),ADZAN[un===0?1:0],e,sibuk?.12:.80+.35*Math.max(0,1-d/60));if(this.uji0&&!this.az.sibuk)this.uji0=0}
- ingatkan(dt){if((this.cw=(this.cw||0)+dt)<2)return;this.cw=0;const main=this.k.mode()==='main',g=this.g,w=this.waktu(),h=this.k.jam(),nama=n=>n===1&&w.hari===5?'Jumat':SHOLAT[n][0],tampil=(ku,a,b,dtk)=>{if(this.umum===ku)return;this.umum=ku;g.children[0].textContent=a;g.children[1].textContent=b;g.hidden=false;this.gt=Date.now()+dtk*1000};if(this.gt&&Date.now()>this.gt||!main){if(!g.hidden){g.hidden=true}if(this.gt&&Date.now()>this.gt)this.gt=0}else if(this.gt&&g.hidden)g.hidden=false;if(!main)return;const ku=this.tgk(),sisa=(w.jamLanjut-h)*60;
+ ingatkan(dt){if((this.cw=(this.cw||0)+dt)<2)return;this.cw=0;const main=this.k.mode()==='main'&&!this.k.sibuk?.(),g=this.g,w=this.waktu(),h=this.k.jam(),nama=n=>n===1&&w.hari===5?'Jumat':SHOLAT[n][0],tampil=(ku,a,b,dtk)=>{if(this.umum===ku)return;this.umum=ku;g.children[0].textContent=a;g.children[1].textContent=b;g.hidden=false;this.gt=Date.now()+dtk*1000};if(this.gt&&Date.now()>this.gt||!main){if(!g.hidden){g.hidden=true}if(this.gt&&Date.now()>this.gt)this.gt=0}else if(this.gt&&g.hidden)g.hidden=false;if(!main)return;const ku=this.tgk(),sisa=(w.jamLanjut-h)*60;
   if(w.n>=0&&w.lewat<900&&!this.sudah(w.n))tampil(ku+'a'+w.n,`Waktunya sholat ${nama(w.n)}`,`${teksJam(this.jd.jam[w.n])}. ${this.adzan(w)>=0?namaOrang('N1')+' sedang adzan di mushola.':'Jamaah di mushola sudah siap.'}`,22);
   else if(sisa>0&&sisa<=10&&(w.lanjut>0||h<w.jamLanjut))tampil(ku+'b'+w.lanjut,`${Math.ceil(sisa)} menit lagi ${nama(w.lanjut)}`,`Masuk waktu ${teksJam(w.jamLanjut)}. Bisa wudhu dari sekarang.`,12);
   else if(w.n>=1&&w.n<4&&sisa>0&&sisa<=25&&!this.sudah(w.n))tampil(ku+'c'+w.n,`Waktu ${nama(w.n)} hampir habis`,`Tinggal ${Math.ceil(sisa)} menit lagi.`,14)}

@@ -1,8 +1,8 @@
 // GoSOSMED: antar penumpang. FoodSOSMED: antar makanan. Tiga orderan sekali narik, dibayar tiap orderan sampai.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,kotakB} from './alat.js?v=83eb02bf';
-import {Tokoh} from './tokoh.js?v=83eb02bf';
-import {papan,tabrak,bukitT,halangan,KURSI} from './desa.js?v=83eb02bf';
-import {JALUR,titikJalan,jarakGaris} from './denah.js?v=83eb02bf';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,kotakB} from './alat.js?v=777b3267';
+import {Tokoh} from './tokoh.js?v=777b3267';
+import {papan,tabrak,bukitT,halangan,KURSI} from './desa.js?v=777b3267';
+import {level} from './misi.js?v=777b3267';import {JALUR,titikJalan,jarakGaris} from './denah.js?v=777b3267';
 export const tarifJarak=m=>Math.round((17000+m*170)/1000)*1000;
 const PI=Math.PI,pilih=L=>L[Math.random()*L.length|0],putar=(o,a,k)=>{const e=Math.atan2(Math.sin(a-o.rotation.y),Math.cos(a-o.rotation.y));o.rotation.y+=e*Math.min(1,k)};
 export const PANGKAL=[23.9,20.9],ARAH=-PI*.75,diPangkal=(x,z)=>{const c=Math.cos(ARAH),s=Math.sin(ARAH);return[PANGKAL[0]+x*c+z*s,PANGKAL[1]-x*s+z*c]};
@@ -33,7 +33,7 @@ export class Ojek{
  // pesanan dari pemain sungguhan. Penumpang dan pembelinya bergerak, jadi titiknya selalu mengikuti orangnya
  daftar(){const k=this.k;return[...k.LW().values()].filter(w=>w.ps&&w.o&&!w.ps.s&&!w.ps.d&&!w.ps.b&&k.TITIK[w.ps.t]&&!this.tolak.has(w.id+w.ps.no)&&(!w.ps.j||k.menu(w.ps.t)?.[w.ps.m]))}
  dariWarga(w){const k=this.k,s=w.ps,j=s.j?'food':'ojek',T=k.TITIK[s.t],t=k.nama(s.t),v=w.o.root.position,L=()=>{const q=k.LW().get(w.id)?.o?.root.position;return q?[q.x,q.z]:[v.x,v.z]};return{w:w.id,no:s.no,j,o:[w.nama,w.jk==='cewe'?'cewe':'cowo',null],a:'',b:'',na:j==='food'?t:'tempatnya sekarang',nb:j==='food'?'tempatnya sekarang':t,get A(){return j==='food'?T:L()},get B(){return j==='food'?L():this.Bt},Bt:tepi(T),jauh:Math.hypot(v.x-T[0],v.z-T[1])*1.25,tarif:s.u,m:j==='food'?k.menu(s.t)[s.m]:''}}
- ambilWarga(w){const m=this.k.misi();if(!m||m.f)return;m.L[m.i]=this.dariWarga(w);this.terima();this.k.kabar(`Orderan ${w.nama} kamu ambil. Ikuti panah dan peta.`,2800)}
+ ambilWarga(w){const m=this.k.misi();if(!m||m.f)return;m.L[m.i]=this.dariWarga(w);this.terima();this.k.kabar(`Orderan ${w.nama} kamu ambil. Ikuti garis biru.`,2800)}
  terima(){const m=this.k.misi();m.terima=m.L[m.i];m.L[m.i].amb=performance.now();if(this.P&&!this.P.pergi)this.P.pergi=performance.now();this.k.hai();this.k.hud()}
  // yang dilihat pemain lain
  wujud(){const m=this.k.misi();if(!m||!LAYANAN[m.j])return;const q=m.L[m.i],x=v=>Math.round(v*10)/10;if(m.terima!==q||m.usai||m.jeda)return{j:m.j==='food'?1:0,f:0};const p=q.j==='food'?q.B:q.A;return{j:q.j==='food'?1:0,f:m.f,o:q.w?undefined:ORANG.indexOf(q.o),x:q.w?undefined:x(p[0]),z:q.w?undefined:x(p[1]),ke:q.w,no:q.no}}
@@ -51,7 +51,7 @@ export class Ojek{
  sampai(){const k=this.k,m=k.misi(),q=this.q;if(!m?.f||q.ok)return;q.ok=1;if(q.w){m.f=2;m.bawa=0;q.habis=performance.now()+45000;k.bunyi('uang');k.kabar(`Sampai! Dapat ${k.rp(q.tarif)}. Menunggu bintang dari ${q.o[0]}.`,3000);k.hai();k.hud();return}const dtk=(Date.now()-q.t)/1000,wajar=q.jauh/5+(q.j==='food'?28:18),b=dtk<=wajar?5:dtk<=wajar*1.7?4.5:4,tip=b===5?5000:0,P=this.P;
   if(P.bonceng){const M=k.motor(),r=M.rotation.y,s=M.userData.motor?1:1.75;P.bonceng=false;P.o.duduk=0;P.o.root.rotation.z=0;P.o.root.scale.setScalar(1);this.taruh([M.position.x+Math.cos(r)*s,M.position.z-Math.sin(r)*s]);P.o.lambai=1.6;this.kata(`Makasih ${k.sap()}! Bintang ${String(b).replace('.',',')} ya.`)}
   P.pergi=performance.now()+5000;this.beres(b,tip)}
- beres(b,tip){const k=this.k,m=k.misi(),q=this.q;m.bt.push(b);m.dpt+=q.tarif+tip;const S=k.S();S.uang+=q.tarif+tip;S.kenyang=Math.max(0,S.kenyang-5);const o=S.oj||[0,0];S.oj=[o[0]+1,Math.round((o[1]+b)*2)/2];k.bunyi('uang');k.kabar(`Dapat ${k.rp(q.tarif)}${tip?` dan tip ${k.rp(tip)}`:''}. Bintang ${String(b).replace('.',',')}`,3000);
+ beres(b,tip){const k=this.k,m=k.misi(),q=this.q;const S=k.S(),l0=level(S,0),bn=Math.round(q.tarif*l0*.1/1000)*1000,u=q.tarif+tip+bn;m.bt.push(b);m.dpt+=u;S.uang+=u;S.kenyang=Math.max(0,S.kenyang-5);const o=S.oj||[0,0];S.oj=[o[0]+1,Math.round((o[1]+b)*2)/2];k.bunyi('uang');k.kabar(`Dapat ${k.rp(q.tarif)}${tip?`, tip ${k.rp(tip)}`:''}${bn?`, bonus level ${k.rp(bn)}`:''}. Bintang ${String(b).replace('.',',')}`,3000);k.catat(l0);
   m.f=0;m.bawa=0;m.i++;if(m.i>=m.n){m.i=m.n-1;m.usai=1;k.hud();k.hai();setTimeout(()=>k.selesai(),2300);return}{const w=this.daftar()[0];m.L[m.i]=w?this.dariWarga(w):this.orderan(m.j,q)}m.jeda=performance.now()+2300;k.hai();k.hud()}
  // memastikan pesanan pemain masih berlaku, dan memindah tahap begitu dia naik
  cek(m,n){const k=this.k,q=this.q;if(!q?.w||m.terima!==q)return;const w=k.LW().get(q.w),s=w?.ps,sah=s&&s.no===q.no;if(m.f===2){if(sah&&s.b)this.beres(s.b,s.tp);else if(n>q.habis||!sah)this.beres(5,0);return}const buang=t=>{this.tolak.add(q.w+q.no);k.kabar(t,3200);m.f=0;m.bawa=0;const v=this.daftar()[0];m.L[m.i]=v?this.dariWarga(v):this.orderan(m.j,q);m.jeda=n+2600;k.hai();k.hud()};if(sah&&s.s&&s.s!==k.id())return buang(`${q.o[0]} sudah diambil driver lain.`);if(sah&&s.s){q.sah=1;q.hl=0}else{q.hl=q.hl||n;if(n-q.hl>9000)return buang(`${q.o[0]} membatalkan pesanan.`)}if(q.j!=='ojek')return;const ikut=w?.n===k.id();if(ikut&&!m.f){m.f=1;k.bunyi('duduk');k.kabar(`${q.o[0]} sudah naik. Antar ke ${q.nb}.`,2800);k.hai();k.hud()}else if(!ikut&&m.f===1){q.lp=q.lp||n;if(n-q.lp>2500){m.f=0;q.lp=0;k.hai();k.hud()}}else q.lp=0}

@@ -1,6 +1,6 @@
 // Kendaraan nyata dari model 3D .glb berlisensi terbuka (lihat kendaraan/LISENSI.txt), diringkas jadi tiga tingkat rincian: dekat, sedang, jauh
-import {T,RINGAN,Tumpuk,tabung,kotakB} from './alat.js?v=83eb02bf';
-import {buka} from './tokoh.js?v=83eb02bf';
+import {T,RINGAN,Tumpuk,tabung,kotakB} from './alat.js?v=777b3267';
+import {buka} from './tokoh.js?v=777b3267';
 const PI=Math.PI,SIAP=new Map;
 export const muatK=n=>{if(!SIAP.has(n)){const j=buka('../kendaraan/'+n).then(({h,b,o})=>({pusat:h.pusat,t:h.t.map(H=>Object.fromEntries(Object.entries(H).map(([bn,L])=>[bn,L.map(d=>{const G=new T.BufferGeometry,a=(C,x,c)=>new C(b,o+x,c),A=(n,v,c,z)=>G.setAttribute(n,new T.BufferAttribute(v,c,z));A('position',Float32Array.from(a(Int16Array,d.p,d.n*3),v=>v/8000),3);A('normal',a(Int8Array,d.r,d.n*4),4,true);if(d.c){A('color',a(Uint8Array,d.c,d.n*4),4,true);A('sifat',a(Uint8Array,d.s,d.n*4),4,true)}G.setIndex(new T.BufferAttribute(a(Uint16Array,d.i,d.m),1));G.computeBoundingSphere();return{k:d.k,G}})])))}));j.catch(()=>SIAP.delete(n));SIAP.set(n,j)}return SIAP.get(n)};
 // satu bahan untuk semua selain cat dan kaca. Kasar, logam, dan jenis lampu dibaca per titik. uL lampu malam, uR rem, uS sein kiri dan kanan
