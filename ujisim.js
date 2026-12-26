@@ -1,10 +1,10 @@
 // Pendaftaran driver: tes teori di meja petugas, lalu tes praktik naik motor. Tempatnya tidak ada di peta kampung.
 // Semua yang mendaftar datang ke tempat yang sama, jadi peserta lain ikut terlihat. Kerucut dan garis arah hanya milik masing-masing.
-import {T,RINGAN,Tumpuk,TANAHLIAT,KILAP,tabung,kotakB,bola} from './alat.js?v=206fcd1a';
-import {Tokoh} from './tokoh.js?v=206fcd1a';
-import {papan,halangan,KURSI} from './desa.js?v=206fcd1a';
-import {UJIAN,diUjian} from './denah.js?v=206fcd1a';
-import {tanahNyata,BTANAM} from './nyata.js?v=206fcd1a';
+import {T,RINGAN,Tumpuk,TANAHLIAT,KILAP,tabung,kotakB,bola} from './alat.js?v=434c63c9';
+import {Tokoh} from './tokoh.js?v=434c63c9';
+import {papan,halangan,KURSI} from './desa.js?v=434c63c9';
+import {UJIAN,diUjian} from './denah.js?v=434c63c9';
+import {tanahNyata,BTANAM} from './nyata.js?v=434c63c9';
 const PI=Math.PI,[X0,Z0]=[UJIAN.x,UJIAN.z],W=(x,z)=>[X0+x,Z0+z],acak=L=>{L=[...L];for(let i=L.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[L[i],L[k]]=[L[k],L[i]]}return L};
 // [pertanyaan, jawaban benar, dua jawaban salah, penjelasan]
 export const SOAL=[
@@ -29,7 +29,7 @@ export class UjiSim{
  // k: {S, D, kabar, bunyi, panel, tutup, hud, pinjam(x,z,ry), kembalikan(), motor(), naik(), laju(), henti(), pindah(x,z,arah), gelap(teks,f), pos, label, taruh, ucap, sap, esc, nama, narik(), lulus()}
  constructor(k){this.k=k;this.on=false;this.f=0;this.G=null;this.P=null}
  get di(){return this.on}
- bangun(){if(this.G)return;const g=this.G=new T.Group,t=new Tumpuk,TK=new Tumpuk,B='#1450d2',P='#f3f1ea';g.position.set(X0,0,Z0);
+ bangun(){if(this.G)return;const g=this.G=new T.Group,t=new Tumpuk,TK=new Tumpuk,B='#1450d2',P='#f3f1ea';g.position.set(X0,-.026,Z0);
   // tanah dan perbukitan yang mengelilingi, supaya terasa tempat lain
   const tn=new Tumpuk;tn.isi(new T.CircleGeometry(150,40).rotateX(-PI/2),'#6f9a4a',{p:[0,-.02,0]});for(let i=0;i<26;i++){const a=i/26*PI*2,r=96+(i*37%17),h=13+(i*53%11);tn.isi(bola(14,8),i%2?'#5f8a42':'#688f49',{p:[Math.cos(a)*r,-3,Math.sin(a)*r],s:[21,h,19]})}
   const tb=new T.Mesh(tn.jadi(TANAHLIAT).geometry,tanahNyata(new T.MeshStandardMaterial({vertexColors:true,roughness:.95})));tb.receiveShadow=true;g.add(tb);
