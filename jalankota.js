@@ -1,7 +1,8 @@
 // Jalanan Kota SOSMED: ruko bata, etalase, balkon, AC, papan neon, kabel, jalan basah memantul, lampu berkabut, gerimis, dan kendaraan lewat.
 // Semua bagian berulang digambar sekaligus, dan pantulan jalan memakai bangunan yang sama yang dicerminkan ke bawah, bukan gambar kedua
-import {T,RINGAN,IRIT,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,DEKAT} from './alat.js?v=1ca15d2f';
-import {nyatakan,U} from './nyata.js?v=1ca15d2f';
+import {rinci} from './detail.js?v=29b53389';
+import {T,RINGAN,IRIT,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,DEKAT} from './alat.js?v=29b53389';
+import {nyatakan,U} from './nyata.js?v=29b53389';
 const PI=Math.PI,acakB=b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296,HURUF='"Barlow Condensed",Barlow,Arial,sans-serif';
 // ---- dinding bata atau plester dengan jendela, noda, dan retakan. y dihitung mutlak supaya cerminannya sama persis
 export const bahanRuko=(geser=184.9,dasar=4.3)=>nyatakan(new T.MeshStandardMaterial({vertexColors:true,roughness:.86}),`vec3 an=abs(vNW);vec3 w0=diffuseColor.rgb;float yy=abs(vW.y),uu=an.x>an.z?vW.z:vW.x;vec2 uvd=vec2(uu,yy);vec3 r1=texture2D(uRinci,uvd*.40).rgb,r2=texture2D(uRinci,uvd*.063+.31).rgb;kt=r1.g*.6+r2.b*.4;
@@ -57,11 +58,13 @@ export const buatRuko=function*({G,TOKO,LB,papan,halangan,RUANG}){
    for(let n=0;n<6;n++)t.isi(kotak(LB/6,.05,1.25),n%2?'#d8d0c0':k,{p:[-H+(n+.5)*LB/6,3.02,.52],r:[.32,0,0]});for(const e of[-1,1])t.isi(kotak(.04,.04,1.2),'#23262b',{p:[e*(H-.1),2.86,.52],r:[.32,0,0]});
    if(r()<.55)t.isi(kotak(1.5,1.1,1.5),'#6f6a62',{p:[(r()-.5)*2.6,h+.75,-3.6]});if(r()<.35)t.isi(tabung(.75,.75,1.5,10),'#c9772f',{p:[(r()-.5)*2.4,h+1.05,-4.6]})});
   {const[x,z]=D(0,-.48),e=(i*3+(i/6|0))%ETL;ET.push([x,1.86,z,a,LB-.6,3.32,(e%4)/4,1-((e>>2)+1)/2,(e%4+1)/4,1-(e>>2)/2])}
-  for(let f=0;f<n;f++)for(let c=-1;c<=1;c++){const y=4.3+f*3.2,p=r();if(p<.24){const[x,z]=D(c*1.9,0);BL.push([x,y+.52,z,a])}else if(p<.46){const[x,z]=D(c*1.9+.02,0);AC.push([x,y+.24,z,a])}}
+  for(let f=0;f<n;f++)for(let c=-1;c<=1;c++){const y=4.3+f*3.2,p=r();if(p<.24){const[x,z]=D(c*1.9,0);rinci('kota','balkon',x,y+.52,z,a)}else if(p<.46){const[x,z]=D(c*1.9+.02,0);rinci('kota','ac',x,y+(f?.24:1.0),z,a)}}
+  // isi etalase, lis atap, pipa, tandon, dan perabot di depan toko
+  {const P=(m,u,v,y=0,q=0,e=1,R=0)=>{const[x,z]=D(u,v);rinci('kota',m,x,y,z,a+q,e);if(R)halangan.push({x,z,r:R})};P('toko-'+'abc'[(i*2+(i/6|0))%3],0,0);P('lis',0,.12,h+.02);P('pipa',H-.42,.02,4.6);if(i%4===1)P('tandon',(i%3-1)*1.2,-3.4,h+.2);if(i%3===0)P('antena',1.6-(i%2)*3.2,-1.4,h+.2);const w=(i*7+(i>>2))%6;if(w===0)P('pottepi',H-.75,.42,0,0,1,.42);if(w===1)P('papanmenu',1.55,1.0,0,.25,1,.28);if(w===2)P('kardus',-H+.95,.45,0,.1,1,.45);if(w===3){P('pottepi',-H+.75,.42,0,0,1,.42);P('kucing-a',H-1,.55,0,.6)}if(w===4)P('papanmenu',-1.6,1.0,0,-.3,1,.28);if(w===5){P('kardus',H-.95,.45,0,-.2,1,.45);P('kucing-b',-H+1.1,.5,0,-.4)}if(i%8===3)P('hidran',H,1.95,0,0,1,.2)}
   if(r()<.80){const[x,z]=D((r()<.5?-1:1)*(H-.25),.02);NE.push([x,6.6+r()*2.2,z,a,(i*5+(i>>2))%12,2.6+r()*.9])}});
  yield;const mb=b.jadi(bahanRuko(),true);G.add(mb);G.add(t.petak(TANAHLIAT,36,true,40));yield;
  const mE=ETALASE(),et=lembar(ET,mE),ne=papanNeon(NE);et.receiveShadow=true;G.add(et,ne);yield;
- const bl=ulang(balkon,BL),aa=ulang(ac,AC);G.add(bl,aa);DEKAT.push([bl,225,46.5,RINGAN?105:150],[aa,225,46.5,RINGAN?100:140]);
+ 
  return{pantul:[mb,et,ne],mE,ne}};
 // ---- perabot jalan: tiang listrik, kabel, patok, rambu gantung, lampu
 export const buatPerabot=({G,t,papan,halangan})=>{const TG=[],KB=[],PT=[],LP=[],Z0=46.5;

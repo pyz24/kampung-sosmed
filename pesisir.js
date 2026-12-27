@@ -1,9 +1,10 @@
 // Kota SOSMED di tengah laut: gedung tinggi, jembatan, dan 50 toko Warung Sosmed yang siap dicari pemiliknya.
 // Gedung cuma kotak dan tabung. Jendelanya dihitung di kartu grafis, jadi seluruh kota satu-dua kali gambar saja
-import {T,RINGAN,IRIT,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,donat,DEKAT} from './alat.js?v=1ca15d2f';
-import {KOTA,JB} from './denah.js?v=1ca15d2f';
-import {nyatakan,U} from './nyata.js?v=1ca15d2f';
-import {ETALASE,selEtalase,lembarT,buatRuko,buatPerabot,buatHujan,Lalulintas} from './jalankota.js?v=1ca15d2f';
+import {rinci} from './detail.js?v=29b53389';
+import {T,RINGAN,IRIT,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,donat,DEKAT} from './alat.js?v=29b53389';
+import {KOTA,JB} from './denah.js?v=29b53389';
+import {nyatakan,U} from './nyata.js?v=29b53389';
+import {ETALASE,selEtalase,lembarT,buatRuko,buatPerabot,buatHujan,Lalulintas} from './jalankota.js?v=29b53389';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(505),KACA='#ffe9ae';
 // ---- 50 toko: [x, z tepi depan, arah hadap]. 24 di jalan utama, 24 di jalan lingkar, 2 di tengah
 const LB=5.7;export const TOKO=[];
@@ -47,6 +48,9 @@ export const buatKota=function*({t:_,g,papan,tanam,halangan,RUANG,KURSI}){
  // ---- toko
  const RK=yield*buatRuko({G,TOKO,LB,papan,halangan,RUANG});for(const z of[40-3.25,53+3.25,13.4+3.25,79.6-3.25])for(const x0 of[184.9,230.5])tembok(x0+LB*3,z,LB*6,6.4,13);tembok(219.7-3.25,26.7,6.4,LB,13);tembok(230.3+3.25,66.3,6.4,LB,13);
  yield;
+ // meja kopi berpayung di tepi laut
+ for(const[x,z,r]of[[200,-18.4,.3],[218,-21,1.1],[231,-18.6,2],[252,-20.6,.7],[200,113.6,.4],[222,111.4,1.4],[250,113.8,.9],[293.6,22,1.2],[295.2,46,.2],[293.6,72,.8]]){rinci('kota','mejapayung',x,.03,z,r);halangan.push({x,z,r:.46});for(const s of[-1,1])KURSI.push([x+s*Math.cos(r),z-s*Math.sin(r),Math.atan2(-s*Math.cos(r),s*Math.sin(r)),.47])}
+ for(let i=0;i<(RINGAN?14:26);i++){const x=177+acak()*2,z=12+i*(RINGAN?5.4:2.9);if(Math.abs(z-JB.z)>7)rinci('kota','pottepi',173.6,.04,z,PI/2)}
  // ---- lampu, palem, bangku, kapal
  const PB=buatPerabot({G,t,papan,halangan});{for(const z of[JB.z-4.6,JB.z+4.6]){tanam('kelapa',174.2,z,1.1);halangan.push({x:174.2,z,r:.22})}
   for(let i=0;i<(RINGAN?11:18);i++){const u=i/(RINGAN?11:18),x=170+u*122;for(const z of[-14.4,106.4]){tanam('kelapa',x,z,1+acak()*.3);halangan.push({x,z,r:.24})}}

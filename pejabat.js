@@ -1,6 +1,7 @@
 // Kompleks pejabat di Desa Gelap: sepuluh rumah mewah di tengah desa kumuh. Semua nama, jabatan, dan orangnya karangan
-import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,DEKAT} from './alat.js?v=1ca15d2f';
-import {sorotLampu,kabel} from './jalankota.js?v=1ca15d2f';
+import {rinci} from './detail.js?v=29b53389';
+import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,DEKAT} from './alat.js?v=29b53389';
+import {sorotLampu,kabel} from './jalankota.js?v=29b53389';
 const PI=Math.PI,GLOW='#ffe9ae';
 // [x, z, arah hadap, nama di papan, warna dinding, warna atap, warna mobil]
 export const RUMAHP=[
@@ -13,11 +14,11 @@ export const buatPejabat=function*({g,papan,halangan,RUANG,LAMPU}){
  const G=new T.Group,t=new Tumpuk,ML=[],LP=[];
  const isi=(X,Z,r,x,z,w,d,h)=>{const c=Math.cos(r),s=Math.sin(r),a=X+x*c+z*s,b=Z-x*s+z*c;halangan.push({x:a,z:b,w:w/2,d:d/2,ry:r,rumah:1});if(h)RUANG.push({x:a,z:b,w:w/2,d:d/2,ry:r,y0:-1,y1:h})};
  for(const[i,[X,Z,r,n,c,a,m]]of RUMAHP.entries()){const K=(q,o)=>{const s=Math.sin(r),e=Math.cos(r);ML.push([q,[X+o[0]*e+o[2]*s,o[1],Z-o[0]*s+o[2]*e],r+(o[3]||0)])},tua='#5a2f1c',pt='#fbf8f0';
-  isi(X,Z,r,0,0,W,D,8.6);
+  isi(X,Z,r,0,0,W,D,8.6);rinci('gelap','atap',X,6.98,Z,r,1,a==='#6b2f24'?'#b58876':a==='#3a4254'?'#8295b5':a==='#22262d'?'#6d737d':a==='#5a2f1c'?'#b39478':'#7fa588');for(const[n,u,v,e]of[['semak',-2.9,D/2+2.9,.95],['semak',2.9,D/2+2.9,.95],['semak',-5.4,D/2+2.2,1.5],['semak',-5.6,-1,1.3],['rumput',-5.2,D/2+3.6,1],['batulumut',-4.6,D/2+3.2,1.1]])rinci('gelap',n,X+u*Math.cos(r)+v*Math.sin(r),n==='semak'&&e<1?.38:0,Z-u*Math.sin(r)+v*Math.cos(r),u,e);
   t.dalam(X,0,Z,r,()=>{
    // badan dua lantai, lis, dan atap limas bertingkat
    t.isi(kotak(W+1.2,.34,D+3.4),'#cfc8b8',{p:[0,.1,1]});t.isi(kotak(W,3.3,D),c,{p:[0,1.9,0]});t.isi(kotak(W-.5,3,D-.5),c,{p:[0,5.1,0]});t.isi(kotakB(W+.5,.28,D+.5,.05),pt,{p:[0,3.62,0]});t.isi(kotakB(W+.6,.26,D+.6,.05),pt,{p:[0,6.7,0]});
-   for(let k=0;k<6;k++){const e=1-k/6.4;t.isi(kotak((W+1.5)*e,.36,(D+1.5)*e),k%2?a:new T.Color(a).multiplyScalar(1.18),{p:[0,6.98+k*.34,0]})}t.isi(bola(10,8),'#c9a45c',{p:[0,9.15,0],s:.2});
+   for(let k=0;k<6;k++){const e=(1-k/6.4)*.89;t.isi(kotak((W+1.5)*e,.30,(D+1.5)*e),k%2?a:new T.Color(a).multiplyScalar(1.18),{p:[0,6.92+k*.34,0]})}
    // teras berpilar emas dan balkon
    for(const e of[-3.6,-1.5,1.5,3.6]){t.isi(tabung(.21,.24,3.1,14),pt,{p:[e,1.85,D/2+1.7]});for(const y of[.42,3.28])t.isi(kotakB(.62,.2,.62,.04),'#c9a45c',{p:[e,y,D/2+1.7]})}t.isi(kotakB(8.4,.3,2.3,.05),pt,{p:[0,3.5,D/2+1.05]});
    for(const y of[3.78,4.42])t.isi(kotak(8.3,.09,.12),pt,{p:[0,y,D/2+2.1]});for(let k=0;k<(RINGAN?13:21);k++)t.isi(tabung(.05,.07,.6,6),pt,{p:[-4+k*8/(RINGAN?12:20),4.1,D/2+2.1]});for(const s of[-1,1])t.isi(kotak(.12,.09,2),pt,{p:[s*4.1,4.42,D/2+1.1]});
@@ -26,7 +27,7 @@ export const buatPejabat=function*({g,papan,halangan,RUANG,LAMPU}){
    for(const y of[1.95,5.2])for(const e of y<3?[-3.5,3.5]:[-3.5,0,3.5]){t.isi(kotakB(2,1.9,.16,.04),pt,{p:[e,y,D/2-(y>3?.25:0)+.02]});K([1.66,1.56,.05],[e,y,D/2-(y>3?.25:0)+.12]);for(const k of[-.28,.28])t.isi(kotak(.06,1.56,.05),pt,{p:[e+k,y,D/2-(y>3?.25:0)+.16]});t.isi(kotak(1.7,.06,.05),pt,{p:[e,y+.35,D/2-(y>3?.25:0)+.16]})}
    for(const s of[-1,1])for(const y of[1.95,5.2])for(const e of[-1.9,1.5]){const X1=s*(W/2-(y>3?.25:0));t.isi(kotakB(.16,1.6,1.7,.04),pt,{p:[X1,y,e]});K([.05,1.3,1.4],[X1+s*.09,y,e]);t.isi(kotak(.05,1.3,.06),pt,{p:[X1+s*.14,y,e]})}
    // pagar tembok dengan jeruji emas, gerbang terbuka, pot, patung bola
-   const F=D/2+4.6;for(const s of[-1,1]){t.isi(kotak(4.1,.8,.3),c,{p:[s*4.05,.4,F]});t.isi(kotak(4.2,.12,.4),pt,{p:[s*4.05,.84,F]});for(let k=0;k<(RINGAN?7:12);k++){const x=s*(2.2+k*3.8/(RINGAN?6:11));t.isi(kotak(.05,1,.05),'#1f2226',{p:[x,1.4,F]});t.isi(bola(6,4),'#c9a45c',{p:[x,1.94,F],s:.06})}t.isi(kotak(3.9,.06,.06),'#1f2226',{p:[s*4.05,1.72,F]});t.isi(kotakB(.6,2.3,.6,.05),pt,{p:[s*1.9,1.15,F]});t.isi(bola(12,8),GLOW,{p:[s*1.9,2.5,F],s:.21});t.isi(tabung(.32,.24,.5,12),'#b5613c',{p:[s*2.9,.3,D/2+2.9]});t.isi(bola(8,6),'#3f7a35',{p:[s*2.9,.85,D/2+2.9],s:.42})}
+   const F=D/2+4.6;for(const s of[-1,1]){t.isi(kotak(4.1,.8,.3),c,{p:[s*4.05,.4,F]});t.isi(kotak(4.2,.12,.4),pt,{p:[s*4.05,.84,F]});for(let k=0;k<(RINGAN?7:12);k++){const x=s*(2.2+k*3.8/(RINGAN?6:11));t.isi(kotak(.05,1,.05),'#1f2226',{p:[x,1.4,F]});t.isi(bola(6,4),'#c9a45c',{p:[x,1.94,F],s:.06})}t.isi(kotak(3.9,.06,.06),'#1f2226',{p:[s*4.05,1.72,F]});t.isi(kotakB(.6,2.3,.6,.05),pt,{p:[s*1.9,1.15,F]});t.isi(bola(12,8),GLOW,{p:[s*1.9,2.5,F],s:.21});t.isi(tabung(.32,.24,.5,12),'#b5613c',{p:[s*2.9,.3,D/2+2.9]});}
    // mobil dinas mengkilap di samping teras
    t.isi(kotak(3,.04,4.6),'#8f8b82',{p:[4.6,.03,D/2+2.2]});
   });
