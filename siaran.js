@@ -1,6 +1,6 @@
 // Siaran karaoke: suara MP3 yang sedang diputar dialirkan ke teman di room yang sama lewat server, tidak disimpan di mana pun.
 // Satu paket tiap detik, 32 kHz mono, dipadatkan 4 bit. Paket yang hilang hanya membuat jeda sebentar
-import {padat,urai} from './suara.js?v=9d35436c';
+import {padat,urai} from './suara.js?v=5dbb385d';
 const HZ=32000,JEDA=1.6,KODE=`registerProcessor('siar',class extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/${HZ};this.p=0;this.l=0;this.b=new Float32Array(${HZ});this.k=0}
 process([I]){const a=I[0],b=I[1]||a;if(!a)return true;for(let i=0;i<a.length;i++){const v=(a[i]+b[i])/2;while(this.p<1){this.b[this.k++]=this.l+(v-this.l)*this.p;this.p+=this.r;if(this.k===${HZ}){this.port.postMessage(this.b,[this.b.buffer]);this.b=new Float32Array(${HZ});this.k=0}}this.p-=1;this.l=v}return true}})`;
 export class Siaran{

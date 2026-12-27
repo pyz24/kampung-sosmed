@@ -1,12 +1,12 @@
 // Balapan di Sirkuit SOSMED: 3 lap, 3 mode, sampai 8 pembalap. Server mengatur antrean, jam mulai, dan waktu finis.
 // Pembalap warga (NPC) menyetir sendiri: menyalip, menghindar, memblok, dan bisa ditabrak. Kalau ada beberapa pemain, satu HP jadi
 // tuan rumah yang mengirim keadaan NPC 4 kali sedetik, HP lain menjalankan hitungan yang sama lalu menyesuaikan diri pelan-pelan.
-import {T,RINGAN} from './alat.js?v=9d35436c';
-import {Tokoh} from './tokoh.js?v=9d35436c';
-import {ORANG} from './ojek.js?v=9d35436c';
-import {diSirkuit} from './denah.js?v=9d35436c';
-import {Sirkuit,G,N,PL,LAP,LB,TEPI,ST,TIKUNG,diS,dekatS,kotakStart,garisBalap,pasangBatas,LOKET,PULANGS,PODIUM,DATANG} from './sirkuit.js?v=9d35436c';
-import {badan,dorong,redam,bentur,pagar,HB} from './fisika.js?v=9d35436c';
+import {T,RINGAN} from './alat.js?v=5dbb385d';
+import {Tokoh} from './tokoh.js?v=5dbb385d';
+import {ORANG} from './ojek.js?v=5dbb385d';
+import {diSirkuit} from './denah.js?v=5dbb385d';
+import {Sirkuit,G,N,PL,LAP,LB,TEPI,ST,TIKUNG,diS,dekatS,kotakStart,garisBalap,pasangBatas,LOKET,PULANGS,PODIUM,DATANG} from './sirkuit.js?v=5dbb385d';
+import {badan,dorong,redam,bentur,pagar,HB} from './fisika.js?v=5dbb385d';
 export {diSirkuit};
 const PI=Math.PI,mod=(a,n)=>((a%n)+n)%n,sd=v=>Math.atan2(Math.sin(v),Math.cos(v));
 export const MODE=[['Campuran','Mobil dan motor'],['Mobil saja','Khusus mobil'],['Motor saja','Khusus motor']],HADIAHB=[150000,100000,60000,25000],PENUHB=5,ISI=8;
