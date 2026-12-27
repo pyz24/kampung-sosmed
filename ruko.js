@@ -1,10 +1,10 @@
 // Bagian dalam 50 ruko: minimarket dengan 12 rak. Pemilik memilih isi rak dan harganya, pembeli ambil sendiri lalu bayar di kasir.
 // Satu ruangan dipakai bergantian: digambar di petak milik toko yang sedang dimasuki, jadi sesama pembeli toko itu tetap saling lihat
-import {T,RINGAN,IRIT,Tumpuk,kotak,kotakB,tabung,bola,donat} from './alat.js?v=98b72c00';
-import {muatBenda,bentukBenda} from './boga.js?v=98b72c00';
-import {lembarT} from './jalankota.js?v=98b72c00';
-import {petakRuko,RUKOP} from './denah.js?v=98b72c00';
-import {BENDA} from './jajan.js?v=98b72c00';
+import {T,RINGAN,IRIT,Tumpuk,kotak,kotakB,tabung,bola,donat} from './alat.js?v=9c0cd118';
+import {muatBenda,bentukBenda} from './boga.js?v=9c0cd118';
+import {lembarT} from './jalankota.js?v=9c0cd118';
+import {petakRuko,RUKOP} from './denah.js?v=9c0cd118';
+import {BENDA} from './jajan.js?v=9c0cd118';
 const PI=Math.PI,HURUF='"Barlow Condensed",Barlow,Arial,sans-serif';
 export const NRAK=12,HMIN=500,HMAX=200000,BANYAK=9;
 // kode angka = urutan di daftar ini. Jangan diubah urutannya, hanya boleh ditambah di belakang.
@@ -96,6 +96,9 @@ export class DalamRuko{
  rakUlang(d){if(this.isi){this.g.remove(this.isi);this.buang()}muatBenda('barang').then(()=>{if(!this.br){this.br=1;if(this.isi&&this.i>=0)this.rakUlang(this.dd)}}).catch(()=>{});this.dd=d;const IN={};gambarRak(this.c,d,this.rp);this.tx.needsUpdate=true;const t=new Tumpuk,L=[],C=this.isi=new T.Group;RAK.forEach(([X,Z,r],i)=>{const s=Math.sin(r),c=Math.cos(r),k=i<4,K=k?.62:.46,kol=i%4,br=i>>2,U=[kol/4,1-(br+1)*.2,(kol+1)/4,1-br*.2],V=[kol/4,1-.6-(br+1)*.13333,(kol+1)/4,1-.6-br*.13333],q=d[i],Dn=(x,z)=>[X+x*c+z*s,Z-x*s+z*c];
    for(let n=0;n<4;n++)for(const e of k?[-.56,.56]:[0]){const[a,b]=Dn(e,K+.012);L.push([a,.17+n*.47,b,r,.52,.115,...V])}if(q==='x'){t.dalam(X,0,Z,r,()=>{for(let n=0;n<4;n++)t.isi(kotak(k?2.1:1.86,.36,.03),n%2?'#7d838c':'#8a9099',{p:[0,.41+n*.47,K-.03]})});return}if(!q)return;const B=BARANG[q[0]],[l,h,dp]=UK[B[3]],P=k?2.06:1.84,ls=h>.40?1:1;t.dalam(X,0,Z,r,()=>{for(let n=0;n<4;n++){const y=.187+n*.47,m=Math.max(1,Math.floor(P/(l+.035))),tt=h<.14?3:h<.20?2:1,R9=bentukBenda('b'+q[0]);for(let j=0;j<m;j++)for(let v=0;v<tt;v++){const x=-P/2+(j+.5)*P/m,z=K-.10-dp/2,f=satu(R9?HAMPA:t,B,x,y+v*(h+.006),z,j+n+v);if(R9){const[a,b]=Dn(x,z);(IN[q[0]]??=[]).push([a,y+v*(h+.006),b,r+((j*7+n*3+v)%5-2)*(f?.02:.16)])}if(f){const[a,b]=Dn(f[0],f[2]);L.push([a,f[1],b,r,f[3],f[4],...U])}}}})});
   if(t.p.length)C.add(t.jadi(this.M,false));C.add(lembarT(L,this.mT));{const M=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,V=new T.Vector3,S=new T.Vector3(1,1,1);for(const b in IN)for(const{G}of bentukBenda('b'+b)){const m=new T.InstancedMesh(G,bahanBarang(),IN[b].length);IN[b].forEach((a,i)=>m.setMatrixAt(i,M.compose(V.set(a[0],a[1],a[2]),Q.setFromEuler(E.set(0,a[3],0)),S)));m.computeBoundingSphere();m.userData.rinci=1;C.add(m)}}this.g.add(C)}
+ // satu barang utuh dengan kemasannya. r: nomor rak, b: kode barang
+ barang(r,b){const g=new T.Group,R=bentukBenda('b'+b),t=new Tumpuk,f=satu(R?HAMPA:t,BARANG[b],0,0,0,0);if(R)for(const{G}of R){const m=new T.Mesh(G,bahanBarang());m.userData.rinci=1;g.add(m)}else g.add(t.jadi(this.M,false));if(f){const c=r%4,a=r>>2;g.add(lembarT([[0,f[1],f[2],0,f[3],f[4],c/4,1-(a+1)*.2,(c+1)/4,1-a*.2]],this.mT))}return g}
+ lepasBarang(g){g.parent?.remove(g);for(const m of g.children)if(!m.userData.rinci)m.geometry.dispose()}
  // keranjang di tangan, isinya bertambah
  keranjang(K,d){this.siap();while(this.kj.children.length>1){const m=this.kj.children[1];this.kj.remove(m);if(!m.userData.rinci)m.geometry.dispose()}const A=[];for(const i in K)for(let n=0;n<K[i]&&A.length<8;n++)A.push(d[i][0]);this.kj.visible=A.length>0;if(!A.length)return;const t=new Tumpuk;A.forEach((b,i)=>{const s=.62;t.dalam(-.12+(i%3)*.12,.02+(i/6|0)*.08,i%6<3?-.06:.06,i,()=>{const R=bentukBenda('b'+b);if(!R){satu(t,BARANG[b],0,0,0,i);return}for(const{G}of R){const m=new T.Mesh(G,bahanBarang());m.userData.rinci=1;m.position.set(-.12+(i%3)*.12,.02+(i/6|0)*.08,i%6<3?-.06:.06);m.rotation.y=i;m.scale.setScalar(s);this.kj.add(m)}},s)});if(t.p.length)this.kj.add(t.jadi(this.M,false))}
  ikut(p,h){if(!this.kj.visible)return;this.kj.position.set(p.x+Math.sin(h)*.22-Math.cos(h)*.36,p.y+.62,p.z+Math.cos(h)*.22+Math.sin(h)*.36);this.kj.rotation.y=h+PI/2}

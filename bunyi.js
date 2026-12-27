@@ -50,6 +50,7 @@ export class Bunyi{
    case'foto':s('highpass',3500,2500,.04,.20);s('highpass',3000,2000,.05,.16,{tunda:.085});break;
    case'kunyah':for(let i=0;i<3;i++)s('bandpass',900*r,500,.07,.09,{tunda:i*.17,q:1.4});break;
    case'teguk':for(let i=0;i<2;i++)b(210,430,.11,.10,{tunda:i*.24});break;
+   case'pindai':b(1480,1480,.75,.085);break;
    case'ting':b(2093,2093,1.1,.10,{gema:.3});b(3136,3136,.8,.05);break;
    case'pukul':s('bandpass',700,2400,.12,.12);b(170,60,.13,.26,{tunda:.10});s('lowpass',1600,400,.08,.20,{tunda:.10});break;
    case'hidup':this.rekaman('hidup',1);break;

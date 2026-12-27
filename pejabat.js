@@ -1,7 +1,7 @@
 // Kompleks pejabat di Desa Gelap: sepuluh rumah mewah di tengah desa kumuh. Semua nama, jabatan, dan orangnya karangan
-import {rinci} from './detail.js?v=98b72c00';
-import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,DEKAT} from './alat.js?v=98b72c00';
-import {sorotLampu,kabel} from './jalankota.js?v=98b72c00';
+import {rinci} from './detail.js?v=9c0cd118';
+import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,DEKAT} from './alat.js?v=9c0cd118';
+import {sorotLampu,kabel} from './jalankota.js?v=9c0cd118';
 const PI=Math.PI,GLOW='#ffe9ae';
 // [x, z, arah hadap, nama di papan, warna dinding, warna atap, warna mobil]
 export const RUMAHP=[

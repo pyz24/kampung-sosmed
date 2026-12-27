@@ -1,39 +1,39 @@
-import {Hias,KENTONGAN,bunyiKentongan} from './hias.js?v=98b72c00';
-import {malamBenda} from './boga.js?v=98b72c00';
-import {Ojek,LAYANAN,PANGKAL,ARAH as ARAHOJ,diPangkal} from './ojek.js?v=98b72c00';
-import {Pesan,TUJU,WARUNG} from './pesan.js?v=98b72c00';
-import {titikJalan} from './denah.js?v=98b72c00';import {Pemandu,rute,garisSvg,aturHalangan} from './peta.js?v=98b72c00';
-import {papanJalan,NamaJalan,ALAMAT,alamat} from './jalan.js?v=98b72c00';
-import {IRIT,PANDANG,aturPandang,pasangPandang,RINGAN,HP,T,Tumpuk,TANAHLIAT,bola,tabung,buang,pisahBahan,samakanBahan,varian,kotakB} from './alat.js?v=98b72c00';
-import {Efek} from './asap.js?v=98b72c00';import {Tokoh,ayun,pasangEfek,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=98b72c00';
-import {studio} from './studio.js?v=98b72c00';
-import {Rumput,U} from './nyata.js?v=98b72c00';
-import {Santap} from './santap.js?v=98b72c00';
-import {Kunci,AMAN} from './kunci.js?v=98b72c00';
-import {Bicara,lama,sebut} from './bicara.js?v=98b72c00';
-import {Lahan,TANI,BOS,MAKS,JATAH,MUATAN,URUT} from './lahan.js?v=98b72c00';
-import {Sholat} from './sholat.js?v=98b72c00';
-import {Ronda} from './ronda.js?v=98b72c00';
-import {pasangBayang} from './bayang.js?v=98b72c00';
-import {FOTODAKI,dakiT} from './daki.js?v=98b72c00';
-import {Nikah,HATI} from './nikah.js?v=98b72c00';import {Masak} from './masakan.js?v=98b72c00';import {Sinema} from './sinema.js?v=98b72c00';
-import {DAPUR} from './rumah.js?v=98b72c00';import {Lensa} from './lensa.js?v=98b72c00';import {Toko} from './toko.js?v=98b72c00';import {TOKO} from './pesisir.js?v=98b72c00';import {KOTA as KOTAP} from './denah.js?v=98b72c00';import {Cerita} from './cerita.js?v=98b72c00';import {Detail} from './detail.js?v=98b72c00';import {Antar} from './antar.js?v=98b72c00';import {depanToko} from './pesisir.js?v=98b72c00';import {KLUB} from './gelap.js?v=98b72c00';import {nomorRoom,tengahRoom} from './karaoke.js?v=98b72c00';import {malamKen} from './kendaraan.js?v=98b72c00';import {KIOS,air} from './denah.js?v=98b72c00';import {papan,ARAHSR,diShowroom,JALUR,CADANGAN,PUTAR,alihkan,garisPantai,SUNGAI,HIJAU,diKios,KIOSKU,dSungai,pantai,KUNCIAN,WARNARUMAH,ambilRumah,lantaiMobil,jarakSungai,PINTU,dekatkan,pisahGanti,sinar,berumput,bukitT,diRumah,diKolam,malamRumah,buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LADANG,MEJA,MOBIL,JUAL,WMOBIL,LAMPUM,MOTOR,buatMotor,LAHAN,HALANG_CABANG,buatCabang,buatMobil,KULIT,diRuang,dalamRuang,KASIR,keDunia} from './desa.js?v=98b72c00';
-import {Jaring,SAPAAN,bersih,rapi,tandaKades,sahKades,USAHA} from './jaring.js?v=98b72c00';
-import {Bunyi} from './bunyi.js?v=98b72c00';
-import {Suara} from './suara.js?v=98b72c00';
+import {Hias,KENTONGAN,bunyiKentongan} from './hias.js?v=9c0cd118';
+import {malamBenda} from './boga.js?v=9c0cd118';
+import {Ojek,LAYANAN,PANGKAL,ARAH as ARAHOJ,diPangkal} from './ojek.js?v=9c0cd118';
+import {Pesan,TUJU,WARUNG} from './pesan.js?v=9c0cd118';
+import {titikJalan} from './denah.js?v=9c0cd118';import {Pemandu,rute,garisSvg,aturHalangan} from './peta.js?v=9c0cd118';
+import {papanJalan,NamaJalan,ALAMAT,alamat} from './jalan.js?v=9c0cd118';
+import {IRIT,PANDANG,aturPandang,pasangPandang,RINGAN,HP,T,Tumpuk,TANAHLIAT,bola,tabung,buang,pisahBahan,samakanBahan,varian,kotakB} from './alat.js?v=9c0cd118';
+import {Efek} from './asap.js?v=9c0cd118';import {Tokoh,ayun,pasangEfek,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=9c0cd118';
+import {studio} from './studio.js?v=9c0cd118';
+import {Rumput,U} from './nyata.js?v=9c0cd118';
+import {Santap} from './santap.js?v=9c0cd118';
+import {Kunci,AMAN} from './kunci.js?v=9c0cd118';
+import {Bicara,lama,sebut} from './bicara.js?v=9c0cd118';
+import {Lahan,TANI,BOS,MAKS,JATAH,MUATAN,URUT} from './lahan.js?v=9c0cd118';
+import {Sholat} from './sholat.js?v=9c0cd118';
+import {Ronda} from './ronda.js?v=9c0cd118';
+import {pasangBayang} from './bayang.js?v=9c0cd118';
+import {FOTODAKI,dakiT} from './daki.js?v=9c0cd118';
+import {Nikah,HATI} from './nikah.js?v=9c0cd118';import {Masak} from './masakan.js?v=9c0cd118';import {Sinema} from './sinema.js?v=9c0cd118';
+import {DAPUR} from './rumah.js?v=9c0cd118';import {Lensa} from './lensa.js?v=9c0cd118';import {Toko} from './toko.js?v=9c0cd118';import {TOKO} from './pesisir.js?v=9c0cd118';import {KOTA as KOTAP} from './denah.js?v=9c0cd118';import {Cerita} from './cerita.js?v=9c0cd118';import {Detail} from './detail.js?v=9c0cd118';import {Antar} from './antar.js?v=9c0cd118';import {depanToko} from './pesisir.js?v=9c0cd118';import {KLUB} from './gelap.js?v=9c0cd118';import {nomorRoom,tengahRoom} from './karaoke.js?v=9c0cd118';import {malamKen} from './kendaraan.js?v=9c0cd118';import {KIOS,air} from './denah.js?v=9c0cd118';import {papan,ARAHSR,diShowroom,JALUR,CADANGAN,PUTAR,alihkan,garisPantai,SUNGAI,HIJAU,diKios,KIOSKU,dSungai,pantai,KUNCIAN,WARNARUMAH,ambilRumah,lantaiMobil,jarakSungai,PINTU,dekatkan,pisahGanti,sinar,berumput,bukitT,diRumah,diKolam,malamRumah,buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LADANG,MEJA,MOBIL,JUAL,WMOBIL,LAMPUM,MOTOR,buatMotor,LAHAN,HALANG_CABANG,buatCabang,buatMobil,KULIT,diRuang,dalamRuang,KASIR,keDunia} from './desa.js?v=9c0cd118';
+import {Jaring,SAPAAN,bersih,rapi,tandaKades,sahKades,USAHA} from './jaring.js?v=9c0cd118';
+import {Bunyi} from './bunyi.js?v=9c0cd118';
+import {Suara} from './suara.js?v=9c0cd118';
 
-import {GarisArah} from './garis.js?v=98b72c00';import {UjiSim,diUjian,kartuSim} from './ujisim.js?v=98b72c00';import {Balap,diSirkuit} from './balap.js?v=98b72c00';import {Misi,level,bidang,BIDANG,gelarKode,gelarNama} from './misi.js?v=98b72c00';
-import {Tv} from './tv.js?v=98b72c00';
-import {buatPlang} from './plang.js?v=98b72c00';
-import {Awan} from './awan.js?v=98b72c00';
-import {Ramai} from './ramai.js?v=98b72c00';import {MicPublik} from './publik.js?v=98b72c00';import {Akun} from './akun.js?v=98b72c00';import{muka,formProfil,profilSaya}from'./profil.js?v=98b72c00';
-import {Alam} from './hewan.js?v=98b72c00';
-import {Obrolan} from './obrolan.js?v=98b72c00';
-import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=98b72c00';
-import {PENJUAL,Jajan,minuman,MENU,JENIS,jenis,fotoMenu,sajian,muatBoga} from './jajan.js?v=98b72c00';
-import {Kerja,GERAK} from './kerja.js?v=98b72c00';
-import {Riwayat,tombolBagikan,bagikan,simpanFoto} from './sosmed.js?v=98b72c00';
-import {Dana,PROYEK,PAPAN} from './dana.js?v=98b72c00';
+import {GarisArah} from './garis.js?v=9c0cd118';import {UjiSim,diUjian,kartuSim} from './ujisim.js?v=9c0cd118';import {Balap,diSirkuit} from './balap.js?v=9c0cd118';import {Misi,level,bidang,BIDANG,gelarKode,gelarNama} from './misi.js?v=9c0cd118';
+import {Tv} from './tv.js?v=9c0cd118';
+import {buatPlang} from './plang.js?v=9c0cd118';
+import {Awan} from './awan.js?v=9c0cd118';
+import {Ramai} from './ramai.js?v=9c0cd118';import {MicPublik} from './publik.js?v=9c0cd118';import {Akun} from './akun.js?v=9c0cd118';import{muka,formProfil,profilSaya}from'./profil.js?v=9c0cd118';
+import {Alam} from './hewan.js?v=9c0cd118';
+import {Obrolan} from './obrolan.js?v=9c0cd118';
+import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=9c0cd118';
+import {PENJUAL,Jajan,minuman,MENU,JENIS,jenis,fotoMenu,sajian,muatBoga} from './jajan.js?v=9c0cd118';
+import {Kerja,GERAK} from './kerja.js?v=9c0cd118';
+import {Riwayat,tombolBagikan,bagikan,simpanFoto} from './sosmed.js?v=9c0cd118';
+import {Dana,PROYEK,PAPAN} from './dana.js?v=9c0cd118';
 let KN;const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),UJI=location.search.includes('uji'),LAIN={cowo:'cewe',cewe:'cowo'};
 // ---- simpanan
 const KUNCI='kampung3d';let S={jk:'cowo',nama:{cowo:'',cewe:''},gaya:structuredClone(AWAL),uang:0,like:10,kenyang:80,hari:1,jam:.12,kerja:0,bekal:[],foto:[],pos:{},online:null,tunai:0,menara:0,rumah:{},mobil:[],parkir:null,sawit:0,salam:0,wid:'',izin:{},usaha:{},setor:0,tahap:0,mulai:false};
@@ -326,7 +326,7 @@ UJ=new UjiSim({S:()=>S,D,kabar,bunyi:n=>BY.main(n),panel:h=>{mode='panel';$('kab
  joget:()=>{saya().joget=6;yaw=.35;pit=.16;baru=true},
  masuk:y=>luar.masuk(y),el:y=>{document.body.classList.toggle('balapan',y);$('blh').hidden=!y;if(!y)zum=1},
  catat:l=>{if(l)MI.catat('sosial')},kirim:b=>{if(!jaring.cf||!jaring.siap||jaring.kode)return false;jaring.cs({b});return true}});jaring.k.balap=d=>BL.terima(d);
- TK=new Toko({S,D,umur:async()=>akun.login?+(await profilSaya(akun))?.umur||0:0,wib:()=>{try{return window.jamToko??wib()}catch{return 12}},label:(...a)=>label(...a),adegan,simpan,irit:()=>IRIT>1,gelapkan:gelap,pindah:(x,z,r)=>keTempat(x,z,r),esc,rp,kabar,panel,tutup,hud,uang,sopan:s=>bersih(s.replace(/[^\p{L} ]/gu,''))!=='Warga'||!/\p{L}/u.test(s),bunyi:n=>BY.main(n),nama:()=>namaKu(),kd:()=>!!(S.kd||kades),pasti:()=>{mode='panel';hud()},masuk:()=>akun.login&&S.online,kirim:tk=>{if(!jaring.cf||!jaring.siap)return false;jaring.cs({tk});return true}});TK.pasang(desa.userData.papanToko);jaring.k.karaoke=d=>CR?.kar.terima(d);jaring.k.karaokeBuka=()=>{if(CR?.gt)CR.kar.minta()};jaring.k.toko=d=>TK.terima(d);jaring.k.kd=()=>!!S.kd;jaring.k.tokoBuka=()=>TK.minta();
+ TK=new Toko({S,D,umur:async()=>akun.login?+(await profilSaya(akun))?.umur||0:0,wib:()=>{try{return window.jamToko??wib()}catch{return 12}},label:(...a)=>label(...a),adegan,simpan,irit:()=>IRIT>1,gelapkan:gelap,pindah:(x,z,r)=>keTempat(x,z,r),esc,rp,kabar,panel,tutup,hud,uang,sopan:s=>bersih(s.replace(/[^\p{L} ]/gu,''))!=='Warga'||!/\p{L}/u.test(s),bunyi:n=>BY.main(n),nama:()=>namaKu(),kd:()=>!!(S.kd||kades),kasir:()=>{mode='kasir';hud()},pasti:()=>{mode='panel';hud()},masuk:()=>akun.login&&S.online,kirim:tk=>{if(!jaring.cf||!jaring.siap)return false;jaring.cs({tk});return true}});TK.pasang(desa.userData.papanToko);jaring.k.karaoke=d=>CR?.kar.terima(d);jaring.k.karaokeBuka=()=>{if(CR?.gt)CR.kar.minta()};jaring.k.toko=d=>TK.terima(d);jaring.k.kd=()=>!!S.kd;jaring.k.tokoBuka=()=>TK.minta();
  ATR=new Antar({S,D,label:(...a)=>label(...a),rp,kabar,panel:h=>{mode='panel';hud();panel(h)},tutup,uang,hati:likes,bunyi:n=>BY.main(n),simpan,gelapkan:gelap,pindah:(x,z)=>keTempat(x,z,Math.PI),pos:TITIK.pos,tangan:()=>saya().root.rotation.y,tuju:(k,p,n)=>setTJ(k,p,n),batal:()=>{if(TJ?.k==='antar')TJ=null;hud()},bolehkah:()=>!CR.lapor,terhalang:(a,b,c,d)=>sinar(new T.Vector3(a,1.5,b),new T.Vector3(c,1.2,d))<.97});
  CR=new Cerita({gelapkan:gelap,hadapkan:r=>{saya().root.rotation.y=r;yaw=r+Math.PI},rp,tutup,posisi:()=>saya().root.position,arah:()=>saya().root.rotation.y,orang:()=>[...LW.values()].filter(w=>w.o&&w.o.root.position.x>150).map(w=>w.o.root.position),S,D,desa,label,kabar,adegan,uang,hati:likes,simpan,halangan,pos:TITIK.pos,bunyi:n=>BY.main(n),tuju:k=>setTJ(k),panel:h=>{mode='panel';hud();panel(h)},uji:UJI,BY,esc,LW:()=>LW,id:()=>jaring.id,nama:()=>S.nama[S.jk]||'Warga',utama:()=>mode==='main',bangun:()=>{if(duduk)bangun()},kirim:kr=>{if(!jaring.cf||!jaring.siap)return false;jaring.cs({kr});return true},macet:()=>(jaring.cw?.bufferedAmount||0)>8e4,soda:()=>{if(S.uang<15000){kabar('Uangmu kurang untuk beli soda.',2400);return}uang(-15000);S.kenyang=Math.min(100,S.kenyang+12);BY.main('teguk');kabar('Soda dingin, segar! Energi bertambah 12.',2600);hud()},joget:j=>{const s=saya();s.joget=9;if(j==='nyanyi'){s.pose=k=>{k('lenganAR',-.7,0,-.12);k('lenganBR',-1.75)};setTimeout(()=>{s.pose=null;kabar(`Nilai karaokemu ${72+(Math.random()*28|0)}. Suaramu mantap!`,3400)},UJI?300:8500)}}})}
 {// gerbang sirkuit di dekat showroom
@@ -506,7 +506,7 @@ const kamGerak=(()=>{const K={y:0,p:.3,gx:0,gz:0,miring:0,vx:0,vz:0,ax:0,ay:0,az
   if(K.q&&!baru){const x=p.x-K.q[0],z=p.z-K.q[1],l=Math.hypot(x,z);if(l>12){K.ax=K.ay=K.az=K.bx=K.by=K.bz=0;K.on=true;K.t=null}else if(l>Math.max(1,dt*32)){if(K.on){K.ax-=x;K.az-=z;K.bx-=x;K.bz-=z}}else if(dt>0){const b=1-Math.exp(-dt*3.2);K.vx+=(x/dt-K.vx)*b;K.vz+=(z/dt-K.vz)*b;const c=1-Math.exp(-dt*9);/* tertinggal sedikit saat mempercepat */const gx=(K.vx-x/dt)*.075,gz=(K.vz-z/dt)*.075,m=Math.min(1,.55/(Math.hypot(gx,gz)||1));K.gx+=(gx*m-K.gx)*c;K.gz+=(gz*m-K.gz)*c}}
   K.cp=Math.hypot(K.vx,K.vz);K.miring+=((naik?miringT:0)-K.miring)*(1-Math.exp(-dt*5));return K}})();
 const arah={x:0,y:0},tuts={},jari=new Map;
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.key==='Escape'&&mode==='obrol')tutupObrol();return}const k=e.key.toLowerCase();tuts[k]=1;if(mode==='main'&&k.startsWith('arrow'))e.preventDefault();if(k==='e')jalankan(0);if(!e.repeat&&mode==='main'){if(k==='f')aksiku('pukul');if(k==='g')aksiku('tangkap');if(k==='r')aksiku('salaman');if(k==='t'){e.preventDefault();bukaObrol()}}if(k===' '&&mode==='main'){e.preventDefault();if(!naik)lompatT=.15}if(k==='+'||k==='=')zoom(.8);if(k==='-')zoom(1.25);if(k==='escape'){if(SN.on)SN.tutup();else if(mode==='layar')tutupLayar();else if(mode==='hp')tutupHp();else if(mode==='panel')tutup();else if(mode==='obrol')tutupObrol();else if(mode==='jajan')santap.lompat();else if(mode==='sapa')usaiAdegan();else if(mode==='sholat')SL.berhenti()}});addEventListener('keyup',e=>delete tuts[e.key.toLowerCase()]);addEventListener('blur',()=>{for(const k in tuts)delete tuts[k]});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.key==='Escape'&&mode==='obrol')tutupObrol();return}const k=e.key.toLowerCase();tuts[k]=1;if(mode==='main'&&k.startsWith('arrow'))e.preventDefault();if(k==='e')jalankan(0);if(!e.repeat&&mode==='main'){if(k==='f')aksiku('pukul');if(k==='g')aksiku('tangkap');if(k==='r')aksiku('salaman');if(k==='t'){e.preventDefault();bukaObrol()}}if(k===' '&&mode==='main'){e.preventDefault();if(!naik)lompatT=.15}if(k==='+'||k==='=')zoom(.8);if(k==='-')zoom(1.25);if(k==='escape'){if(SN.on)SN.tutup();else if(mode==='layar')tutupLayar();else if(mode==='hp')tutupHp();else if(mode==='panel')tutup();else if(mode==='obrol')tutupObrol();else if(mode==='jajan')santap.lompat();else if(mode==='kasir')TK.klikDalam('batalkasir');else if(mode==='sapa')usaiAdegan();else if(mode==='sholat')SL.berhenti()}});addEventListener('keyup',e=>delete tuts[e.key.toLowerCase()]);addEventListener('blur',()=>{for(const k in tuts)delete tuts[k]});
 const kv=$('k');kv.addEventListener('pointerdown',e=>{document.activeElement?.blur?.();kv.setPointerCapture(e.pointerId);/* di komputer analognya diam di pojok dan ditarik memakai kursor */const ms=e.pointerType==='mouse',kt=$('stik').getBoundingClientRect(),cx=kt.left+kt.width/2,cy=kt.top+kt.height/2,st=mode==='main'&&(ms?e.button===0&&kt.width>0&&Math.hypot(e.clientX-cx,e.clientY-cy)<kt.width*.75:e.clientX<innerWidth*.45&&e.clientY>innerHeight*(innerWidth>innerHeight?.28:.55))&&![...jari.values()].some(j=>!j.st);jari.set(e.pointerId,{st,x:e.clientX,y:e.clientY,x0:st&&ms?cx:e.clientX,y0:st&&ms?cy:e.clientY});if(st&&ms){let x=(e.clientX-cx)/50,y=(e.clientY-cy)/50;const d=Math.max(1,Math.hypot(x,y));arah.x=x/=d;arah.y=y/=d;kv.style.cursor='grabbing';$('stik').firstChild.style.transform=`translate(${x*34}px,${y*34}px)`}else if(st){const r=$('stik').offsetWidth/2;$('stik').style.cssText=`left:${e.clientX-r}px;top:${e.clientY-r}px;bottom:auto`}});
 kv.addEventListener('pointermove',e=>{const j=jari.get(e.pointerId);if(!j)return;const dua=[...jari.values()].filter(q=>!q.st);if(!j.st&&dua.length===2){const l=dua.find(q=>q!==j),a=Math.hypot(j.x-l.x,j.y-l.y),b=Math.hypot(e.clientX-l.x,e.clientY-l.y);if(a>8&&b>8)zoom(a/b);j.x=e.clientX;j.y=e.clientY;return}if(j.st){let x=(e.clientX-j.x0)/50,y=(e.clientY-j.y0)/50;const d=Math.hypot(x,y);if(d>1){x/=d;y/=d}arah.x=x;arah.y=y;$('stik').firstChild.style.transform=`translate(${x*34}px,${y*34}px)`}else{const dx=e.clientX-j.x;if(mode==='foto')fotoYaw+=dx*(fotoB?.005:-.008);else{const v=dx*.006/(mataku?lensa**.8:1),t=performance.now();yaw-=v;const h=Math.max(8,Math.min(60,t-(j.t||t-16)))/1e3;j.v=(t-(j.t||0)<90?(j.v||0)*.55:0)+-v/h*.45;j.t=t}if(mode==='sholat')SL.geser();pit=mode==='main'?Math.max(-1.35,Math.min(mataku?1.35:1.1,pit+(e.clientY-j.y)*(mataku?.005/lensa**.8:.0045))):mode==='foto'&&fotoB?Math.max(-1.2,Math.min(1.2,pit-(e.clientY-j.y)*.004)):Math.max(mode==='foto'?-.7:.08,Math.min(1.05,pit+(e.clientY-j.y)*.004));j.x=e.clientX;j.y=e.clientY}});
 const lepasSemua=()=>{if(!jari.size&&!arah.x&&!arah.y&&!remT&&!nosT)return;jari.clear();remT=nosT=false;arah.x=arah.y=0;$('stik').style.cssText='';$('stik').firstChild.style.transform=''};addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&e.isPrimary)lepasSemua()},true);addEventListener('blur',lepasSemua);document.addEventListener('visibilitychange',()=>document.hidden&&lepasSemua());
@@ -553,7 +553,7 @@ function maju(dt){wkt+=dt;zoomTahan(dt);const s=saya(),d=dia(),p=s.root.position
   if(!naik&&!d.duduk)q.y+=(tinggi(q,q.y+.1)-q.y)*Math.min(1,dt*14);majuAksi(dt,ls);
   // lompat dan memijak
   if(naik||tumpang||duduk||s.renang){if(!s.renang||!lompatT)vy=0;tapak=true;lompatT=0;s.udara=0}else{const lt=tinggi(p,p.y);if(tapak&&p.y-lt>.34)tapak=false;if(lompatT>0)lompatT-=dt;if(tapak&&(lompatT>0||tuts[' '])&&S.kenyang>=8){vy=7.4;BY.main('lompat');tapak=false;lompatT=0;s.joget=0}
-  if(!tapak){vy-=19*dt;p.y+=vy*dt;const lb=tinggi(p,p.y-vy*dt);if(vy<=0&&p.y<=lb){if(vy<-3)BY.main('darat');p.y=lb;vy=0;tapak=true}}else p.y+=(lt-p.y)*Math.min(1,dt*16);s.udara+=((tapak?0:1)-s.udara)*Math.min(1,dt*14);if(n>.12)s.joget=0}
+  if(!tapak){vy-=19*dt;p.y+=vy*dt;const lb=tinggi(p,p.y-vy*dt);if(vy<=0&&p.y<=lb){if(vy<-3)BY.main('darat');p.y=lb;vy=0;tapak=true}}else p.y+=(lt-p.y)*Math.min(1,dt*(lt>p.y?24:16));s.udara+=((tapak?0:1)-s.udara)*Math.min(1,dt*14);if(n>.12)s.joget=0}
   if(!tumpang&&berenang(s,dt)){tapak=true;vy=0;const y=-1.38+.98*Math.min(1,s.laju*1.6);p.y+=(y-p.y)*Math.min(1,dt*4)}
   if(p.y>13.5&&p.z<0&&S.menara!==S.hari){S.menara=S.hari;S.like+=5;MI.catat('menara');s.joget=4;kabar('Sampai puncak menara! Dapat 5 hati',3800);hud()}
   cekAntre();if(!SN.on){cekTemu(dt,ls);ajakan();if(mode==='main'&&NK.antre.length&&!naik&&!tumpang&&!misiK)NK.tanya()}cekHud.t=(cekHud.t||0)+dt;if(cekHud.t>2){cekHud.t=0;hud()}cekTJ();if(UJI||wkt-(maju.ca||0)>.1||wkt<maju.ca){maju.ca=wkt;cariAksi()}}MI.gerak(dt);
@@ -575,6 +575,7 @@ function maju(dt){wkt+=dt;zoomTahan(dt);const s=saya(),d=dia(),p=s.root.position
  else if(SN.on&&mode==='main'){cepat=SN.kamera(tp,tl,p,s.root.rotation.y,dt,yaw,pit,zum,pt,!!(diRuang(p)||diRumah(p)));if(SN.g!=='drone'){const u=sinar(tl,tp);if(u<1)tp.lerpVectors(tl,tp,u)}if(SN.potong){SN.potong=false;baru=true}}
  else if(mode==='masak'&&MS.a){const a=MS.a;if(a.sisi===undefined){const ck=v=>{a.sisi=v;MS.kamera(tp,tl,pt);return sinar(tl,tp)};const x=ck(1),y=ck(-1);a.sisi=x>=y-.05?1:-1}MS.kamera(tp,tl,pt);const u=sinar(tl,tp);if(u<1)tp.lerpVectors(tl,tp,Math.max(.25,u));cepat=4}
  else if(mode==='jajan'){santap.kamera(tp,tl,pt);if(diRumah(p)){const u=sinar(tl,tp);if(u<1)tp.lerpVectors(tl,tp,u)}if(santap.potong){santap.potong=false;baru=true}cepat=4.5}
+ else if(mode==='kasir'){TK.kamera(tp,tl,pt);cepat=5}
  else if(mode==='kerja'&&alatKerja.a){alatKerja.kamera(tp,tl,pt);cepat=4}
  else if(mode==='nikah'){tp.set(TEMPAT.balai[0]+Math.sin(wkt*.35)*1.3,1.9,TEMPAT.balai[1]+(pt?7.4:5.8));tl.set(TEMPAT.balai[0],pt?.9:1.15,TEMPAT.balai[1]+.4);cepat=2}
  else if(mode==='panel'&&beli>=0){const r=RUMAH[beli],w=TEMPAT[r.id],f=TITIK[r.id],a=Math.atan2(f[0]-w[0],f[1]-w[1]),j=pt?17:12.5;tp.set(w[0]+Math.sin(a+.35)*j,5,w[1]+Math.cos(a+.35)*j);tl.set(w[0],pt?.2:.8,w[1]);cepat=3}

@@ -1,14 +1,14 @@
 // Karaoke di lantai 2: empat room, siapa yang memakai, LC yang disewa, undangan teman, dan lagu.
 // Lagunya MP3 milik pemain sendiri, disimpan di HP-nya dan lewat pengolah suara game, jadi ikut terekam.
 // Teman di room yang sama mendengarnya lewat siaran.js
-import {T,IRIT,Tumpuk,kotak} from './alat.js?v=98b72c00';
-import {Siaran} from './siaran.js?v=98b72c00';
-import {U} from './nyata.js?v=98b72c00';
-import {buatIstana,TINGGI} from './megah.js?v=98b72c00';
-import {siapkanBawaan} from './lagu.js?v=98b72c00';
-import {LAGU,alamat} from './lagubebas.js?v=98b72c00';
-import {DJ,siapkanDJ} from './dj.js?v=98b72c00';
-import {lembarT} from './jalankota.js?v=98b72c00';
+import {T,IRIT,Tumpuk,kotak} from './alat.js?v=9c0cd118';
+import {Siaran} from './siaran.js?v=9c0cd118';
+import {U} from './nyata.js?v=9c0cd118';
+import {buatIstana,TINGGI} from './megah.js?v=9c0cd118';
+import {siapkanBawaan} from './lagu.js?v=9c0cd118';
+import {LAGU,alamat} from './lagubebas.js?v=9c0cd118';
+import {DJ,siapkanDJ} from './dj.js?v=9c0cd118';
+import {lembarT} from './jalankota.js?v=9c0cd118';
 const PI=Math.PI,HR='"Barlow Condensed",Barlow,Arial,sans-serif';
 export const LT2=4.62,LAMA=600,TARIF=100000,TANGGA={x0:-1.9,n:18,l:.36,z:5.62,w:1.3};
 const RW=4.925,Z0=-4.6,Z1=3.1,NW=['#ff4f9a','#35c4ff','#b26bff','#ffb23a'];
@@ -35,11 +35,13 @@ export class LaguHP{
 // ---- bangunan lantai 2: bentuk dasar, tabrakan, kursi, dan pintu. Hiasannya di megah.js
 const DW=1.7;
 export const bangunLantai2=({X,Z,G,bahan,papan,halangan,RUANG,pijakan,KURSI,neon,layar})=>{const I=new T.Group,k=new Tumpuk,tg=TANGGA,xe=tg.x0-tg.n*tg.l,zd=tg.z-tg.w/2,IS=buatIstana({X,Z,LT2,RW,Z0,Z1,NW,TANGGA,tengah:tengahRoom}),{RG,FR,LB}=IS,FK=[[],[],[],[]],AT=LT2+TINGGI+.2;G.add(I,IS.TG);I.add(...RG,...FR,LB,IS.LS);
- const P=(x0,z0,x1,z1)=>{pijakan.push({x:X+(x0+x1)/2,z:Z+(z0+z1)/2,w:(x1-x0)/2-.18,d:(z1-z0)/2-.18,t:LT2});RUANG.push({x:X+(x0+x1)/2,z:Z+(z0+z1)/2,w:(x1-x0)/2,d:(z1-z0)/2,ry:0,y0:4.34,y1:4.6});k.isi(kotak(x1-x0,.28,z1-z0),'#3a2b45',{p:[X+(x0+x1)/2,LT2-.14,Z+(z0+z1)/2]})};
+ const P=(x0,z0,x1,z1)=>{pijakan.push({x:X+(x0+x1)/2,z:Z+(z0+z1)/2,w:(x1-x0)/2-.18,d:(z1-z0)/2-.18,t:LT2,n:.9});RUANG.push({x:X+(x0+x1)/2,z:Z+(z0+z1)/2,w:(x1-x0)/2,d:(z1-z0)/2,ry:0,y0:4.34,y1:4.6});k.isi(kotak(x1-x0,.28,z1-z0),'#3a2b45',{p:[X+(x0+x1)/2,LT2-.14,Z+(z0+z1)/2]})};
  P(-9.85,-6.35,9.85,zd);P(-9.85,zd,xe,6.35);P(tg.x0,zd,9.85,6.35);
  const dd=(x,z,w,d,o={})=>halangan.push({x:X+x,z:Z+z,w:w/2,d:d/2,ry:0,rumah:1,...o}),kam=(x,z,w,d,a,b)=>RUANG.push({x:X+x,z:Z+z,w:w/2,d:d/2,ry:0,y0:a,y1:b}),kt=(w,h,d,c,x,y,z)=>k.isi(kotak(w,h,d),c,{p:[X+x,y,Z+z]});
  // tangga: tiap anak tangga bisa dipijak, termasuk yang paling atas, supaya tidak ada celah ke lantai bawah
- for(let i=0;i<tg.n;i++){const y=.12+(i+1)*(LT2-.12)/tg.n,x=tg.x0-(i+.5)*tg.l;pijakan.push({x:X+x,z:Z+tg.z,w:tg.l/2-.17+(i===tg.n-1?.12:0),d:tg.w/2,t:y});if(i<tg.n-1)halangan.push({x:X+x,z:Z+tg.z,w:tg.l/2,d:tg.w/2,ry:0,t:y,anak:1})}
+ for(let i=0;i<tg.n;i++){const y=.12+(i+1)*(LT2-.12)/tg.n,x=tg.x0-(i+.5)*tg.l;pijakan.push({x:X+x,z:Z+tg.z,w:tg.l/2-.17+(i===tg.n-1?.12:0),d:tg.w/2,t:y,/* anak tangga tetap ketemu walau larinya kencang atau HP-nya lambat */n:1.3})}
+ // punggung tangga, supaya orang di lantai bawah tidak menembus dari belakang
+ halangan.push({x:X+xe-.05,z:Z+tg.z,w:.05,d:tg.w/2,ry:0,rumah:1,y1:LT2-1.5});
  // pagar: sisi tangga di bawah, lalu keliling lubang di atas
  dd(tg.x0-tg.n*tg.l/2-.35,zd-.02,tg.n*tg.l-.7,.10,{y1:LT2+.3});dd((xe+tg.x0)/2,zd-.02,tg.x0-xe,.12,{y0:LT2+.6});dd(tg.x0+.04,tg.z,.08,tg.w,{y0:LT2+.6});
  dd(0,Z0-.9,19.7,1.8,{y0:LT2});kam(0,Z0-.07,19.7,.14,LT2-.2,AT);kt(19.7,TINGGI,.10,'#2c1f3a',0,LT2+TINGGI/2,Z0-.08);
@@ -48,7 +50,7 @@ export const bangunLantai2=({X,Z,G,bahan,papan,halangan,RUANG,pijakan,KURSI,neon
   for(const s of[-1,1]){dd(c+s*(DW/2+sw/2),Z1,sw,.16,{y0:LT2});kam(c+s*(DW/2+sw/2),Z1,sw,.14,LT2-.2,AT);FK[r].push(RUANG.at(-1))}
   for(const s of[-1,1]){const x=c+s*(RW/2-.55);dd(x+s*.10,.1,.70,4.1,{y0:LT2});for(const z of[-1.1,.1,1.3])KURSI.push([X+x-s*.10,Z+z,-s*PI/2,LT2+.51,undefined,undefined,LT2])}
   dd(c,.2,.8,1.8,{y0:LT2});for(const s of[-1,1])dd(c+s*2,Z0+.62,.42,.42,{y0:LT2});pijakan.push({x:X+c,z:Z+Z0+.70,w:1.62,d:.50,t:LT2+.125});
-  const h={x:X+c,z:Z+Z1,w:DW/2,d:.09,ry:0,rumah:1,y0:LT2};halangan.push(h);PT.push({h,x:X+c,u:0,r});
+  const h={x:X+c,z:Z+Z1,w:DW/2,d:.09,ry:0,rumah:1,y0:LT2};halangan.push(h);PT.push({h,x:X+c,z:Z+Z1,u:0,r,on:0,l:DW/2,y:LT2});
   const l=new T.Mesh(new T.PlaneGeometry(3.36,1.89),null);l.position.set(X+c,LT2+2.25,Z+Z0+.12);RG[r].add(l);LY.push(l);const y=LT2+TINGGI-.29;RG[r].add(neon(NW[r],[[[RW-.6,.03,.03],[X+c,y,Z+Z0+.24]],[[.03,.03,Z1-Z0-.5],[X+c-RW/2+.30,y,Z+(Z0+Z1)/2]],[[.03,.03,Z1-Z0-.5],[X+c+RW/2-.30,y,Z+(Z0+Z1)/2]]]))}
  // lobi: sofa panjang dan piano
  dd(2.6,5.92,4.1,.78,{y0:LT2});for(const x of[1.4,2.6,3.8])KURSI.push([X+x,Z+5.76,PI,LT2+.51,undefined,undefined,LT2]);dd(8.8,5.42,1.6,1.4,{y0:LT2});KURSI.push([X+7.34,Z+5.42,PI/2,LT2+.55,undefined,undefined,LT2]);for(const[x,z]of[[.05,5.92],[5.15,5.92]])halangan.push({x:X+x,z:Z+z,r:.26,y0:LT2,rumah:1});
@@ -58,7 +60,7 @@ export const bangunLantai2=({X,Z,G,bahan,papan,halangan,RUANG,pijakan,KURSI,neon
  // papan nomor dan status di atas pintu
  const w=IRIT?256:384,hh=w/4,c=document.createElement('canvas');c.width=w;c.height=hh*4;const x=c.getContext('2d'),tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;const st=lembarT([0,1,2,3].map(r=>[X+tengahRoom(r),LT2+3.71,Z+Z1+.12,0,2.4,.6,0,1-(r+1)/4,1,1-r/4]),new T.MeshBasicMaterial({map:tx}));LB.add(st);
  const tulis=(r,isi,nama)=>{x.fillStyle='#1c0a10';x.fillRect(0,r*hh,w,hh);x.strokeStyle='#d9ae55';x.lineWidth=hh*.05;x.strokeRect(hh*.05,r*hh+hh*.05,w-hh*.1,hh*.9);x.fillStyle=NW[r];x.fillRect(hh*.1,r*hh+hh*.82,w-hh*.2,hh*.05);x.textBaseline='middle';x.textAlign='left';x.fillStyle='#ffe9bf';x.font=`800 ${hh*.46|0}px ${HR}`;x.fillText('ROOM '+(r+1),hh*.2,(r+.50)*hh,w*.42);x.textAlign='right';x.fillStyle=isi?'#ff5a4a':'#53e07f';x.font=`800 ${hh*(isi&&nama?.36:.40)|0}px ${HR}`;x.fillText(isi?'PENUH':'KOSONG',w-hh*.25,(r+(isi&&nama?.32:.50))*hh,w*.42);if(isi&&nama){x.fillStyle='#e9d7f2';x.font=`600 ${hh*.24|0}px ${HR}`;x.fillText(nama.slice(0,14),w-hh*.25,(r+.66)*hh)}tx.needsUpdate=true};
- I.visible=false;return{I,FR,FK,RG,LB,IS,PT,LY,mD,mM,tulis,X,Z}};
+ I.visible=false;return{PL:[],I,FR,FK,RG,LB,IS,PT,LY,mD,mM,tulis,X,Z}};
 // ---- sistem room
 export class Karaoke{
  // k: {S,rp,esc,uang,kabar,panel,tutup,bunyi,posisi,LW,kirim(o),id(),nama(),tuju(),LC:[nama],lc(r,i,aksi),joget(j),BY}
@@ -74,7 +76,7 @@ export class Karaoke{
   if(d.g){this.tg=0;this.k.kabar({penuh:'Room itu baru saja dipakai. Pilih room lain ya.',lc:'LC itu sedang menemani room lain.',satu:'Kamu masih punya room yang aktif.',izin:'Kamu belum diundang ke room ini.'}[d.g]||'Belum bisa. Coba lagi ya.',3400)}
   if(d.u!==undefined)this.ajak={n:String(d.u).slice(0,16),r:d.r,t:Date.now()}}
  segar(){this.R.forEach((q,r)=>this.B.tulis(r,!!q,q?.n));this.k.lc(this.R)}
- jadi(){const r=this.milik;this.k.uang(-TARIF);this.k.bunyi('sukses');this.k.kabar(`Room ${r+1} siap! ${this.k.LC[this.R[r].lc]} menunggu di sana. Naik tangga di kiri pintu masuk.`,5200)}
+ jadi(){const r=this.milik;this.k.uang(-TARIF);this.k.bunyi('sukses');this.k.kabar(`Room ${r+1} siap! ${this.k.LC[this.R[r].lc]} menunggu di sana. Naik tangga di kiri pintu masuk, lalu buka pintu roomnya.`,5200)}
  // sewa: tanpa sambungan server tetap bisa, hanya di HP sendiri
  ambil(r,lc){if(this.R[r]){this.k.kabar(`Room ${r+1} penuh.`,2400);return}if(this.k.kirim({a:'s',r,lc,p:this.k.nama()}))this.tg=1;else{this.R[r]={n:this.k.nama(),lc,s:LAMA,v:'',d:0,P:[this.k.id()],w:performance.now()};this.segar();this.jadi()}this.k.tutup()}
  putar(v,n){const r=this.di;if(r<0||!this.R[r])return;if(!this.k.kirim({a:'v',r,v,n})){const q=this.R[r];q.s=this.sisa(q);q.w=performance.now();q.v=v;q.j=n||'';q.d=0;this.segar()}this.k.tutup()}
@@ -89,6 +91,10 @@ export class Karaoke{
  // lagu selesai atau pemiliknya keluar room
  stopMp3(r){this.mp.henti();const q=this.R[r];if(q?.v!==MP3HP)return;if(!this.k.kirim({a:'v',r,v:''})){q.s=this.sisa(q);q.w=performance.now();q.v='';q.d=0;this.segar()}}
  pilihTeman(){const{k}=this,r=this.milik,L=[...k.LW().values()].slice(0,40),p=this.R[r]?.P||[];k.panel(`<h2>Ajak teman ke Room ${r+1}</h2>${L.length?`<div class="sg" style="grid-template-columns:1fr 1fr">${L.map(w=>`<button data-kr="u${k.esc(w.id)}"${p.includes(w.id)?' disabled':''}>${k.esc(w.nama)}${p.includes(w.id)?' (diajak)':''}</button>`).join('')}</div>`:'<p>Belum ada warga lain yang online sekarang.</p>'}<div class="bw"><button class="b w" data-a="tutup">Tutup</button></div>`)}
+ // pintu dibuka dan ditutup sendiri oleh pemain. q: {x,z,l: setengah lebar,y,on}
+ aksiPintu(L){const p=this.k.posisi();for(const q of[...this.B.PT,...this.B.PL]){if(Math.abs(p.y-q.y)>1.2)continue;const a=Math.abs(p.x-q.x),b=Math.abs(p.z-q.z);if(a>q.l+.7||b>1.7)continue;const n=q.n||`pintu Room ${q.r+1}`;if(q.r!==undefined&&!this.boleh(q.r))continue;L.push([.1+b*.1,(q.on?'Tutup ':'Buka ')+n,()=>{const p=this.k.posisi();if(q.on&&Math.abs(p.x-q.x)<q.l+.1&&Math.abs(p.z-q.z)<.5){this.k.kabar('Geser sedikit dulu, kamu pas di tengah pintu.',2200);return}q.on=q.on?0:1;this.k.bunyi('pintu')}])}}
+ // warga lain yang sedang lewat tetap terlihat membuka pintu di layar kita
+ bukaan(q,dt,dalam){let u=q.on;if(q.r!==undefined&&!this.boleh(q.r))u=q.on=0;if(!u&&dalam)for(const w of this.k.LW().values()){const o=w.o?.root.position;if(o&&Math.abs(o.x-q.x)<q.l&&Math.abs(o.z-q.z)<.8&&Math.abs(o.y-q.y)<1){u=1;break}}q.u+=(u-q.u)*Math.min(1,dt*6);if(Math.abs(u-q.u)<.004)q.u=u;const hx=q.on?999:q.x;if(q.h.x!==hx)q.h.x=hx}
  klik(b){const v=b.dataset.kr;if(v===undefined)return false;const a=v[0],s=v.slice(1);if(v==='sewa'){if(this.k.S.uang>=TARIF)this.ambil(this.pr,this.pc)}else if(v==='ajak')this.pilihTeman();else if(v==='lepas')this.lepas();else if(v==='lagu')this.pilihLagu();else if(v==='kelola')this.pilihLagu(1);else if(v==='stop'){this.mp.henti();this.putar('')}else if(v==='ikut'||v==='tidak'){const q=this.ajak;this.ajak=null;this.k.tutup();if(v==='ikut'&&q){this.k.tuju();this.k.kabar(`Room ${q.r+1} ada di lantai 2 diskotik. Naik tangga di kiri pintu masuk.`,5200)}}
   else if(a==='r'){this.pr=+s;this.ganti=1;this.pilih(+s)}else if(a==='c'){this.pc=+s;this.ganti=1;this.pilih(this.pr)}else if(a==='m')this.mainMp3(s);else if(a==='j'){const q=DJ[s];if(q){this.mainMp3({id:v,n:q.n,buat:()=>siapkanDJ(+s)});this.k.joget('joget')}}else if(a==='d'){const[i,j]=s.split('-').map(Number),q=LAGU[i];if(q?.L[j])this.mainMp3({id:v,n:q.L[j][0]+', '+q.a,u:alamat(q,j)})}else if(a==='x'){this.mp.hapus(s);this.pilihLagu(this.mp.milik.length?1:0)}else if(a==='u'){this.k.kirim({a:'u',ke:s,p:this.k.nama()});this.k.kabar('Ajakan terkirim.',2200);this.k.tutup()}return true}
  // tombol di sekitar pemain
@@ -96,7 +102,8 @@ export class Karaoke{
   for(let i=0;i<4;i++){const d=Math.hypot(x-tengahRoom(i),z-Z1-.9);if(d<1.5)L.push([d,this.R[i]?this.boleh(i)?`Room ${i+1}`:`Room ${i+1} penuh`:`Sewa Room ${i+1}`,()=>this.R[i]&&!this.boleh(i)?this.k.kabar(`Room ${i+1} sedang dipakai ${this.R[i].n}.`,2600):this.pilih(i)])}}
  gerak(dt,p,kam,dalam,utama){const B=this.B,x=p.x-B.X,z=p.z-B.Z,atas=dalam&&p.y>1.2;B.I.visible=atas||dalam&&kam.y>LT2;const r=dalam?nomorRoom(x,p.y,z):-1;
   if(Math.abs(x)<48&&Math.abs(z)<48){B.IS.muat();if(!this.ml){this.ml=1;this.mp.muat()}}B.IS.A.L.value=r>=0&&this.R[r]?.v?1:0;{const o=B.IS.A.OR.value,l=r>=0&&this.R[r]&&this.lcDi?.[r];o[0].set(x,p.y-LT2,z);l?o[1].set(l.x-B.X,l.w?.35:.02,l.z-B.Z):o[1].y=-99}
-  if(dalam)B.PT.forEach((q,i)=>{const b=this.boleh(i),d=Math.hypot(p.x-q.x,p.z-q.h.z)<1.9&&p.y>LT2-1,u=b&&d?1:0;if(u&&!q.bk)this.k.bunyi('pintu');q.bk=u;q.u+=(u-q.u)*Math.min(1,dt*6);if(u-q.u<.004&&u)q.u=1;if(!u&&q.u<.004)q.u=0;for(const o of B.IS.DN[i])o.rotation.y=o.userData.s*-1.5*q.u;const hx=b?999:q.x;if(q.h.x!==hx)q.h.x=hx;/* isi room hanya digambar kalau pintunya terbuka atau pemain di dalam */B.RG[i].visible=r<0?q.u>0:r===i;const l=this.R[i]?.v?B.mM:B.mD;if(B.LY[i].material!==l)B.LY[i].material=l});
+  if(Math.abs(x)<48&&Math.abs(z)<48)for(const q of B.PL){this.bukaan(q,dt,true);if(q.kam)q.kam.mati=!!q.on;q.putar(q.u)}
+  if(!dalam&&this.dlm)for(const q of B.PT)q.on=0;this.dlm=dalam;if(dalam)B.PT.forEach((q,i)=>{this.bukaan(q,dt,true);for(const o of B.IS.DN[i])o.rotation.y=o.userData.s*-1.5*q.u;/* isi room hanya digambar kalau pintunya terbuka atau pemain di dalam */B.RG[i].visible=r<0?q.u>0:r===i;const l=this.R[i]?.v?B.mM:B.mD;if(B.LY[i].material!==l)B.LY[i].material=l});
   // room yang baru dipakai orang lain: yang tidak diundang berdiri di lorong
   if(r>=0&&!this.boleh(r)){this.k.bangun();p.set(B.X+tengahRoom(r),LT2,B.Z+Z1+.9);this.k.kabar(`Room ${r+1} sudah disewa ${this.R[r].n}.`,2800);this.di=-1;return}this.di=r;
   /* di dalam room: dinding depannya dan hiasan lorong disembunyikan supaya kamera leluasa */if(this.rs!==r){this.rs=r;B.LB.visible=r<0;B.FR.forEach((g,i)=>{for(const q of B.FK[i])q.mati=r===i})}B.FR.forEach((g,i)=>g.visible=r!==i||kam.z-B.Z<Z1-.25);const n=performance.now();for(let i=0;i<4;i++){const q=this.R[i];if(!q)continue;if(this.sisa(q)<=0){const m=this.milik===i;this.R[i]=null;this.segar();if(m)this.k.kabar('Waktu karaoke habis. Terima kasih sudah mampir!',3600)}}

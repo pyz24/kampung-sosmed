@@ -1,8 +1,8 @@
 // Jalanan Kota SOSMED: ruko bata, etalase, balkon, AC, papan neon, kabel, jalan basah memantul, lampu berkabut, gerimis, dan kendaraan lewat.
 // Semua bagian berulang digambar sekaligus, dan pantulan jalan memakai bangunan yang sama yang dicerminkan ke bawah, bukan gambar kedua
-import {rinci} from './detail.js?v=98b72c00';
-import {T,RINGAN,IRIT,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,DEKAT} from './alat.js?v=98b72c00';
-import {nyatakan,U} from './nyata.js?v=98b72c00';
+import {rinci} from './detail.js?v=9c0cd118';
+import {T,RINGAN,IRIT,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,DEKAT} from './alat.js?v=9c0cd118';
+import {nyatakan,U} from './nyata.js?v=9c0cd118';
 const PI=Math.PI,acakB=b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296,HURUF='"Barlow Condensed",Barlow,Arial,sans-serif';
 // ---- dinding bata atau plester dengan jendela, noda, dan retakan. y dihitung mutlak supaya cerminannya sama persis
 export const bahanRuko=(geser=184.9,dasar=4.3)=>nyatakan(new T.MeshStandardMaterial({vertexColors:true,roughness:.86}),`vec3 an=abs(vNW);vec3 w0=diffuseColor.rgb;float yy=abs(vW.y),uu=an.x>an.z?vW.z:vW.x;vec2 uvd=vec2(uu,yy);vec3 r1=texture2D(uRinci,uvd*.40).rgb,r2=texture2D(uRinci,uvd*.063+.31).rgb;kt=r1.g*.6+r2.b*.4;

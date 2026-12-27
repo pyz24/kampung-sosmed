@@ -1,11 +1,11 @@
 // Warga Kota SOSMED dan Desa Gelap, serta cerita penyelidikan: kumpulkan tiga bukti, lalu lapor ke pos ronda. Semua tokoh dan pejabat di sini karangan
-import {Figuran} from './figuran.js?v=98b72c00';
-import {BUKTI,KLUB,diKlub,diRuangLC,ORANGG,ORANGK} from './gelap.js?v=98b72c00';
-import {ORANGPJ,RUMAHP} from './pejabat.js?v=98b72c00';
-import {Menara} from './rooftop.js?v=98b72c00';
-import {buatMobil} from './mobil.js?v=98b72c00';
-import {U} from './nyata.js?v=98b72c00';
-import {Karaoke,LT2,tengahRoom,nomorRoom} from './karaoke.js?v=98b72c00';
+import {Figuran} from './figuran.js?v=9c0cd118';
+import {BUKTI,KLUB,diKlub,diRuangLC,ORANGG,ORANGK} from './gelap.js?v=9c0cd118';
+import {ORANGPJ,RUMAHP} from './pejabat.js?v=9c0cd118';
+import {Menara} from './rooftop.js?v=9c0cd118';
+import {buatMobil} from './mobil.js?v=9c0cd118';
+import {U} from './nyata.js?v=9c0cd118';
+import {Karaoke,LT2,tengahRoom,nomorRoom} from './karaoke.js?v=9c0cd118';
 const{x:X,z:Z}=KLUB;
 export class Cerita{
  // k: {S, D, desa, label, kabar, adegan, uang, hati, bunyi, tuju, panel, simpan, halangan, pos, soda(), joget(n)}
@@ -29,7 +29,7 @@ export class Cerita{
  aksi(L,q,p){if(this.kt)this.mn.aksi(L,p);const F0=this.kt&&this.mn.dk&&this.mn.f.dekat(p)?this.mn.f:null,F=F0||(this.kt?this.a:this.gt?this.b:null);if(F){const r=F.dekat(p);if(r&&!r.q.ikut)L.push([1.6,`Ngobrol dengan ${r.q.n}`,()=>{F.bicara=r.q;this.k.adegan(r.q.o,F.ngobrol(r.q),{kata:t=>{const l=r.q.l;if(!l)return;l.firstChild.textContent=t;l.firstChild.hidden=!t},hadap:false,lalu:()=>F.bicara=null})}])}
   if(!this.gt){if(this.s.b===7&&!this.s.l)q(this.k.pos,3.6,'Laporkan Desa Gelap',()=>this.kirim());return}
   if(!this.lapor)BUKTI.forEach(([,x,z],i)=>{if(this.s.b>>i&1)return;const d=Math.hypot(p.x-x,p.z-z);if(d<8.5&&(d>3||i===2))L.push([1.2,'Foto diam-diam',()=>this.ambil(i)])});
-  if(diKlub(p)){this.kar.aksi(L);if(p.y>1.5)return;q([X+5.6,Z+4],2.2,'Beli soda dingin',()=>this.k.soda());if(Math.hypot(p.x-X-6,p.z-Z-1.4)<4.4)L.push([.35,this.kar.milik>=0?'Room-ku':'Sewa LC dan room',()=>this.kar.pilih()]);q([X-4,Z+.6],3.4,'Goyang di lantai dansa',()=>this.k.joget('joget'));q([X+8.4,Z-1.2],2.2,'Nyanyi karaoke',()=>this.k.joget('nyanyi'))}}
+  if(Math.hypot(p.x-X,p.z-Z)<16)this.kar.aksiPintu(L);if(diKlub(p)){this.kar.aksi(L);if(p.y>1.5)return;q([X+5.6,Z+4],2.2,'Beli soda dingin',()=>this.k.soda());if(Math.hypot(p.x-X-6,p.z-Z-1.4)<4.4)L.push([.35,this.kar.milik>=0?'Room-ku':'Sewa LC dan room',()=>this.kar.pilih()]);q([X-4,Z+.6],3.4,'Goyang di lantai dansa',()=>this.k.joget('joget'));q([X+8.4,Z-1.2],2.2,'Nyanyi karaoke',()=>this.k.joget('nyanyi'))}}
  ambil(i){const s=this.s;s.b|=1<<i;const n=[0,1,2].filter(e=>s.b>>e&1).length;this.k.bunyi('foto');this.k.simpan();this.k.panel(`<h2>Bukti ${n} dari 3</h2><p><b>${BUKTI[i][0]}.</b> ${BUKTI[i][3]}.</p><p>${n<3?'Cari bukti berikutnya, tetap jaga jarak.':'Buktinya sudah cukup. Laporkan ke pos ronda.'}</p><div class="bw"><button class="b" data-a="tutup">Oke</button></div>`);if(n===3)this.k.tuju('pos')}
  kirim(){const s=this.s;s.l=1;this.k.uang(500000);this.k.hati(8);this.k.bunyi('sukses');this.k.simpan();this.k.panel('<h2>Laporan diterima</h2><p>Polisi langsung menggerebek Desa Los Gelap berkat buktimu. Kamu dapat <b>Rp500.000</b> dan 8 hati.</p><p>Di dunia nyata, kalau kamu atau temanmu butuh bantuan soal narkoba, hubungi BNN di 184.</p><div class="bw"><button class="b" data-a="tutup">Mantap</button></div>')}
 }

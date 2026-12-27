@@ -1,10 +1,10 @@
 // Desa Gelap di selatan kebun sawit: rumah kumuh, bandar, pejabat curang, dan diskotik karaoke. Semuanya cerita dengan tokoh karangan.
 // Paket selalu tertutup dan tidak bisa dibeli atau dipakai. Tugas pemain: kumpulkan bukti dan lapor ke pos ronda.
-import {rinci} from './detail.js?v=98b72c00';
-import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,donat,DEKAT} from './alat.js?v=98b72c00';
-import {U} from './nyata.js?v=98b72c00';
-import {bahanRuko,papanNeon,sorotLampu,kabel} from './jalankota.js?v=98b72c00';
-import {bangunLantai2,LT2,TANGGA,nomorRoom,tengahRoom} from './karaoke.js?v=98b72c00';
+import {rinci} from './detail.js?v=9c0cd118';
+import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,donat,DEKAT} from './alat.js?v=9c0cd118';
+import {U} from './nyata.js?v=9c0cd118';
+import {bahanRuko,papanNeon,sorotLampu,kabel} from './jalankota.js?v=9c0cd118';
+import {bangunLantai2,LT2,TANGGA,nomorRoom,tengahRoom} from './karaoke.js?v=9c0cd118';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(913),GLOW='#ffe9ae';
 export const KLUB={x:-186,z:-98,w:10,d:6.5,y0:.12,t:4.3};
 export const diKlub=p=>Math.abs(p.x-KLUB.x)<KLUB.w-.1&&p.z>KLUB.z-KLUB.d&&p.z<KLUB.z+KLUB.d+.1;
@@ -78,14 +78,18 @@ export const buatGelap=function*({g,papan,halangan,RUANG,KURSI,LANTAI,LAMPU,pija
  const lr=papan('KARAOKE SOSMED',2.7,1.5,'#1a1030','#ffd0ee','#ff5fb4');lr.material=new T.MeshBasicMaterial({map:lr.material.map});B(lr,9.7,2,-3,0,-PI/2);
  I.add(neon('#a24bff',[[[.06,.06,D*2-1],[X-W+.2,3.6,Z]],[[.06,.06,D*2-1],[X+W-.2,3.6,Z]]]),neon('#ff3f9f',[[[.05,.05,4.1],[X+6.4,1.1,Z+4]]]));
  // pintu ruang LC, papan nama, dan lantai 2
- const pl=new T.Group,pt=new Tumpuk;pt.isi(kotakB(1.28,2.26,.08,.03),'#7a2f4f',{p:[0,1.14,0]});pt.isi(kotak(.9,1.4,.10),'#2a1d3a',{p:[0,1.35,0]});pt.isi(kotak(.05,.4,.16),'#e2c27a',{p:[-.48,1.1,0]});pl.add(pt.jadi(bahanK,false));pl.position.set(X+7,KLUB.y0,Z+.48);FL.add(pl,kl.jadi(bahanK,false));let bk2=0;for(const[a,x,y,z,w]of[['RUANG LC',7,2.95,.44,1.9],['NAIK KE ROOM KARAOKE',-2.9,2.9,4.86,2.3]]){const q=papan(a,w,.42,'#1a1030','#ffd0ee','#ff5fb4');q.material=new T.MeshBasicMaterial({map:q.material.map});B(q,x,y,z);if(x<0)q.rotation.y=PI;else FL.add(q)}
+ const pl=new T.Group,pt=new Tumpuk;pt.isi(kotakB(1.28,2.26,.08,.03),'#7a2f4f',{p:[0,1.14,0]});pt.isi(kotak(.9,1.4,.10),'#2a1d3a',{p:[0,1.35,0]});pt.isi(kotak(.05,.4,.16),'#e2c27a',{p:[-.48,1.1,0]});pl.add(pt.jadi(bahanK,false));pl.position.set(X+7,KLUB.y0,Z+.48);FL.add(pl,kl.jadi(bahanK,false));for(const[a,x,y,z,w]of[['RUANG LC',7,2.95,.44,1.9],['NAIK KE ROOM KARAOKE',-2.9,2.9,4.86,2.3]]){const q=papan(a,w,.42,'#1a1030','#ffd0ee','#ff5fb4');q.material=new T.MeshBasicMaterial({map:q.material.map});B(q,x,y,z);if(x<0)q.rotation.y=PI;else FL.add(q)}
  FL.add(neon('#ff3f9f',[[[1.5,.05,.05],[X+7,2.5,Z+.46]]]));const L2=bangunLantai2({X,Z,G:I,bahan:bahanK,papan,halangan,RUANG,pijakan,KURSI,neon,layar});
+ // pintu depan dua daun dan pintu geser ruang LC. Dibuka tutup lewat tombol
+ {const ph={x:X,z:Z+D,w:1.42,d:.10,ry:0,rumah:1,y1:3.1},pk9={x:X,z:Z+D,w:1.42,d:.08,ry:0,y0:-1,y1:3.1},DP=[-1,1].map(s=>{const o=new T.Group;o.position.set(X+s*1.31,KLUB.y0+.01,Z+D+.03);o.userData.s=s;G.add(o);return o});halangan.push(ph);RUANG.push(pk9);L2.IS.HD.push((B9,m9)=>{for(const o of DP)for(const{G:g9}of B9){const m=new T.Mesh(g9,m9);m.scale.set(1.535,1.045,1.2);m.rotation.y=o.userData.s>0?PI:0;o.add(m)}});
+  L2.PL.push({n:'pintu depan',h:ph,kam:pk9,x:X,z:Z+D,l:1.4,y:KLUB.y0,u:0,on:0,putar:u=>{for(const o of DP)o.rotation.y=o.userData.s*1.62*u}});
+  const hl={x:X+7,z:Z+.42,w:.66,d:.08,ry:0,rumah:1,y1:3};halangan.push(hl);L2.PL.push({n:'pintu ruang LC',h:hl,x:X+7,z:Z+.42,l:.66,y:KLUB.y0,u:0,on:0,putar:u=>pl.position.x=X+7+1.24*u})}
  // bola kaca dan sorot lampu
  const bk=B(new T.Mesh(new T.SphereGeometry(.42,16,10),new T.MeshStandardMaterial({color:'#dfe6ee',metalness:.9,roughness:.22,flatShading:true,emissive:'#5a5a88',emissiveIntensity:.5})),-4,3.6,.6),SR=[];{const c=new T.CylinderGeometry(.06,.85,3.5,12,1,true).translate(0,-1.75,0);['#ff3f9f','#35c4ff','#ffd028','#7dff6a','#a24bff'].slice(0,RINGAN?4:5).forEach((w,i)=>{const m=new T.Mesh(c,new T.ShaderMaterial({uniforms:{c:{value:new T.Color(w)}},vertexShader:'varying float h;varying vec3 n,v;void main(){h=-position.y/3.5;vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform vec3 c;varying float h;varying vec3 n,v;void main(){float f=abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(c,.34*f*f*(1.-h)*(1.-h)+.05*f*(1.-h));}',transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));m.renderOrder=6;SR.push(B(m,-7.6+i*1.8,4.2,.6+(i%2?1.6:-1.6)))})}
  // paket dan amplop yang berpindah tangan
  const pk=new T.Mesh(kotak(.2,.1,.14),new T.MeshStandardMaterial({color:'#2f2a26',roughness:.7})),am=new T.Mesh(kotak(.24,.02,.15),new T.MeshStandardMaterial({color:'#b98f54',roughness:.8}));G.add(pk,am);
  yield;G.add(t.petak(TANAHLIAT,24));g.add(G);
- return{G,L2,gerak(w,p,ada,dt=.03){if(I.visible){{const b=!diRuangLC(p);if(FL.visible!==b){FL.visible=b;for(const q of FLR)q.mati=!b}}const b=p.y<2.5&&Math.hypot(p.x-X-7,p.z-Z-.35)<1.9?1:0;bk2+=(b-bk2)*Math.min(1,dt*7);pl.position.x=X+7+1.24*bk2;bk.rotation.y=w*.7;SR.forEach((m,i)=>{m.rotation.z=.55*Math.sin(w*1.1+i*1.9);m.rotation.x=.55*Math.cos(w*.9+i*2.3)})}const y=ada&&Math.hypot(p.x+176,p.z+84)<34;pk.visible=am.visible=y;if(y){const s=(o,a,b,T0)=>{const u=(w/T0)%2,v=u<1?u:2-u,e=Math.max(0,Math.min(1,(v-.3)/.4));o.position.set(a[0]+(b[0]-a[0])*e,1.06,a[1]+(b[1]-a[1])*e)};s(pk,[-176.3,-73.4],[-175.7,-73.4],3.4);s(am,[-164.9,-92.2],[-164.3,-92.2],4.3)}}}};
+ return{G,L2,gerak(w,p,ada,dt=.03){if(I.visible){{const b=!diRuangLC(p);if(FL.visible!==b){FL.visible=b;for(const q of FLR)q.mati=!b}}bk.rotation.y=w*.7;SR.forEach((m,i)=>{m.rotation.z=.55*Math.sin(w*1.1+i*1.9);m.rotation.x=.55*Math.cos(w*.9+i*2.3)})}const y=ada&&Math.hypot(p.x+176,p.z+84)<34;pk.visible=am.visible=y;if(y){const s=(o,a,b,T0)=>{const u=(w/T0)%2,v=u<1?u:2-u,e=Math.max(0,Math.min(1,(v-.3)/.4));o.position.set(a[0]+(b[0]-a[0])*e,1.06,a[1]+(b[1]-a[1])*e)};s(pk,[-176.3,-73.4],[-175.7,-73.4],3.4);s(am,[-164.9,-92.2],[-164.3,-92.2],4.3)}}}};
 // ---- tokoh. Semua dewasa dan karangan
 const L=(n,w,b,c,k)=>({rambut:n,wRambut:w,baju:b,wBaju:c,...k}),ulur=k=>{k('lenganAL',-.55,0,.1);k('lenganBL',-.95);k('lenganAR',-.55,0,-.1);k('lenganBR',-.95)},gelas=k=>{k('lenganAR',-.45,0,-.05);k('lenganBR',-1.25)};
 export const ORANGG=(boleh)=>{const x=(a,b)=>[KLUB.x+a,KLUB.z+b],hitam={celana:'panjang',wCelana:'#1b1d24',sepatu:'bot',wSepatu:'#15161a'},manis={celana:'mini',wCelana:'#22252e',sepatu:'bot',wSepatu:'#15161a',kulit:'#f6cfae'},K=(...L)=>L;

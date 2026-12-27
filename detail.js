@@ -1,8 +1,8 @@
 // Rincian Desa Gelap dan Kota SOSMED: papan dan seng lapuk, genteng satu per satu, lumut, isi etalase, lis, balkon, dan perabot jalan.
 // Berkasnya baru diunduh saat pemain mendekat, dan hanya yang dekat dan terlihat kamera yang digambar
 // Kampung SOSMED ikut di sini: rambatan, kotak bunga, lentera, gentong, sepeda, dan pakis.
-import {RINGAN,IRIT,T} from './alat.js?v=98b72c00';
-import {muatBenda,bentukBenda,BAHANB,BENING} from './boga.js?v=98b72c00';
+import {RINGAN,IRIT,T} from './alat.js?v=9c0cd118';
+import {muatBenda,bentukBenda,BAHANB,BENING} from './boga.js?v=9c0cd118';
 const D={kampung:{x:0,z:0,r:118,L:{}},gelap:{x:-190,z:-68,r:46,L:{}},kota:{x:228,z:46,r:80,L:{}}};
 // n: nama bentuk, s: ukuran, w: warna tambahan
 export const rinci=(d,n,x,y,z,ry=0,s=1,w=0)=>(D[d].L[n]??=[]).push([x,y,z,ry,s,w]);
