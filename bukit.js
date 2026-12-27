@@ -1,9 +1,9 @@
 // Bukit Kabut: dataran tinggi berundak dengan sawah terasering, kol, wortel, ubi, dan teh. Kabut turun malam sampai pagi.
-import {T,Tumpuk,TANAHLIAT,tabung,kotakB,bola,kapsul,donat} from './alat.js?v=d2c46beb';
-import {tanahNyata,U,BTANAM,DAUN} from './nyata.js?v=d2c46beb';
-import {kebunT} from './kota.js?v=d2c46beb';
-import {dakiT} from './daki.js?v=d2c46beb';
-import {hijauT,putar,PUTAR} from './denah.js?v=d2c46beb';
+import {T,Tumpuk,TANAHLIAT,tabung,kotakB,bola,kapsul,donat} from './alat.js?v=844a7d9b';
+import {tanahNyata,U,BTANAM,DAUN} from './nyata.js?v=844a7d9b';
+import {kebunT} from './kota.js?v=844a7d9b';
+import {dakiT} from './daki.js?v=844a7d9b';
+import {hijauT,putar,PUTAR} from './denah.js?v=844a7d9b';
 const PI=Math.PI,CX=-27,CZ=-53,AX=23.5,AZ=13.2,JL=-25,K=5,NA=1.25,KP=K*1.12,Z0=-39.7,Z1=-49.7,ATAS=K*NA,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(91),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 const mentah=(x,z)=>(1-Math.hypot((x-CX)/AX,(z-CZ)/AZ)+.045*Math.sin(x*.33+1)+.035*Math.sin(z*.47+x*.21)+.018*Math.sin(x*.93-z*.4))*KP;
 const tepi=()=>1;
@@ -37,7 +37,7 @@ const KABUT={value:0},WK={value:new T.Color('#dfe8ee')};
 export const buatBukit=({t,g,LAMPU,KURSI,LANTAI,blok,papan})=>{
  // permukaan
  {const d=.27,nx=Math.round(51/d),nz=Math.round(30/d),P=[],C=[],I=[],N=[],w=new T.Color,q=new T.Color,L=['#4b3d2b','#4b3d2b','#6a4d34','#674a31','#5a6a38'];for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=-52.6+i*d,z=-68.4+j*d,h=bukitL(x,z);P.push(x,h>.004?h:-.06,z);const e=.10,a=bukitL(x+e,z)-bukitL(x-e,z),b=bukitL(x,z+e)-bukitL(x,z-e),n=Math.hypot(a,2*e,b);N.push(-a/n,2*e/n,-b/n);const v=mentah(x,z),k=Math.max(0,Math.min(K-1,Math.floor(v))),f=v-k,cr=Math.hypot(a,b)/(2*e);w.set(L[k]);if(k<2&&f<.36||f<.25)w.lerp(q.set('#5d7a3a'),.85);if(cr>.9)w.lerp(q.set((Math.floor(x*2.1)+Math.floor(h*4))%3?'#6d6250':'#7c705c'),Math.min(.85,(cr-.9)*.7));if(tepi(x,z)<.9)w.lerp(q.set('#7d6f5a'),1-tepi(x,z));if(Math.abs(x-JL)<1.15&&z>Z1-.6&&z<Z0+.4)w.set('#8f8676');C.push(w.r,w.g,w.b)}
-  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+1,c=a+nx+1,e=c+1;if(P[a*3+1]<0&&P[b*3+1]<0&&P[c*3+1]<0&&P[e*3+1]<0)continue;I.push(a,c,b,b,c,e)}const G=new T.BufferGeometry;G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));G.setAttribute('color',new T.Float32BufferAttribute(C,3));G.setIndex(I);const m=new T.Mesh(G,tanahNyata(new T.MeshStandardMaterial({vertexColors:true,roughness:.95})));m.castShadow=m.receiveShadow=true;g.add(m)}
+  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+1,c=a+nx+1,e=c+1;if(P[a*3+1]<0&&P[b*3+1]<0&&P[c*3+1]<0&&P[e*3+1]<0)continue;I.push(a,c,b,b,c,e)}const hs=I.length;/* dari jauh: kisi tiga kali lebih kasar */for(let j=0;j+3<=nz;j+=3)for(let i=0;i+3<=nx;i+=3){const a=j*(nx+1)+i,b=a+3,c=a+3*(nx+1),e=c+3;if(P[a*3+1]<0&&P[b*3+1]<0&&P[c*3+1]<0&&P[e*3+1]<0)continue;I.push(a,c,b,b,c,e)}const G=new T.BufferGeometry;G.userData.kj=[hs,I.length-hs,42];G.setDrawRange(0,hs);G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));G.setAttribute('color',new T.Float32BufferAttribute(C,3));G.setIndex(I);const m=new T.Mesh(G,tanahNyata(new T.MeshStandardMaterial({vertexColors:true,roughness:.95})));m.castShadow=m.receiveShadow=true;g.add(m)}
  // air sawah di dua undakan bawah
  {const P=[],I=[],n=260;for(const i of[0,1]){const b=P.length/3;for(let k=0;k<=n;k++)for(const f of[.235,.985]){const[x,z]=cari(i,f,k/n*PI*2);P.push(x,NA*(i+1)+.045,z)}for(let k=0;k<n;k++){const a=b+k*2,x=P[a*3],z=P[a*3+2];if(tepi(x,z)<.97||Math.abs(x-JL)<1.7&&z>CZ)continue;I.push(a,a+1,a+2,a+1,a+3,a+2)}}const G=new T.BufferGeometry;G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setIndex(I);G.computeVertexNormals();const m=new T.Mesh(G,new T.MeshPhysicalMaterial({color:'#5f6f62',roughness:.05,metalness:.1,transparent:true,opacity:.72,side:T.DoubleSide,envMapIntensity:1.7}));m.receiveShadow=true;g.add(m)}
  // tanaman

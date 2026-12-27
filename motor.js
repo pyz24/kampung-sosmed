@@ -1,10 +1,10 @@
 // Motor: matik, bebek, naked, sport, dan klasik. Semua model dan mereknya rekaan sendiri. Menghadap +z
-import {tetap,T,Tumpuk,tabung,donat,kotakB,putar,bola,kapsul} from './alat.js?v=d2c46beb';
-import {BARUM,rangkaMotor} from './kendaraan.js?v=d2c46beb';
-import {LAMPUM,plat} from './mobil.js?v=d2c46beb';
+import {tetap,T,Tumpuk,tabung,donat,kotakB,putar,bola,kapsul} from './alat.js?v=844a7d9b';
+import {BARUM,rangkaMotor} from './kendaraan.js?v=844a7d9b';
+import {LAMPUM,plat} from './mobil.js?v=844a7d9b';
 const PI=Math.PI;
 export const MOTOR=[
- {n:'Kliwir Matic 125',s:'Matic',h:300000,v:11.5,r:.245,w:1.26},
+ {n:'Kliwir Matic 125',s:'Matic',h:300000,v:14,r:.245,w:1.26},
  {n:'Jago Bebek 110',s:'Bebek',h:250000,v:11,r:.29,w:1.24},
  {n:'Klasik Senja 200',s:'Klasik',h:700000,v:12.5,r:.31,w:1.36},
  {n:'Taring Naked 250',s:'Naked',h:900000,v:16,r:.305,w:1.36},
