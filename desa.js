@@ -1,13 +1,13 @@
-import {hias} from './hias.js?v=189d7eaf';
-import {IRIT,potong,RINGAN,PANDANG,DEKAT,aturDekat,T,Tumpuk,TANAHLIAT,bola,kapsul,tabung,donat,kotak,kotakB,putar,buang,datar,lepasKanvas} from './alat.js?v=189d7eaf';
+import {hias} from './hias.js?v=ba44a23f';
+import {IRIT,potong,RINGAN,PANDANG,DEKAT,aturDekat,T,Tumpuk,TANAHLIAT,bola,kapsul,tabung,donat,kotak,kotakB,putar,buang,datar,lepasKanvas} from './alat.js?v=ba44a23f';
 const TANAM=[],tanam=(j,x,z,s)=>{const q=[j,x,z,s,acak()*6];if(!terlarang(x,z))TANAM.push(q)};
 // lahan vila, kebun sawit, dan jalan ke kebun: pohon dan rumput liar tidak tumbuh di sini
 const terlarang=(x,z)=>milikVila(x,z);
 // lingkaran bebas pohon di sekitar bangunan: x, z, jari-jari
 const DILARANG=[[58,33,10],[77,32.5,11],[58,11.5,10],[77.5,11.5,11],[57.5,58,13],[57.5,70,12],[42.2,8.6,5],[-22.5,33,10],[-12.6,42.9,8],[-33,-59,9],[83,-38,10],[-38,-30,4],[30.5,-17,6.5],[12.9,63,7],[89.6,50,7],[48,-80,13],[41,-46,17],[-48,64,4]];
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(77);
-import {buatGelap,diKlub,klubKamera} from './gelap.js?v=189d7eaf';import {buatKota,PapanToko} from './pesisir.js?v=189d7eaf';import {MOBIL,JUAL,WMOBIL,buatMobil,LAMPUM} from './mobil.js?v=189d7eaf';import {MOTOR,buatMotor} from './motor.js?v=189d7eaf';import {bangunRumah,kolamRenang,KOLAM,malamRumah,KUNCIAN,TELEVISI,DAPUR,genteng,atapG} from './rumah.js?v=189d7eaf';import {buatDaki,hijauDaki,diDaki} from './daki.js?v=189d7eaf';import {bukitT,buatBukit,TITIKKOL,buatKol} from './bukit.js?v=189d7eaf';import {buatVila as halamanVila,milikVila,rumputVila,lubangSungai,jarakSungai,VILA,LOT} from './vila.js?v=189d7eaf';export {jarakSungai,VILA};import {buatKebun} from './kebun.js?v=189d7eaf';import {pantai,dLaut,dSungai,tahanPantai,TEMPAT,LAHAN,LADANG,TITIKJAGUNG,MENARA,JALUR,SETAPAK,CADANGAN,PUTAR,putar as alihkan,pindahkan,JEMBATAN,HIJAU,hijauT,jarakJalan,diAlun,diSawit,dalam,titikJalan,garisPantai,SUNGAI,diKios,KIOSKU,RUMAH_ARAH,diUndak,ARAHSR,diShowroom,KIOS} from './denah.js?v=189d7eaf';import {buatTanah,rumputDi,alamLuar,balaiDesa,mushola,kios,lahanCadangan,jembatan,kendaraan,tanami,undakan,pagarHalaman} from './kota.js?v=189d7eaf';export {pantai,dSungai,TEMPAT,LAHAN,LADANG,TITIKJAGUNG,MENARA,JALUR,SETAPAK,CADANGAN,PUTAR,alihkan,HIJAU,garisPantai,SUNGAI,diKios,KIOSKU,ARAHSR,diShowroom};import {buatAlun,PETAKRUMPUT} from './alun.js?v=189d7eaf';export {TELEVISI,KUNCIAN,bukitT,TITIKKOL,buatKol,KOLAM,malamRumah,MOBIL,JUAL,WMOBIL,buatMobil,LAMPUM,MOTOR,buatMotor};
-import {tanahNyata,BTANAM,laut as lautNyata,pohonJ,DAUNJ,PELEPAHJ,kelapaJ,sawitG,bibitG,PELEPAH} from './nyata.js?v=189d7eaf';
+import {buatGelap,diKlub,klubKamera} from './gelap.js?v=ba44a23f';import {buatKota,PapanToko} from './pesisir.js?v=ba44a23f';import {MOBIL,JUAL,WMOBIL,buatMobil,LAMPUM} from './mobil.js?v=ba44a23f';import {MOTOR,buatMotor} from './motor.js?v=ba44a23f';import {bangunRumah,kolamRenang,KOLAM,malamRumah,KUNCIAN,TELEVISI,DAPUR,genteng,atapG} from './rumah.js?v=ba44a23f';import {buatDaki,hijauDaki,diDaki} from './daki.js?v=ba44a23f';import {bukitT,buatBukit,TITIKKOL,buatKol} from './bukit.js?v=ba44a23f';import {buatVila as halamanVila,milikVila,rumputVila,lubangSungai,jarakSungai,VILA,LOT} from './vila.js?v=ba44a23f';export {jarakSungai,VILA};import {buatKebun} from './kebun.js?v=ba44a23f';import {pantai,dLaut,dSungai,tahanPantai,TEMPAT,LAHAN,LADANG,TITIKJAGUNG,MENARA,JALUR,SETAPAK,CADANGAN,PUTAR,putar as alihkan,pindahkan,JEMBATAN,HIJAU,hijauT,jarakJalan,diAlun,diSawit,dalam,titikJalan,garisPantai,SUNGAI,diKios,KIOSKU,RUMAH_ARAH,diUndak,ARAHSR,diShowroom,KIOS} from './denah.js?v=ba44a23f';import {buatTanah,rumputDi,alamLuar,balaiDesa,mushola,kios,lahanCadangan,jembatan,kendaraan,tanami,undakan,pagarHalaman} from './kota.js?v=ba44a23f';export {pantai,dSungai,TEMPAT,LAHAN,LADANG,TITIKJAGUNG,MENARA,JALUR,SETAPAK,CADANGAN,PUTAR,alihkan,HIJAU,garisPantai,SUNGAI,diKios,KIOSKU,ARAHSR,diShowroom};import {buatAlun,PETAKRUMPUT} from './alun.js?v=ba44a23f';export {TELEVISI,KUNCIAN,bukitT,TITIKKOL,buatKol,KOLAM,malamRumah,MOBIL,JUAL,WMOBIL,buatMobil,LAMPUM,MOTOR,buatMotor};
+import {tanahNyata,BTANAM,laut as lautNyata,pohonJ,DAUNJ,PELEPAHJ,kelapaJ,sawitG,bibitG,PELEPAH} from './nyata.js?v=ba44a23f';
 // ---- denah: alun-alun di tengah, gedung umum di utara, kuliner dan usaha di timur, perumahan di selatan, sawah dan kebun di barat
 
 export const MEJA=Object.fromEntries(['kafe','resto'].map(i=>[i,[[-4.1,-3.3],[-4.1,3.3],[1.6,-2.2],[1.6,2.2]].map(([a,b])=>[TEMPAT[i][0]+a,TEMPAT[i][1]+b])]));
@@ -73,7 +73,7 @@ export const ambilRumah=(i,a,b)=>{const q=JADI[i];if(q?.g){const g=q.g;q.g=null;
 let cicil=null,hasil=null,rusak=null;
 export const nyicilDesa=()=>{if(hasil)return false;if(rusak)throw rusak;cicil||=bangunDesa();try{const q=cicil.next();if(q.done)hasil=q.value}catch(e){rusak=e;throw e}nyicilDesa.n++;return!hasil};nyicilDesa.n=0;
 export const buatDesa=async(kabar,henti=()=>new Promise(r=>setTimeout(r,0)))=>{let t=performance.now();while(nyicilDesa())if(performance.now()-t>60){kabar?.(Math.min(1,nyicilDesa.n/LANGKAHD));await henti();t=performance.now()}return hasil};
-const LANGKAHD=37;
+const LANGKAHD=44;
 function*bangunDesa(){
  const g=new T.Group,t=new Tumpuk;const TN=buatTanah({lubang:lubangSungai(),kolam:KOLAM,halamanVila:halamanV});g.add(potong(TN,90),TN.userData.aspal());g.userData.noda=()=>TN.userData.noda(halangan,TANAM.filter(q=>q[0]==='pohon'||q[0]==='kelapa').map(q=>[q[1],q[2],q[0]==='pohon'?q[3]:q[3]*.7]));yield;g.add(lautNyata());yield;g.add(alamLuar());yield;g.add(kolamRenang());yield;
  // gapura
@@ -144,7 +144,7 @@ function*bangunDesa(){
  yield;// kebun sawit ada di kebun.js
  g.userData.kebun=buatKebun({t,g,tanam,bulat,blok,papan,LAMPU,KURSI,LANTAI,RIMBUN,halangan});
  yield;// kota pantai dan desa di dekat kebun sawit
- yield*buatKota({t,g,papan,tanam,halangan,RUANG,KURSI});g.userData.papanToko=new PapanToko(g);yield;g.userData.gelap=yield*buatGelap({g,papan,halangan,RUANG,KURSI,LANTAI,LAMPU});
+ g.userData.kota=yield*buatKota({t,g,papan,tanam,halangan,RUANG,KURSI});g.userData.papanToko=new PapanToko(g);g.userData.kota.pasangCermin(g.userData.papanToko.m);yield;g.userData.gelap=yield*buatGelap({g,papan,halangan,RUANG,KURSI,LANTAI,LAMPU});
  yield;// sawah: petak berair dengan pematang, dan ladang jagung
  for(const[a,b,c,d,nx,nz]of[[...LADANG[0],3,2],[...LADANG[1],3,2]]){const w=(c-a)/nx,h=(d-b)/nz;for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const x=a+w*(i+.5),z=b+h*(j+.5);AIRSAWAH.push([x,z,w-.7,h-.7]);t.isi(kotakB(w,.3,.5,.12),'#6a5a3c',{p:[x,.1,z-h/2]});t.isi(kotakB(w,.3,.5,.12),'#6a5a3c',{p:[x,.1,z+h/2]});t.isi(kotakB(.5,.3,h,.12),'#6a5a3c',{p:[x-w/2,.1,z]});t.isi(kotakB(.5,.3,h,.12),'#6a5a3c',{p:[x+w/2,.1,z]});}}
  for(let i=0;i<13;i++)t.isi(kotakB(32.6,.14,.5,.06),'#6f553b',{p:[-67.5,.04,46.6+i*1.15]});
