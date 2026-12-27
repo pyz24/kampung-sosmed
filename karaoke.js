@@ -1,13 +1,13 @@
 // Karaoke di lantai 2: empat room, siapa yang memakai, LC yang disewa, undangan teman, dan lagu.
 // Lagunya MP3 milik pemain sendiri, disimpan di HP-nya dan lewat pengolah suara game, jadi ikut terekam.
 // Teman di room yang sama mendengarnya lewat siaran.js
-import {T,IRIT,Tumpuk,kotak} from './alat.js?v=1c8a73e8';
-import {Siaran} from './siaran.js?v=1c8a73e8';
-import {U} from './nyata.js?v=1c8a73e8';
-import {buatIstana,TINGGI} from './megah.js?v=1c8a73e8';
-import {siapkanBawaan} from './lagu.js?v=1c8a73e8';
-import {LAGU,alamat} from './lagubebas.js?v=1c8a73e8';
-import {lembarT} from './jalankota.js?v=1c8a73e8';
+import {T,IRIT,Tumpuk,kotak} from './alat.js?v=9d35436c';
+import {Siaran} from './siaran.js?v=9d35436c';
+import {U} from './nyata.js?v=9d35436c';
+import {buatIstana,TINGGI} from './megah.js?v=9d35436c';
+import {siapkanBawaan} from './lagu.js?v=9d35436c';
+import {LAGU,alamat} from './lagubebas.js?v=9d35436c';
+import {lembarT} from './jalankota.js?v=9d35436c';
 const PI=Math.PI,HR='"Barlow Condensed",Barlow,Arial,sans-serif';
 export const LT2=4.62,LAMA=600,TARIF=100000,TANGGA={x0:-1.9,n:18,l:.36,z:5.62,w:1.3};
 const RW=4.925,Z0=-4.6,Z1=3.1,NW=['#ff4f9a','#35c4ff','#b26bff','#ffb23a'];

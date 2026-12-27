@@ -1,8 +1,8 @@
 // 50 Warung Sosmed: siapa pemiliknya disimpan di server, jadi semua pemain melihat papan nama yang sama.
-import {TOKO,depanToko} from './pesisir.js?v=1c8a73e8';
-import {UROKOK,rokok,BARANG,GOL,NRAK,HMIN,HMAX,BANYAK,RAK,KASIRR,PINTUR,DalamRuko,isiAwal,rapiRak,diDepan} from './ruko.js?v=1c8a73e8';
-import {RUKOP,petakRuko} from './denah.js?v=1c8a73e8';
-import {Figuran} from './figuran.js?v=1c8a73e8';
+import {TOKO,depanToko} from './pesisir.js?v=9d35436c';
+import {UROKOK,rokok,BARANG,GOL,NRAK,HMIN,HMAX,BANYAK,RAK,KASIRR,PINTUR,DalamRuko,isiAwal,rapiRak,diDepan} from './ruko.js?v=9d35436c';
+import {RUKOP,petakRuko} from './denah.js?v=9d35436c';
+import {Figuran} from './figuran.js?v=9d35436c';
 // nama jenis, barang, harga, tambahan energi, warna papan
 export const JENISTK=[['Kelontong','Roti dan susu',12000,12,'#1450d2'],['Makanan','Nasi bungkus',20000,24,'#d7261e'],['Minuman','Es kopi susu',15000,14,'#7a4a2a'],['Kue','Kue lapis',14000,13,'#c33a7a'],['Buah','Buah potong',13000,13,'#1f7a4a'],['Kerajinan','Gantungan kunci',18000,0,'#7a4fd0']],HARGATK=1500000,BUKATK=[70000,130000];
 // jam buka: [buka, tutup, cara]. cara 0 ikut jam, 1 buka 24 jam, 2 tutup dulu

@@ -1,8 +1,8 @@
 // Lantai 2 karaoke yang megah: marmer, panel damask, bingkai emas, tirai beludru, dan lampu kristal.
 // Tidak memakai lampu sungguhan. Cahaya lampu kristal, pantulan lantai, dan bayangan sudut dihitung langsung di bahannya, jadi tetap ringan di HP
-import {T,Tumpuk,kotak,tabung} from './alat.js?v=1c8a73e8';
-import {U} from './nyata.js?v=1c8a73e8';
-import {muatBenda,bentukBenda} from './boga.js?v=1c8a73e8';
+import {T,Tumpuk,kotak,tabung} from './alat.js?v=9d35436c';
+import {U} from './nyata.js?v=9d35436c';
+import {muatBenda,bentukBenda} from './boga.js?v=9d35436c';
 const PI=Math.PI,E='#c99a3e',KR='#eee2cc',KR2='#e2d3b8';
 export const TINGGI=4.7;
 // JENIS 0: benda rinci, 1: susunan kotak, 2: lantai marmer dan karpet, 3: kain damask
