@@ -1,10 +1,10 @@
 // Pendaftaran driver: tes teori di meja petugas, lalu tes praktik naik motor. Tempatnya tidak ada di peta kampung.
 // Semua yang mendaftar datang ke tempat yang sama, jadi peserta lain ikut terlihat. Kerucut dan garis arah hanya milik masing-masing.
-import {T,RINGAN,Tumpuk,TANAHLIAT,KILAP,tabung,kotakB,bola} from './alat.js?v=fcf30b9b';
-import {Tokoh} from './tokoh.js?v=fcf30b9b';
-import {papan,halangan,KURSI} from './desa.js?v=fcf30b9b';
-import {UJIAN,diUjian} from './denah.js?v=fcf30b9b';
-import {tanahNyata,BTANAM} from './nyata.js?v=fcf30b9b';
+import {T,RINGAN,Tumpuk,TANAHLIAT,KILAP,tabung,kotakB,bola} from './alat.js?v=26159982';
+import {Tokoh} from './tokoh.js?v=26159982';
+import {papan,halangan,KURSI} from './desa.js?v=26159982';
+import {UJIAN,diUjian} from './denah.js?v=26159982';
+import {tanahNyata,BTANAM} from './nyata.js?v=26159982';
 const PI=Math.PI,[X0,Z0]=[UJIAN.x,UJIAN.z],W=(x,z)=>[X0+x,Z0+z],acak=L=>{L=[...L];for(let i=L.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[L[i],L[k]]=[L[k],L[i]]}return L};
 // [pertanyaan, jawaban benar, dua jawaban salah, penjelasan]
 export const SOAL=[

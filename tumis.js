@@ -1,6 +1,6 @@
 // Memasak bertahap: bahan masuk satu per satu ke wajan, penggorengan, panci, atau panggangan, sesuai masakannya
-import {T,tabung,bola} from './alat.js?v=fcf30b9b';
-import {benda,bentukBenda,adaBenda,BAHANB} from './boga.js?v=fcf30b9b';
+import {T,tabung,bola} from './alat.js?v=26159982';
+import {benda,bentukBenda,adaBenda,BAHANB} from './boga.js?v=26159982';
 const PI=Math.PI,hal=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},acak=(i,s)=>{const x=Math.sin(i*127.1+s*311.7)*43758.5453;return x-Math.floor(x)};
 // c cara masak. L tahap: [tulisan, bobot waktu, ...[bahan, jumlah]]. ubah: bahan yang berganti warna saat dituangi kecap
 const TAHAP={
@@ -54,7 +54,7 @@ export class Tumis{
   // tuang kecap atau saus
   if(this.tu){const a=B[this.tu.s],b=B[this.tu.s+1]??akhir,u=(t-a)/(b-a),on=u>.0&&u<.96,tg=u>.20&&u<.80;if(this.bt){this.bt.visible=on;const m=hal(u/.2)*(1-hal((u-.8)/.16));this.bt.position.set(.205-.03*m,.20+.13*m,.02+.03*Math.sin(t*2.2)*m);this.bt.rotation.set(0,PI/2,0);this.bt.rotation.set(0,0,2.05*m)}this.al.visible=tg;if(tg){const x=(this.bt?-.02:.03)+Math.sin(t*2.2)*.025,z=.02+.03*Math.sin(t*2.2);this.al.position.set(x,.175,z);this.al.scale.set(1,.27,1)}}
   // sudip mengaduk, atau capitan membalik gorengan
-  if(this.sd.visible){const g=t*(c==='tumis'?4.6:c==='rebus'?1.9:1.3),l=c==='rebus'?.060:.055,y=c==='tumis'?.030:c==='rebus'?.050:c==='dadar'?.040:.052;this.sd.position.set(Math.cos(g)*l,y+lm*.012,Math.sin(g)*l+.012);this.sd.rotation.set(-.42+Math.sin(g)*.12,0,-.20+Math.cos(g)*.14)}
+  if(this.sd.visible){const g=t*(c==='tumis'?4.6:c==='rebus'?1.9:1.3),l=c==='rebus'?.060:.055,y=c==='tumis'?.030:c==='rebus'?.050:c==='dadar'?.040:.052;this.sd.position.set(Math.cos(g)*l,y+lm*.012,Math.sin(g)*l+.012);this.sd.rotation.set(-.62+Math.sin(g)*.12,0,.40+Math.cos(g)*.12)}
   if(this.kp){const g=Math.sin(t*11)*.38;this.kp.position.set(.30,.10,.02);this.kp.rotation.set(0,PI/2+.25,g*.0);this.kp.rotation.z=.25+g}}
  bersih(){this.g.removeFromParent();for(const q of this.I)q.m.dispose();this.buih?.dispose()}
 }
