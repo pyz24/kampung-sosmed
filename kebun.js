@@ -1,14 +1,14 @@
 // Kebun sawit di luar kampung, di ujung terusan Jalan Utama: pohon dewasa berbaris segitiga, jalan panen, tumpukan tandan, pos kebun, dan parit.
-import {potong,IRIT,kecil,RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=5dbb385d';
-import {PELEPAH,sawitTuaG,bibitG} from './nyata.js?v=5dbb385d';
-import {diSawit,KEBUN,JALUR,jarakKebun,DESAG,diGelap} from './denah.js?v=5dbb385d';
-import {tanahNyata} from './nyata.js?v=5dbb385d';
-import {kebunT} from './kota.js?v=5dbb385d';
+import {potong,IRIT,kecil,RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=98b72c00';
+import {PELEPAH,sawitTuaG,bibitG} from './nyata.js?v=98b72c00';
+import {diSawit,KEBUN,JALUR,jarakKebun,DESAG,diGelap} from './denah.js?v=98b72c00';
+import {tanahNyata} from './nyata.js?v=98b72c00';
+import {kebunT} from './kota.js?v=98b72c00';
 const PI=Math.PI,JX=-150,JZ=-144,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(77);
 const jalan=(x,z,m=0)=>Math.abs(x-JX)<1.9+m||Math.abs(z-JZ)<1.7+m;
 // baris segitiga, 7,4 meter antar pohon
 const POHON=[];for(let r=0,z=-115;z>-181;z-=6.5,r++)for(let x=-185+(r%2)*3.7;x<-114;x+=7.4){const X=x+(acak()-.5)*.5,Z=z+(acak()-.5)*.5;if(!diSawit(X,Z,1)||jalan(X,Z,2.1)||Math.hypot(X-JX-7.6,Z+120)<6)continue;POHON.push([X,Z,.90+acak()*.22,acak()*6.28])}
-import {RUMAHP} from './pejabat.js?v=5dbb385d';
+import {RUMAHP} from './pejabat.js?v=98b72c00';
 // tanah kebun: permukaan sendiri dengan gambar rumput, piringan bersih, jalan panen, petak bibit, dan aspal
 const tanahKebun=()=>{const{x0,z0,x1,z1}=KEBUN,k=RINGAN?8.2:11.4,W=Math.round((-98-x0)*k),N=Math.round((z1-z0)*k),c=document.createElement('canvas');c.width=W;c.height=N;const x=c.getContext('2d'),PX=v=>(v-x0)*k,PZ=v=>(v-z0)*k;x.fillStyle='#5f7a3c';x.fillRect(0,0,W,N);
  for(let i=0;i<9000;i++){x.fillStyle=['#587236','#6c8745','#5b7639','#668040','#4c6732'][i%5];x.globalAlpha=.5;x.beginPath();x.ellipse(acak()*W,acak()*N,4+acak()*15,3+acak()*8,acak()*3,0,7);x.fill()}

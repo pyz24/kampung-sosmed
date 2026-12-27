@@ -1,9 +1,9 @@
 // Penjaga warung dan adegan jajan: pesan, disiapkan, disodorkan, lalu dimakan atau diminum.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,lepasKanvas} from './alat.js?v=5dbb385d';
-import {Tokoh,AWAL} from './tokoh.js?v=5dbb385d';
-import {halangan,tinggi,keDunia} from './desa.js?v=5dbb385d';
-import {diKios,KIOS,KIOSKU} from './denah.js?v=5dbb385d';
-import {muatBenda,benda,adaBenda} from './boga.js?v=5dbb385d';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,lepasKanvas} from './alat.js?v=98b72c00';
+import {Tokoh,AWAL} from './tokoh.js?v=98b72c00';
+import {halangan,tinggi,keDunia} from './desa.js?v=98b72c00';
+import {diKios,KIOS,KIOSKU} from './denah.js?v=98b72c00';
+import {muatBenda,benda,adaBenda,BENING} from './boga.js?v=98b72c00';
 const PI=Math.PI,LK=(id,x,z)=>keDunia(id,x,z),KK=(id,x,z)=>diKios(KIOSKU[id],x,z),RK=id=>KIOS[KIOSKU[id]][2];
 // x, z, arah hadap, sisi kamera, karakter, dandanan, jarak pembeli, tinggi pijakan. Semua penjual berdiri di belakang mejanya
 export const PENJUAL={
@@ -73,13 +73,17 @@ export const BENDA={
  'Mendoan':piring(t=>{for(let i=0;i<4;i++)t.isi(kotakB(.095,.009,.075,.003),i%2?'#e3b050':'#d29a3c',{p:[(i%2-.5)*.03,.008+i*.01,(i>1?.5:-.5)*.02],r:[.04*i,.35*i,.03]});cincin(6,.05,(x,z,i)=>t.isi(kapsul(.0025,.008),'#3f8f3a',{p:[x,.047,z],r:[1.5,i,0]}))},t=>{t.isi(kotakB(.045,.008,.04,.003),'#e3b050',{p:[0,0,.03]})},{garis:'#3f8f3a'}),
  'Gorengan':piring(goreng('#d9942f','#eab959',7),potong('#d9942f'),{warna:'#ffd028',garis:'#d7261e'}),
  'Nasi kucing':piring(t=>{nasi(t,0,0,.95);t.isi(bola(12,8),'#c0392b',{p:[.03,.04,.015],s:[.022,.01,.018]});t.isi(kapsul(.008,.03),'#a0642f',{p:[-.02,.045,.01],r:[PI/2,0,.6]})},sendok('#fffdf4'),{daun:1,sendok:1})};
+const CGK={'Kopi hitam':'biru','Wedang jahe':'hijau','Teh poci':'tanah'};
+let KCG;const gelasB=()=>{const g=benda('gelas');KCG??=Object.assign(BENING.clone(),{opacity:.15});for(const m of g.children)if(m.material===BENING)m.material=KCG;return g};
 // makanan rinci: isi piring diganti model buatan Bob kalau sudah selesai diunduh. Kalau gagal, bentuk lama tetap dipakai
-let bogaBeres=false;export const siapBoga=()=>bogaBeres,muatBoga=()=>Promise.allSettled([muatBenda('boga'),muatBenda('alat')]).then(()=>{FOTO.clear();bogaBeres=true});
-for(const n in BENDA){const lama=BENDA[n];BENDA[n]=()=>{const b=lama();if(b.cara==='suap'&&adaBenda(n)){for(const m of[...b.isi.children]){b.isi.remove(m);m.geometry.dispose()}b.isi.add(benda(n))}return b}}
+let bogaBeres=false;export const siapBoga=()=>bogaBeres,muatBoga=()=>Promise.allSettled([muatBenda('boga'),muatBenda('alat'),muatBenda('sajian'),muatBenda('barang')]).then(()=>{FOTO.clear();bogaBeres=true});
+for(const n in BENDA){const lama=BENDA[n];BENDA[n]=()=>{const b=lama();if(b.cara==='suap'&&adaBenda(n)){for(const m of[...b.isi.children]){b.isi.remove(m);m.geometry.dispose()}b.isi.add(benda(n))}else if(adaBenda('mi-'+n)){const buang=g=>{for(const m of[...g.children]){g.remove(m);m.geometry?.dispose()}};buang(b.isi);b.isi.add(benda('mi-'+n));if(b.cara==='sedot'){buang(b.es);b.es.add(benda('es-'+n));for(const m of[...b.g.children])if(m!==b.isi&&m!==b.es){b.g.remove(m);if(m.material!==KACA)m.geometry.dispose()}b.g.add(gelasB())}else{for(const m of[...b.g.children])if(m!==b.isi){b.g.remove(m);m.geometry.dispose()}b.g.add(benda('cangkir-'+(CGK[n]||'putih')))}}return b}}
+// minuman botol, kaleng, dan kotak dari toko: diteguk langsung dari kemasannya
+['Air mineral','Teh botol','Kopi susu','Susu cokelat','Jus jeruk','Soda merah'].forEach((n,i)=>{const w=['#a9d8ee','#7a3a12','#b98a5e','#7a4a2a','#f29a1f','#c3122f'][i];BENDA[n]=()=>{const m=benda('b'+(12+i));if(!m)return gelas(w)();const g=new T.Group,isi=new T.Group;m.scale.setScalar(i>4?.72:.62);m.position.y=-.085;g.add(m,isi);return{g,isi,cara:'teguk'}}});
 const MINUMR=['Air mineral','Teh botol','Kopi susu','Susu cokelat','Jus jeruk','Soda merah'];export const minuman=n=>KOPI.includes(n)||NONKOPI.includes(n)||MINUMR.includes(n);
 const MANGKUK=['Bakso','Sop ayam','Mi rebus','Sauto Tegal','Es krim','Es campur'];
 // sajian untuk ditaruh di meja atau etalase
-export const sajian=(n,s=1.3)=>{const b=(BENDA[n]||BENDA['Tahu aci'])();b.g.scale.setScalar(s);b.g.userData.dasar=(b.cara==='sedot'?.077:b.cara==='teguk'?.041:n==='Popcorn'?.08:MANGKUK.includes(n)?.046:.016)*s;return b.g};
+export const sajian=(n,s=1.3)=>{const b=(BENDA[n]||BENDA['Tahu aci'])();if(b.uap&&b.cara==='teguk'){const m=benda('tatakan');if(m)b.g.add(m)}b.g.scale.setScalar(s);b.g.userData.dasar=(b.cara==='sedot'?.077:b.cara==='teguk'?.041:n==='Popcorn'?.08:MANGKUK.includes(n)?.046:.016)*s;return b.g};
 // foto menu: tiap sajian difoto sekali memakai penggambar yang sama
 const FOTO=new Map,SG=160;let RT,PS,PK;
 export const fotoMenu=(R,n)=>{if(FOTO.has(n))return FOTO.get(n);if(!RT){RT=new T.WebGLRenderTarget(SG,SG,{samples:4});PS=new T.Scene;PS.add(new T.HemisphereLight('#ffffff','#e9d9c0',2.1));const l=new T.DirectionalLight('#fff4e0',2.6);l.position.set(1,2.2,1.4);PS.add(l);PK=new T.PerspectiveCamera(26,1,.05,5)}
@@ -90,7 +94,7 @@ const A=new T.Vector3;export const pasanganTangan=(o,s,v)=>{o.b['lenganB'+s].get
 // papan menu bergambar: x, y, z, arah, lebar. Etalase: contoh sajian yang dipajang
 const PAPAN={kafe:[...LK('kafe',-1.3,-6.5),2.4,-PI/2,4.3],resto:[...LK('resto',-1.3,-6.5),2.4,-PI/2,4.3],...Object.fromEntries(['angkringan','alun','warung'].map(i=>[i,[...KK(i,2.75,1.75),1.35,RK(i)+.12,1.5]]))};
 const rak=(id,L,y=.94,z=-4.7)=>L.map((n,i)=>[n,...LK(id,1.95+i%3*.6,z+(i>2?-.2:.14)),y,-PI/2]);
-const PAJANG={kafe:rak('kafe',['Kue cokelat','Es krim','Roti bakar']),resto:rak('resto',['Puding karamel','Nasi goreng','Ayam goreng']),...Object.fromEntries([['angkringan',['Nasi kucing','Sate usus','Gorengan','Klepon']],['alun',['Bakso','Mendoan','Klepon']],['warung',['Tahu aci','Ayam goreng','Pisang goreng','Nasi lengko']]].map(([i,L])=>[i,L.map((n,k)=>[n,...KK(i,.75+k*.40,1.16+(k%2?-.10:.10)),1.085,RK(i)])]))};
+const PAJANG={kafe:rak('kafe',['Kue cokelat','Es krim','Roti bakar','Es kopi susu','Cappuccino','Es matcha latte']),resto:rak('resto',['Puding karamel','Nasi goreng','Ayam goreng','Es jeruk','Sate kambing','Es campur']),...Object.fromEntries([['angkringan',['Nasi kucing','Sate usus','Gorengan','Klepon']],['alun',['Bakso','Mendoan','Klepon']],['warung',['Tahu aci','Ayam goreng','Pisang goreng','Nasi lengko']]].map(([i,L])=>[i,L.map((n,k)=>[n,...KK(i,.75+k*.40,1.16+(k%2?-.10:.10)),1.085,RK(i)])]))};
 const papanMenu=(R,j)=>{const M=MENU[j],lebar=j==='kafe'||j==='resto',kol=lebar?5:2,br=Math.ceil(M.length/kol),W=lebar?1280:640,sel=lebar?W/kol-12:W/kol-16,ti=lebar?212:M.length>6?164:200,H=100+br*(ti+10)+14,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#2b1c14';x.fillRect(0,0,W,H);x.strokeStyle='#c98a4f';x.lineWidth=14;x.strokeRect(7,7,W-14,H-14);x.fillStyle='#ffe08a';x.textAlign='center';x.textBaseline='middle';x.font='64px Anton, Impact, sans-serif';x.fillText('MENU',W/2,60);
  M.forEach(([n,h],i)=>{const X=(lebar?30:24)+(i%kol)*(sel+(lebar?2:0)),Y=104+(i/kol|0)*(ti+10),f=ti-(lebar?66:62);x.fillStyle='#fffaf0';x.beginPath();x.roundRect?.(X+4,Y,sel-8,ti,14);x.fill();x.drawImage(fotoMenu(R,n).k,X+sel/2-f/2,Y+2,f,f);x.fillStyle='#1c2430';let u=lebar?30:30;do{x.font=`700 ${u}px "DM Sans", sans-serif`;u--}while(x.measureText(n).width>sel-24);x.fillText(n,X+sel/2,Y+ti-(lebar?50:44));x.fillStyle='#d7261e';x.font='700 24px "DM Sans", sans-serif';x.fillText(h+' hati',X+sel/2,Y+ti-18)});
  const p=lepasKanvas(new T.CanvasTexture(c));p.colorSpace=T.SRGBColorSpace;p.anisotropy=8;return[p,H/W]};
@@ -101,7 +105,7 @@ export class Jajan{
  pajang(j){if(this.X[j]||!PAPAN[j])return this.X[j];const g=this.X[j]=new T.Group,[x,z,y,r,w]=PAPAN[j],[p,rs]=papanMenu(this.R,j),m=new T.Mesh(new T.PlaneGeometry(w,w*rs),new T.MeshStandardMaterial({map:p,roughness:.75,emissive:'#ffffff',emissiveMap:p,emissiveIntensity:.32}));m.position.set(x,y,z);m.rotation.y=r;g.add(m);
   if(w<3){const t=new Tumpuk,L=tinggi({x,z},0);t.dalam(x,0,z,r,()=>{t.isi(kotakB(w+.1,w*rs+.1,.06,.02),'#6b3d20',{p:[0,y,-.04]});for(const s of[-1,1])t.isi(kotakB(.07,y+w*rs/2-L,.07,.02),'#6b3d20',{p:[s*(w/2-.1),(y+w*rs/2+L)/2,-.08]})});g.add(t.jadi(TANAHLIAT))}
   if(j==='kafe'||j==='resto'){const[a,b]=LK(j,2.55,-4.7),k=new T.Mesh(new T.BoxGeometry(1.96,.6,.76),KACA);k.position.set(a,1.23,b);k.rotation.y=-PI/2;k.renderOrder=3;g.add(k)}
-  for(const[n,a,b,h,q]of PAJANG[j]||[]){const o=sajian(n,1.5);o.position.set(a,h+o.userData.dasar,b);o.rotation.y=q;g.add(o)}this.D.add(g);return g}
+  for(const[n,a,b,h,q]of PAJANG[j]||[]){const o=sajian(n,1.5);o.position.set(a,h+o.userData.dasar,b);o.rotation.y=q;g.add(o)}if(w<3){for(const[n,a,b,s]of[['toples',-1.42,1.27,1.25],['termos',-1.95,1.18,1.1],...(j==='angkringan'?[['asbak',-.92,1.40,1.2]]:[])]){const m=benda(n);if(!m)continue;const[X,Z]=KK(j,a,b);m.position.set(X,1.083,Z);m.rotation.y=RK(j);m.scale.setScalar(s);g.add(m)}for(const[n,a]of j==='alun'?[['Es dawet',1.95],['Es jeruk',2.13]]:j==='warung'?[['Teh poci',-.75]]:[['Wedang jahe',2.13]]){const o=sajian(n,1.3),[X,Z]=KK(j,a,1.32);o.position.set(X,1.085+o.userData.dasar,Z);o.rotation.y=RK(j);g.add(o)}}this.D.add(g);return g}
  penjual(j){if(!this.P[j]){const[x,z,r,,jk,gaya,,y]=PENJUAL[j],o=new Tokoh(jk,{...AWAL[jk],...gaya});o.root.position.set(x,y??tinggi({x,z},0),z);o.root.rotation.y=r;o.suara={warung:'ibu',angkringan:'bapak'}[j]||jk;this.D.add(o.root);this.P[j]=o}return this.P[j]}
  // ucapan singkat di luar adegan jajan
  ucap(j,t){if(this.P[j]?.masak!==undefined)return;this.kata(t);this.u={j,t:2.6}}

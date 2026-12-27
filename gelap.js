@@ -1,10 +1,10 @@
 // Desa Gelap di selatan kebun sawit: rumah kumuh, bandar, pejabat curang, dan diskotik karaoke. Semuanya cerita dengan tokoh karangan.
 // Paket selalu tertutup dan tidak bisa dibeli atau dipakai. Tugas pemain: kumpulkan bukti dan lapor ke pos ronda.
-import {rinci} from './detail.js?v=5dbb385d';
-import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,donat,DEKAT} from './alat.js?v=5dbb385d';
-import {U} from './nyata.js?v=5dbb385d';
-import {bahanRuko,papanNeon,sorotLampu,kabel} from './jalankota.js?v=5dbb385d';
-import {bangunLantai2,LT2,TANGGA,nomorRoom,tengahRoom} from './karaoke.js?v=5dbb385d';
+import {rinci} from './detail.js?v=98b72c00';
+import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,donat,DEKAT} from './alat.js?v=98b72c00';
+import {U} from './nyata.js?v=98b72c00';
+import {bahanRuko,papanNeon,sorotLampu,kabel} from './jalankota.js?v=98b72c00';
+import {bangunLantai2,LT2,TANGGA,nomorRoom,tengahRoom} from './karaoke.js?v=98b72c00';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(913),GLOW='#ffe9ae';
 export const KLUB={x:-186,z:-98,w:10,d:6.5,y0:.12,t:4.3};
 export const diKlub=p=>Math.abs(p.x-KLUB.x)<KLUB.w-.1&&p.z>KLUB.z-KLUB.d&&p.z<KLUB.z+KLUB.d+.1;
@@ -31,6 +31,8 @@ export const buatGelap=function*({g,papan,halangan,RUANG,KURSI,LANTAI,LAMPU,pija
  [[-164,-77.5,PI,5.6,4.6],[-172,-76.5,PI-.05,5.2,4.4],[-182.5,-78,PI+.04,6,4.6],[-191.5,-77.5,PI,5.2,4.6],[-167,-67.5,PI,5.4,4.4],[-179.5,-67,PI,6,4.4],[-188.5,-67.5,PI+.06,5.2,4.2]].forEach(([x,z,r,w,d],i)=>gubuk(x,z,r,w,d,i));
  for(const[n,x,z,r,R]of[['sumur',-175.2,-79.6,.4,.85],['jemuran',-186.8,-73.2,.1,0],['jemuran',-162.2,-72.6,PI/2,0],['gerobaksampah',-169.4,-82.4,1.9,.8],['peti',-173.2,-74.6,.3,.7],['peti',-194.4,-72.2,.1,0],['ban',-158.6,-90.4,1,.6],['drum',-186.4,-82.3,2,.4]]){rinci('gelap',n,x,0,z,r);if(R)halangan.push({x,z,r:R})}
  for(let i=0;i<(RINGAN?46:120);i++){const x=-201+acak()*42,z=-92+acak()*28;if(Math.abs(z+85.5+(x>-172?(x+172)*.35:0))<3.6||z<-89.4)continue;rinci('gelap',i%5?'rumput':'batulumut',x,0,z,acak()*6.3,.7+acak()*.8)}
+ // meja kopi, asbak, dan domino di halaman
+ for(const[x,z,r]of[[-183.6,-83.0,.2],[-196.6,-83.2,-.2]]){rinci('gelap','mejakopi',x,0,z,r);halangan.push({x,z,r:.55});for(const s of[-1,1])KURSI.push([x+s*1.05*Math.cos(r),z-s*1.05*Math.sin(r),Math.atan2(-s*Math.cos(r),s*Math.sin(r)),.42])}
  // ---- gudang peti
  tembok(-197.8,-68.4,6.6,5,3.6);t.isi(kotak(6.6,3.4,5),'#59605f',{p:[-197.8,1.7,-68.4]});t.isi(kotak(7.2,.12,5.7),'#6c5a4c',{p:[-197.8,3.48,-68.4],r:[-.05,0,0]});for(let k=0;k<9;k++)t.isi(kotak(3.4,.27,.05),k%2?'#4b5150':'#444a49',{p:[-197.8,.2+k*.3,-70.94]});for(const[x,z,y]of[[-194.6,-72,.4],[-193.7,-71.9,.4],[-194.2,-72,1.18],[-199.4,-72,.4],[-200.3,-72,.4]]){t.isi(kotakB(.82,.76,.76,.03),'#8a6a42',{p:[x,y,z]});t.isi(kotak(.84,.09,.78),'#5b4630',{p:[x,y,z]})}for(const[x,z]of[[-194.2,-72],[-199.8,-72]])halangan.push({x,z,w:.9,d:.4,ry:0,rumah:1});
  yield;

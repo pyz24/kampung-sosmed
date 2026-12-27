@@ -1,11 +1,11 @@
 // Bangunan dan alam kampung menurut denah: gambar tanah, lereng pantai, perbukitan jauh, balai desa, mushola, kios, lahan perumahan, dan hutan tepi.
-import {hias} from './hias.js?v=5dbb385d';
-import {potong,IRIT,kecil,RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB,putar,kapsul,DEKAT,GANDA} from './alat.js?v=5dbb385d';
-import {U,tanahNyata,DAUNJ,PELEPAHJ,pohonJ,kelapaJ,tajukJ} from './nyata.js?v=5dbb385d';
-import {bahan,jadiU} from './istana.js?v=5dbb385d';
-import {buatAspal} from './aspal.js?v=5dbb385d';import {genteng,atapG} from './rumah.js?v=5dbb385d';
-import {muatK,datar,BARU,BARUM} from './kendaraan.js?v=5dbb385d';
-import {IR,JALUR,SETAPAK,PAVING,CADANGAN,LADANG,KEBUNBUNGA,HIJAU,hijauT,dLaut,dSungai,pantai,garisPantai,dalam,diAlun,diSawit,jarakJalan,jarakSetapak,titikJalan,PUTAR,JEMBATAN,TEMPAT,LAHAN,KIOS,diKios,SUNGAI,UNDAK,tepiUndak,diUndak} from './denah.js?v=5dbb385d';
+import {hias} from './hias.js?v=98b72c00';
+import {potong,IRIT,kecil,RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB,putar,kapsul,DEKAT,GANDA} from './alat.js?v=98b72c00';
+import {U,tanahNyata,DAUNJ,PELEPAHJ,pohonJ,kelapaJ,tajukJ} from './nyata.js?v=98b72c00';
+import {bahan,jadiU} from './istana.js?v=98b72c00';
+import {buatAspal} from './aspal.js?v=98b72c00';import {genteng,atapG} from './rumah.js?v=98b72c00';
+import {muatK,datar,BARU,BARUM} from './kendaraan.js?v=98b72c00';
+import {IR,JALUR,SETAPAK,PAVING,CADANGAN,LADANG,KEBUNBUNGA,HIJAU,hijauT,dLaut,dSungai,pantai,garisPantai,dalam,diAlun,diSawit,jarakJalan,jarakSetapak,titikJalan,PUTAR,JEMBATAN,TEMPAT,LAHAN,KIOS,diKios,SUNGAI,UNDAK,tepiUndak,diUndak} from './denah.js?v=98b72c00';
 const PI=Math.PI,LAMPUW='#fff0b8',acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(2027),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 const LB=IR.x1-IR.x0,DL=IR.z1-IR.z0;let PETAR=null;const NR=900;
 export const rumputDi=(x,z)=>{const i=Math.floor((x-IR.x0)/LB*NR),j=Math.floor((z-IR.z0)/DL*NR);return PETAR&&i>=0&&j>=0&&i<NR&&j<NR?PETAR[j*NR+i]:0};
@@ -44,7 +44,7 @@ const lembut=(bulat=0)=>{const n=64,c=document.createElement('canvas');c.width=c
 // ---- perbukitan dan gunung di luar kampung. Timur tetap laut
 const h1=x=>{const f=Math.sin(x*127.1)*43758.5453;return f-Math.floor(f)},ns=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,s=t=>t*t*(3-2*t),q=(a,b)=>h1(a+b*57.31);return(q(i,j)*(1-s(u))+q(i+1,j)*s(u))*(1-s(v))+(q(i,j+1)*(1-s(u))+q(i+1,j+1)*s(u))*s(v)};
 export const GUNUNG={x:50,z:338,r:198,h:166};
-import {DAKI,dekatJejak,KEBUN,jarakKebun,DESAG} from './denah.js?v=5dbb385d';
+import {DAKI,dekatJejak,KEBUN,jarakKebun,DESAG} from './denah.js?v=98b72c00';
 // punggung bukit di jalur pendakian: x, z, jari-jari, tinggi
 const GUNDUK=[[45,172,60,34],[50,208,34,-15],[17,126,17,8],[67,147,19,12],[36,137,10,-2],[57,155,9,-2.5]];
 export const luarT=(x,z)=>{const e=Math.max(IR.x0+3-x,IR.z0+3-z,z-IR.z1+3,0);if(e&&x>KEBUN.x0+12&&x<-99&&z>KEBUN.z0+12&&z<KEBUN.z1-12)return -9;if(e&&x>DAKI.x0+12&&x<DAKI.x1-12&&z<DAKI.z1-12&&z>107)return -9;if(!e)return Math.min(x-IR.x0,z-IR.z0,IR.z1-z)>12||pantai(x,z)>-9?-6:-.4;return alamT(x,z)};
@@ -158,9 +158,9 @@ export const undakan=({t,tanam})=>{for(const U of UNDAK)for(let i=0;i<U[4];i++){
 // ---- pohon, kelapa, semak menurut gambar tanah
 export const tanami=({tanam,pohon,kelapa,halangan,bebasK})=>{const jauh=(x,z,r)=>!halangan.some(h=>Math.hypot(h.x-x,h.z-z)<(h.r||Math.max(h.w,h.d))+r),bol=(x,z,r=2)=>rumputDi(x,z)&&jarakJalan(x,z)>r&&jarakSetapak(x,z)>1.1&&!diAlun(x,z,2)&&!dalam(CADANGAN,x,z)&&!diSawit(x,z,-1)&&bebasK(x,z)&&pantai(x,z)<-1.6;
  // pohon peneduh di sepanjang jalan
- for(const[i,s,o]of[[0,9,4],[1,0,0],[2,10,5],[3,9,3],[5,9,6]])if(s)for(const[x,z,r]of titikJalan(JALUR[i].p,s,o))for(const e of[-1,1]){const X=x+Math.cos(r)*e*(JALUR[i].w/2+2.7),Z=z-Math.sin(r)*e*(JALUR[i].w/2+2.7);if(bol(X,Z,1.4)&&jauh(X,Z,1.6))(i===0||i===2)?kelapa(X,Z,.85+acak()*.25):pohon(X,Z,.8+acak()*.2)}
+ for(const[i,s,o]of[[0,9,4],[1,0,0],[2,10,5],[3,9,3],[5,9,6],[13,11,6],[14,10,5]])if(s)for(const[x,z,r]of titikJalan(JALUR[i].p,s,o))for(const e of[-1,1]){const X=x+Math.cos(r)*e*(JALUR[i].w/2+2.7),Z=z-Math.sin(r)*e*(JALUR[i].w/2+2.7);if(bol(X,Z,1.4)&&jauh(X,Z,1.6))(i===0||i===2)?kelapa(X,Z,.85+acak()*.25):pohon(X,Z,.8+acak()*.2)}
  // semak dan bunga berjajar di tepi jalan
- for(const i of[0,1,2,3])for(const[x,z,r]of titikJalan(JALUR[i].p,1.5,1))for(const e of[-1,1]){const o=JALUR[i].w/2+1.75+acak()*.9,X=x+Math.cos(r)*e*o,Z=z-Math.sin(r)*e*o;if(bol(X,Z,1.2)&&jauh(X,Z,.5))tanam(acak()<.6?'semak':'bunga',X,Z,.5+acak()*.35)}
+ for(const i of[0,1,2,3,13,14])for(const[x,z,r]of titikJalan(JALUR[i].p,i>9?2.4:1.5,1))for(const e of[-1,1]){const o=JALUR[i].w/2+1.75+acak()*.9,X=x+Math.cos(r)*e*o,Z=z-Math.sin(r)*e*o;if(bol(X,Z,1.2)&&jauh(X,Z,.5))tanam(acak()<.6?'semak':'bunga',X,Z,.5+acak()*.35)}
  // hutan kecil: tepi sungai, bukit hijau, belakang rumah, tepi peta
  for(let i=0;i<5200;i++){const x=-92+acak()*200,z=-96+acak()*196;if(!bol(x,z,3)||diUndak(x,z,1.5)||!jauh(x,z,dSungai(x,z)>-12||hijauT(x,z)>.2?1.75:2.3))continue;const s=dSungai(x,z),h=hijauT(x,z),tp=Math.max(-86-x,-90-z,z-95),l=dLaut(x,z);let p=.05;if(s>-12)p=.72;if(h>.2)p=.7;if(tp>-6)p=.7;if(l>-15&&l<-9.5)p=.12;if(x>97&&z>48&&z<100)p=.03;if(acak()<p)(s>-6||l>-16&&acak()<.7?kelapa:pohon)(x,z,.75+acak()*.55)}
  for(let i=0;i<3400;i++){const x=-92+acak()*200,z=-96+acak()*196;if(!bol(x,z,1.2)||!jauh(x,z,.7))continue;const d=dSungai(x,z)>-12||hijauT(x,z)>.2;if(acak()<(d?.75:.16))tanam(acak()<.62?'semak':'bunga',x,z,.55+acak()*.55)}

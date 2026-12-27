@@ -26,6 +26,10 @@ if(m.roughness<.5){vec3 q=reflect(-V,N);float a=smoothstep(-.12,.3,dot(q,hemisph
 float computeSpecularOcclusion(const in float a,const in float b,const in float c){return 1.;}
 `;
  C.normal_fragment_maps=C.normal_fragment_maps.replace('normal = perturbNormalArb( - vViewPosition, normal, dHdxy_fwd(), faceDirection );','');C.lights_physical_fragment=C.lights_physical_fragment.replace(/vec3 dxy = [^;]+;\s*float geometryRoughness = [^;]+;/,'float geometryRoughness = 0.0;')}
+// warna film: bayangan kebiruan, terang kekuningan, sedikit lebih kontras. Menempel di bahan, jadi tidak perlu menggambar layar dua kali
+T.ShaderChunk.tonemapping_fragment=`#if defined( TONE_MAPPING )
+gl_FragColor.rgb=toneMapping(gl_FragColor.rgb);{vec3 q=sqrt(max(gl_FragColor.rgb,vec3(0.)));float l=dot(q,vec3(.25,.65,.10));q=mix(vec3(l),q,1.10);q+=vec3(.040,.012,-.034)*smoothstep(.34,.92,l)+vec3(-.016,.004,.026)*(1.-smoothstep(.06,.46,l));q=mix(q,q*q*(3.-2.*q),.30);q=clamp(q,0.,1.);gl_FragColor.rgb=q*q;}
+#endif`;
 // ringan: lampu yang padam atau jauh tidak dihitung, dan bayangan cukup sembilan contoh yang dihaluskan
 {const C=T.ShaderChunk,L=C.lights_fragment_begin,a=L.indexOf('getPointLightInfo( pointLight'),b=L.indexOf('RE_Direct(',a);if(a>0&&b>0)C.lights_fragment_begin=L.slice(0,b)+'if ( directLight.visible ) '+L.slice(b);
  const P=C.lights_pars_begin,p=P.indexOf('void getPointLightInfo'),q=P.indexOf('light.visible',p);if(p>0&&q>0){const e=P.indexOf(';',q);C.lights_pars_begin=(P.slice(0,q)+'light.visible = max( light.color.r, max( light.color.g, light.color.b ) ) > 0.002'+P.slice(e)).replace(/(void getPointLightInfo\([^)]*\) \{)/,'$1\nif(max(pointLight.color.r,max(pointLight.color.g,pointLight.color.b))<=0.002){light.color=vec3(0.);light.direction=vec3(0.,1.,0.);light.visible=false;return;}')}

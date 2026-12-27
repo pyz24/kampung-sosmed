@@ -1,8 +1,8 @@
 // Jalan aspal: permukaan sendiri di atas tanah, jadi butiran, retakan, tambalan, dan bekas ban tetap tajam dari dekat.
 // Garis putih, zebra, dan tepi beton berupa bentuk sungguhan, bukan gambar buram. Semua digambar dua kali jalan saja
-import {T,RINGAN,potong} from './alat.js?v=5dbb385d';
-import {JALUR,jarakGaris,hijauT,pantai} from './denah.js?v=5dbb385d';
-import {aspalNyata,catJalan} from './nyata.js?v=5dbb385d';
+import {T,RINGAN,potong} from './alat.js?v=98b72c00';
+import {JALUR,jarakGaris,hijauT,pantai} from './denah.js?v=98b72c00';
+import {aspalNyata,catJalan} from './nyata.js?v=98b72c00';
 const titik=(P,d=1)=>{const L=[];let s=0;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[c,e]=P[i],l=Math.hypot(c-a,e-b),n=Math.max(1,Math.round(l/d));for(let k=0;k<n;k++)L.push([a+(c-a)*k/n,b+(e-b)*k/n,s+l*k/n]);s+=l}L.push([...P.at(-1),s]);return L};
 export const buatAspal=(IR,ZEBRA)=>{const D0={p:[],j:[],i:[]},DB={p:[],j:[],i:[]},C={p:[],j:[],i:[]},titikD=(o,x,y,z,j)=>{o.p.push(x,y+hijauT(x,z),z);o.j.push(...j);return o.p.length/3-1},segi=(o,a,b,c,d)=>o.i.push(a,b,c,b,d,c),dalam=(x,z)=>x>IR.x0+.5&&x<IR.x1-.5&&z>IR.z0+.5&&z<IR.z1-.5&&pantai(x,z)<-2.5;
  JALUR.forEach((J,n)=>{const D=J.bs?DB:D0;const L=titik(J.p,1.6),h=J.w/2,N=L.length,tutup=Math.hypot(L[0][0]-L[N-1][0],L[0][1]-L[N-1][1])<.1,Y=.010+(J.g?.006:0)+(n===1?.003:0)+n*.0003,lain=(x,z,r)=>JALUR.some((k,m)=>m!==n&&jarakGaris(k.p,x,z)<k.w/2+r);let S=null;
@@ -16,5 +16,5 @@ export const buatAspal=(IR,ZEBRA)=>{const D0={p:[],j:[],i:[]},DB={p:[],j:[],i:[]
     if(J.g&&!a.zb&&!b.zb){const u=h-.26,w=.045,c=[a,b].flatMap(t=>[di(t,q*u-w,Y+.007,C,[0,t.s]),di(t,q*u+w,Y+.007,C,[1,t.s])]);segi(C,c[0],c[1],c[2],c[3])}})}
   // garis putus di tengah, 1,5 m tiap 3 m
   if(J.g){const pada=s=>{let i=1;while(i<N-1&&L[i][2]<s)i++;const a=T0[i-1],b=T0[i],u=(s-a.s)/(b.s-a.s||1);return{x:a.x+(b.x-a.x)*u,z:a.z+(b.z-a.z)*u,nx:a.nx,nz:a.nz,s,ada:a.ada&&b.ada,x0:a.tg||b.tg||a.zb||b.zb}};for(let s=.8;s+1.5<L[N-1][2];s+=3){const Q=[0,.75,1.5].map(e=>pada(s+e));if(Q.some(q=>!q.ada||q.x0))continue;const v=Q.flatMap(q=>[di(q,-.065,Y+.018,C,[0,q.s]),di(q,.065,Y+.018,C,[1,q.s])]);segi(C,v[0],v[1],v[2],v[3]);segi(C,v[2],v[3],v[4],v[5])}}});
- for(const[a,b,v]of ZEBRA)for(let i=-3;i<=3;i++){const q=i*.72,w=.21,l=1.45,Q=v?[[a-l,b+q-w],[a-l,b+q+w],[a+l,b+q-w],[a+l,b+q+w]]:[[a+q+w,b-l],[a+q-w,b-l],[a+q+w,b+l],[a+q-w,b+l]],c=Q.map(([x,z],k)=>titikD(C,x,.044,z,[k%2,k>1?2.9:0]));segi(C,...c)}
+ for(const[a,b,v]of ZEBRA)for(let i=-4;i<=4;i++){const q=i*.70,w=.21,l=1.45,Q=v?[[a-l,b+q-w],[a-l,b+q+w],[a+l,b+q-w],[a+l,b+q+w]]:[[a+q+w,b-l],[a+q-w,b-l],[a+q+w,b+l],[a+q-w,b+l]],c=Q.map(([x,z],k)=>titikD(C,x,.044,z,[k%2,k>1?2.9:0]));segi(C,...c)}
  const jadi=(o,k,m)=>{const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(o.p,3));g.setAttribute('aJ',new T.Float32BufferAttribute(o.j,k));g.setIndex(o.i);g.computeVertexNormals();g.computeBoundingSphere();const s=new T.Mesh(g,m);s.receiveShadow=true;return potong(s,90)},G=new T.Group;{const b=jadi(DB,4,aspalNyata(1));b.traverse(m=>m.renderOrder=1);const c=jadi(C,2,catJalan());c.traverse(m=>m.renderOrder=2);G.add(jadi(D0,4,aspalNyata()),b,c)}return G};

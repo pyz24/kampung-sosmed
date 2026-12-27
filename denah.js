@@ -31,19 +31,21 @@ export const tahanPantai=(p,m=4)=>{if(diRuko(p.x,p.z)){if(RUKOP.i>=0)RUKOP.f?.(p
 const bulatkan=(P,r=6)=>{const L=[];P.forEach((b,i)=>{const a=P[(i+P.length-1)%P.length],c=P[(i+1)%P.length],u=v=>{const l=Math.hypot(v[0]-b[0],v[1]-b[1]);return[b[0]+(v[0]-b[0])/l*r,b[1]+(v[1]-b[1])/l*r]},A=u(a),B=u(c);for(let k=0;k<=8;k++){const t=k/8;L.push([(1-t)*(1-t)*A[0]+2*t*(1-t)*b[0]+t*t*B[0],(1-t)*(1-t)*A[1]+2*t*(1-t)*b[1]+t*t*B[1]])}});L.push(L[0]);return L};
 const J=35.5;
 export const JALUR=[
- {n:'Jalan Raya SOSMED',p:[...haluskan([[-150,-111],[-147,-101.5],[-133,-93],[-112,-77.5],[-88,-53],[-62,-26.5],[-J,0]],2),...haluskan([[-J,0],[-18,17.7],[-2,33.6],[6.5,43.6],[11.4,54],[12.8,66],[8.6,79],[-3,91],[-21,100],[-46,110],[-90,128]],2)],w:5.4,g:1},
- {n:'Jalan Alun-Alun',p:bulatkan([[-J,0],[0,-J],[J,0],[0,J]]),w:5.2,g:1},
- {n:'Jalan Mushola',p:haluskan([[0,-J],[3.5,-43],[14,-52.5],[26,-61.5],[36,-69],[43,-73]],2),w:4.6,g:1},
- {n:'Jalan Perumahan',p:[[J-1,0],[91,0]],w:4.8,g:1},{n:'Jalan Melati',b:'Blok A',p:[[46,0],[46,80]],w:4.6},{n:'Jalan Kenanga',b:'Blok B',p:[[91,0],[91,46.5]],w:4.6},{n:'Jalan Mawar',b:'Blok C',p:[[46,23],[91,23]],w:4.6},{n:'Jalan Anggrek',b:'Blok D',p:[[46,46.5],[106,46.5]],w:4.8},
+ {n:'Jalan Raya SOSMED',p:[...haluskan([[-150,-111],[-147,-101.5],[-133,-93],[-112,-77.5],[-88,-53],[-62,-26.5],[-J,0]],2),...haluskan([[-J,0],[-18,17.7],[-2,33.6],[6.5,43.6],[11.4,54],[12.8,66],[8.6,79],[-3,91],[-16,95.6]],2)],w:7.4,g:1},
+ {n:'Jalan Alun-Alun',p:bulatkan([[-J,0],[0,-J],[J,0],[0,J]]),w:7,g:1},
+ {n:'Jalan Mushola',p:haluskan([[0,-J],[3.5,-43],[14,-52.5],[26,-61.5],[36,-69],[43,-73]],2),w:6.2,g:1},
+ {n:'Jalan Perumahan',p:[[J-1,0],[91,0]],w:6.8,g:1},{n:'Jalan Melati',b:'Blok A',p:[[46.4,0],...haluskan([[46.4,44],[46.4,58],[44.6,64.5],[39,68.6],[30,69.4],[20,70],[11.6,70.4]],2)],w:6,g:1},{n:'Jalan Kenanga',b:'Blok B',p:[[91,0],[91,46.5]],w:6,g:1},{n:'Jalan Mawar',b:'Blok C',p:[[46,23],[91,23]],w:6,g:1},{n:'Jalan Anggrek',b:'Blok D',p:[[46,46.5],[106,46.5]],w:6.6,g:1},
  // kota pantai. u: selalu digambar aspalnya walau di luar daratan kampung
- {n:'Jembatan SOSMED',p:[[106,46.5],[168,46.5]],w:5.4,g:1,u:1},{bs:1,n:'Jalan Pengusaha',b:'Kota SOSMED',p:[[168,46.5],[270,46.5]],w:7,g:1,u:1},{bs:1,n:'Jalan Lingkar Kota',b:'Kota SOSMED',p:bulatkan([[180,8],[270,8],[270,85],[180,85]],9),w:5.4,g:1,u:1},{bs:1,n:'Jalan Niaga',b:'Kota SOSMED',p:[[225,8],[225,85]],w:5,g:1,u:1},
+ {n:'Jembatan SOSMED',p:[[106,46.5],[168,46.5]],w:6.8,g:1,u:1},{bs:1,n:'Jalan Pengusaha',b:'Kota SOSMED',p:[[168,46.5],[270,46.5]],w:7,g:1,u:1},{bs:1,n:'Jalan Lingkar Kota',b:'Kota SOSMED',p:bulatkan([[180,8],[270,8],[270,85],[180,85]],9),w:5.4,g:1,u:1},{bs:1,n:'Jalan Niaga',b:'Kota SOSMED',p:[[225,8],[225,85]],w:5,g:1,u:1},
  {n:'Jalan Pejabat',b:'Desa Los Gelap',p:haluskan([[-197,-85.5],[-205,-84.2],[-209.3,-79],[-209.6,-66],[-209.4,-51],[-205.5,-45.2],[-196,-44.2],[-180,-44.2],[-161,-44.2]],2),w:5.2,g:1,u:1},
+ // penyambung jalan yang tadinya buntu
+ {n:'Jalan Sawah',p:haluskan([[-13,94.2],[-24,97],[-45,98.2],[-68,97],[-82,91],[-89,79],[-89.7,62],[-89.7,22],[-88.5,2],[-84,-16],[-77,-29],[-69,-35]],2),w:5.8,g:1},{n:'Jalan Kafe',p:haluskan([[32,-66.6],[40,-64.2],[50,-63.4],[56,-59.6],[58,-52],[58,-20],[57.6,0]],2),w:5.8,g:1},{n:'Jalan Tembus',b:'Desa Los Gelap',p:haluskan([[-161.5,-44.2],[-156,-45.4],[-153.4,-52],[-153.4,-84],[-152,-96.5]],2),w:5,g:1,u:1},
  // desa di selatan kebun sawit
  {n:'Gang Gelap',p:haluskan([[-146.3,-100.4],[-153,-95.5],[-161,-90],[-173,-86.5],[-197,-85.5]],2),w:4.2,u:1}];
 const GG=JALUR[JALUR.length-1].p;
-export const DESAG={x0:-226,z0:-107,x1:-157,z1:-28},diGelap=(x,z,m=0)=>x>DESAG.x0+m&&x<DESAG.x1-m&&z>DESAG.z0+m&&z<DESAG.z1-m;
+export const DESAG={x0:-226,z0:-107,x1:-150.2,z1:-28},diGelap=(x,z,m=0)=>x>DESAG.x0+m&&x<DESAG.x1-m&&z>DESAG.z0+m&&z<DESAG.z1-m;
 // jalan setapak
-export const SETAPAK=[haluskan([[-54.6,-20],[-57.2,-29],[-57.4,-42],[-57.4,-56]],2),haluskan([[30,-66],[24,-75],[13,-84],[9,-93],[12,-104]],2),haluskan([[52,-45],[58,-40],[62,-38]],2),haluskan([[73,-38],[78,-38]],2),haluskan([[-42,-10],[-52,2],[-62,14],[-67.3,22]],2),[[-67.3,20],[-67.3,64]],[[-86,62.8],[-46,62.8]],haluskan([[-46,62.8],[-40,58],[-33,52]],2),haluskan([[44,62.6],[40,64.4],[34,68],[29,74],[25.5,80],[27.5,87],[33,92],[35,99],[36,110]],2)];
+export const SETAPAK=[haluskan([[-54.6,-20],[-57.2,-29],[-57.4,-42],[-57.4,-56]],2),haluskan([[30,-66],[24,-75],[13,-84],[9,-93],[12,-104]],2),haluskan([[52,-45],[58,-40],[62,-38]],2),haluskan([[73,-38],[78,-38]],2),haluskan([[-42,-10],[-52,2],[-62,14],[-67.3,22]],2),[[-67.3,20],[-67.3,64]],[[-86,62.8],[-46,62.8]],haluskan([[-46,62.8],[-40,58],[-33,52]],2),haluskan([[33,71.6],[30.6,73.4],[27.6,76.4],[25.5,80],[27.5,87],[33,92],[35,99],[36,110]],2)];
 export const jarakJalan=(x,z)=>{let d=99;for(const j of JALUR)if(diLuar(j.p,x,z)-j.w/2<d)d=Math.min(d,jarakGaris(j.p,x,z)-j.w/2);return d},jarakSetapak=(x,z)=>{let d=99;for(const L of SETAPAK)if(diLuar(L,x,z)-.95<d)d=Math.min(d,jarakGaris(L,x,z)-.95);return d};
 // titik tiap jarak s di sepanjang jalan: [x, z, arah]
 export const titikJalan=(P,s,o=0)=>{const L=[];let u=o;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],l=Math.hypot(P[i][0]-a,P[i][1]-b),e=(P[i][0]-a)/l,f=(P[i][1]-b)/l;while(u<l){L.push([a+e*u,b+f*u,Math.atan2(e,f)]);u+=s}u-=l}return L};
@@ -87,7 +89,7 @@ JALUR[1].d=JALUR[1].p.slice(0,-1);
 // showroom menghadap Jalan Utama
 export const ARAHSR=PI*.75,diShowroom=(i,x,z)=>{const c=Math.cos(ARAHSR),s=Math.sin(ARAHSR);return[TEMPAT[i][0]+x*c+z*s,TEMPAT[i][1]-x*s+z*c]};
 // sawah berundak melengkung: pusat, jari-jari, jumlah undakan
-export const UNDAK=[[-78,3,14,16.5,6],[-83,84,10,13,5],[-28,70.5,10,7,4],[-10.5,78.5,8,7,4]];
+export const UNDAK=[[-72.6,3,11.4,14.5,6],[-76.4,82,7.6,8.6,5],[-28,70.5,10,7,4],[-10.5,78.5,8,7,4]];
 export const tepiUndak=(U,i,a)=>{const[cx,cz,rx,rz,n]=U,s=(1-i/n)*(1+.10*Math.sin(2*a+cx)+.07*Math.sin(3*a+cz)+.04*Math.sin(5*a+cx*.3));return[cx+Math.cos(a)*rx*s,cz+Math.sin(a)*rz*s]};
 export const diUndak=(x,z,m=0)=>UNDAK.some(U=>Math.hypot((x-U[0])/(U[2]*1.16+m),(z-U[1])/(U[3]*1.16+m))<1);
 // ---- jalur pendakian: dari kaki bukit hijau, naik turun, sampai puncak

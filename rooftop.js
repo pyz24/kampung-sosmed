@@ -1,11 +1,11 @@
 // Bagian hidup Ruko Menara SOSMED: lift, belanja, bar, band, pengunjung, dan lagu rooftop
-import {RINGAN,IRIT} from './alat.js?v=5dbb385d';
-import {Figuran} from './figuran.js?v=5dbb385d';
-import {buatMobil} from './mobil.js?v=5dbb385d';
-import {BARANG,GOL} from './ruko.js?v=5dbb385d';
-import {LAGU,alamat} from './lagubebas.js?v=5dbb385d';
-import {LaguHP} from './karaoke.js?v=5dbb385d';
-import {X,Z,W,D,F,ZL,R1,R2,K1,K2,MEJA,PG0,dalamMenara} from './menara.js?v=5dbb385d';
+import {RINGAN,IRIT} from './alat.js?v=98b72c00';
+import {Figuran} from './figuran.js?v=98b72c00';
+import {buatMobil} from './mobil.js?v=98b72c00';
+import {BARANG,GOL} from './ruko.js?v=98b72c00';
+import {LAGU,alamat} from './lagubebas.js?v=98b72c00';
+import {LaguHP} from './karaoke.js?v=98b72c00';
+import {X,Z,W,D,F,ZL,R1,R2,K1,K2,MEJA,PG0,dalamMenara} from './menara.js?v=98b72c00';
 const PI=Math.PI;
 // ---- lagu band buatan game: petikan gitar, bas, dan drum, dihitung sekali di HP
 const senar=(sr,f,d,g)=>{const n=sr*d|0,o=new Float32Array(n),N=Math.round(sr/f),b=new Float32Array(N);let l=0;for(let i=0;i<N;i++){l=l*.45+(Math.random()*2-1)*.55;b[i]=l}for(let i=0,j=0;i<n;i++){const k=(j+1)%N,v=b[j];o[i]=v*g;b[j]=(v+b[k])*.4985;j=k}return o};

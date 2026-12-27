@@ -1,13 +1,13 @@
 // Kompleks pejabat di Desa Gelap: sepuluh rumah mewah di tengah desa kumuh. Semua nama, jabatan, dan orangnya karangan
-import {rinci} from './detail.js?v=5dbb385d';
-import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,DEKAT} from './alat.js?v=5dbb385d';
-import {sorotLampu,kabel} from './jalankota.js?v=5dbb385d';
+import {rinci} from './detail.js?v=98b72c00';
+import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,DEKAT} from './alat.js?v=98b72c00';
+import {sorotLampu,kabel} from './jalankota.js?v=98b72c00';
 const PI=Math.PI,GLOW='#ffe9ae';
 // [x, z, arah hadap, nama di papan, warna dinding, warna atap, warna mobil]
 export const RUMAHP=[
- [-219.5,-79,PI/2,'DON LICIN','#efe9dc','#6b2f24','#101114'],[-219.5,-62.5,PI/2,'DONA VIPERA','#f3dfe0','#3a4254','#f4f2ea'],[-219.5,-46,PI/2,'DON MULUS','#dfe8ea','#22262d','#7a1e35'],
- [-199,-54,0,'DON AMPLOP','#f1e6cf','#5a2f1c','#101114'],[-182.5,-54,0,'DONA BOCOR','#e9e4f0','#6b2f24','#c9a45c'],[-166,-54,0,'DON SETOR','#eef0e2','#2f4a3a','#f4f2ea'],
- [-199,-34.6,PI,'DON PROYEK','#efe9dc','#22262d','#101114'],[-182.5,-34.6,PI,'DON KOMISI','#e6ebf2','#6b2f24','#5a5f66'],[-166,-34.6,PI,'DONA ESCORPIA','#f3e4d6','#3a4254','#7a1e35']];
+ [-220.6,-79,PI/2,'DON LICIN','#efe9dc','#6b2f24','#101114'],[-220.6,-62.5,PI/2,'DONA VIPERA','#f3dfe0','#3a4254','#f4f2ea'],[-220.6,-46,PI/2,'DON MULUS','#dfe8ea','#22262d','#7a1e35'],
+ [-199,-56.4,0,'DON AMPLOP','#f1e6cf','#5a2f1c','#101114'],[-182.5,-56.4,0,'DONA BOCOR','#e9e4f0','#6b2f24','#c9a45c'],[-166,-56.4,0,'DON SETOR','#eef0e2','#2f4a3a','#f4f2ea'],
+ [-199,-33,PI,'DON PROYEK','#efe9dc','#22262d','#101114'],[-182.5,-33,PI,'DON KOMISI','#e6ebf2','#6b2f24','#5a5f66'],[-166,-33,PI,'DONA ESCORPIA','#f3e4d6','#3a4254','#7a1e35']];
 const W=10.4,D=7.4;
 export const depanRumah=(i,d=7.4,s=0)=>{const[x,z,r]=RUMAHP[i];return[x+Math.sin(r)*d+Math.cos(r)*s,z+Math.cos(r)*d-Math.sin(r)*s]};
 export const buatPejabat=function*({g,papan,halangan,RUANG,LAMPU}){
@@ -15,6 +15,8 @@ export const buatPejabat=function*({g,papan,halangan,RUANG,LAMPU}){
  const isi=(X,Z,r,x,z,w,d,h)=>{const c=Math.cos(r),s=Math.sin(r),a=X+x*c+z*s,b=Z-x*s+z*c;halangan.push({x:a,z:b,w:w/2,d:d/2,ry:r,rumah:1});if(h)RUANG.push({x:a,z:b,w:w/2,d:d/2,ry:r,y0:-1,y1:h})};
  for(const[i,[X,Z,r,n,c,a,m]]of RUMAHP.entries()){const K=(q,o)=>{const s=Math.sin(r),e=Math.cos(r);ML.push([q,[X+o[0]*e+o[2]*s,o[1],Z-o[0]*s+o[2]*e],r+(o[3]||0)])},tua='#5a2f1c',pt='#fbf8f0';
   isi(X,Z,r,0,0,W,D,8.6);rinci('gelap','atap',X,6.98,Z,r,1,a==='#6b2f24'?'#b58876':a==='#3a4254'?'#8295b5':a==='#22262d'?'#6d737d':a==='#5a2f1c'?'#b39478':'#7fa588');for(const[n,u,v,e]of[['semak',-2.9,D/2+2.9,.95],['semak',2.9,D/2+2.9,.95],['semak',-5.4,D/2+2.2,1.5],['semak',-5.6,-1,1.3],['rumput',-5.2,D/2+3.6,1],['batulumut',-4.6,D/2+3.2,1.1]])rinci('gelap',n,X+u*Math.cos(r)+v*Math.sin(r),n==='semak'&&e<1?.38:0,Z-u*Math.sin(r)+v*Math.cos(r),u,e);
+  // rambatan, kotak bunga, dan lentera di tembok rumah
+  {const L9=(n,u,v,y,q,e)=>rinci('gelap',n,X+u*Math.cos(r)+v*Math.sin(r),y,Z-u*Math.sin(r)+v*Math.cos(r),r+q,e);for(const s of[-1,1]){L9('rambatan',s*(W/2+.03),2.9,.05,s*PI/2,1.3);L9('rambatan',s*(W/2+.03),-.2,.05,s*PI/2,1.35);L9('kotakbunga',s*3.5,D/2+.12,.86,0,1.9);L9('lentera',s*1.75,D/2+.03,2.25,0,1.6);if(i%2)L9('rambatan',s*4.7,D/2+.03,.2,0,.95)}}
   t.dalam(X,0,Z,r,()=>{
    // badan dua lantai, lis, dan atap limas bertingkat
    t.isi(kotak(W+1.2,.34,D+3.4),'#cfc8b8',{p:[0,.1,1]});t.isi(kotak(W,3.3,D),c,{p:[0,1.9,0]});t.isi(kotak(W-.5,3,D-.5),c,{p:[0,5.1,0]});t.isi(kotakB(W+.5,.28,D+.5,.05),pt,{p:[0,3.62,0]});t.isi(kotakB(W+.6,.26,D+.6,.05),pt,{p:[0,6.7,0]});
