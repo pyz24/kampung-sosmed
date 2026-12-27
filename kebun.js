@@ -1,19 +1,20 @@
 // Kebun sawit di luar kampung, di ujung terusan Jalan Utama: pohon dewasa berbaris segitiga, jalan panen, tumpukan tandan, pos kebun, dan parit.
-import {potong,IRIT,kecil,RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=6ab9c3f3';
-import {PELEPAH,sawitTuaG,bibitG} from './nyata.js?v=6ab9c3f3';
-import {diSawit,KEBUN,JALUR,jarakKebun,DESAG,diGelap} from './denah.js?v=6ab9c3f3';
-import {tanahNyata} from './nyata.js?v=6ab9c3f3';
-import {kebunT} from './kota.js?v=6ab9c3f3';
+import {potong,IRIT,kecil,RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=64429a70';
+import {PELEPAH,sawitTuaG,bibitG} from './nyata.js?v=64429a70';
+import {diSawit,KEBUN,JALUR,jarakKebun,DESAG,diGelap} from './denah.js?v=64429a70';
+import {tanahNyata} from './nyata.js?v=64429a70';
+import {kebunT} from './kota.js?v=64429a70';
 const PI=Math.PI,JX=-150,JZ=-144,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(77);
 const jalan=(x,z,m=0)=>Math.abs(x-JX)<1.9+m||Math.abs(z-JZ)<1.7+m;
 // baris segitiga, 7,4 meter antar pohon
 const POHON=[];for(let r=0,z=-115;z>-181;z-=6.5,r++)for(let x=-185+(r%2)*3.7;x<-114;x+=7.4){const X=x+(acak()-.5)*.5,Z=z+(acak()-.5)*.5;if(!diSawit(X,Z,1)||jalan(X,Z,2.1)||Math.hypot(X-JX-7.6,Z+120)<6)continue;POHON.push([X,Z,.90+acak()*.22,acak()*6.28])}
+import {RUMAHP} from './pejabat.js?v=64429a70';
 // tanah kebun: permukaan sendiri dengan gambar rumput, piringan bersih, jalan panen, petak bibit, dan aspal
-const tanahKebun=()=>{const{x0,z0,x1,z1}=KEBUN,k=RINGAN?9.5:13,W=Math.round((-98-x0)*k),N=Math.round((z1-z0)*k),c=document.createElement('canvas');c.width=W;c.height=N;const x=c.getContext('2d'),PX=v=>(v-x0)*k,PZ=v=>(v-z0)*k;x.fillStyle='#5f7a3c';x.fillRect(0,0,W,N);
+const tanahKebun=()=>{const{x0,z0,x1,z1}=KEBUN,k=RINGAN?8.2:11.4,W=Math.round((-98-x0)*k),N=Math.round((z1-z0)*k),c=document.createElement('canvas');c.width=W;c.height=N;const x=c.getContext('2d'),PX=v=>(v-x0)*k,PZ=v=>(v-z0)*k;x.fillStyle='#5f7a3c';x.fillRect(0,0,W,N);
  for(let i=0;i<9000;i++){x.fillStyle=['#587236','#6c8745','#5b7639','#668040','#4c6732'][i%5];x.globalAlpha=.5;x.beginPath();x.ellipse(acak()*W,acak()*N,4+acak()*15,3+acak()*8,acak()*3,0,7);x.fill()}
  for(let i=0;i<4200;i++){const a=x0+acak()*(x1-x0),b=z0+acak()*(z1-z0);if(!diSawit(a,b,-2))continue;x.fillStyle=['#55703a','#4c6732','#6b6a3c'][i%3];x.globalAlpha=.5;x.beginPath();x.ellipse(PX(a),PZ(b),4+acak()*11,3+acak()*7,acak()*3,0,7);x.fill()}x.globalAlpha=1;
  // tanah desa: becek dan gundul
- for(let i=0;i<1500;i++){const a=DESAG.x0-1+acak()*48,b=DESAG.z0-1+acak()*46;x.fillStyle=['#6b5a44','#5d4e3b','#75634a','#54473a'][i%4];x.globalAlpha=.55;x.beginPath();x.ellipse(PX(a),PZ(b),6+acak()*20,5+acak()*12,acak()*3,0,7);x.fill()}for(let i=0;i<26;i++){const a=DESAG.x0+2+acak()*42,b=DESAG.z0+2+acak()*40;x.fillStyle='#2f2c2a';x.globalAlpha=.5;x.beginPath();x.ellipse(PX(a),PZ(b),(.5+acak()*1.2)*k,(.3+acak()*.7)*k,acak()*3,0,7);x.fill()}x.globalAlpha=1;
+ for(let i=0;i<3800;i++){const a=DESAG.x0-1+acak()*(DESAG.x1-DESAG.x0+2),b=DESAG.z0-1+acak()*(DESAG.z1-DESAG.z0+2);x.fillStyle=['#6b5a44','#5d4e3b','#75634a','#54473a'][i%4];x.globalAlpha=.55;x.beginPath();x.ellipse(PX(a),PZ(b),6+acak()*20,5+acak()*12,acak()*3,0,7);x.fill()}for(const[i,[X,Z]]of RUMAHP.entries()){x.fillStyle=i%2?'#5f8a3e':'#668f42';x.globalAlpha=.92;x.fillRect(PX(X-7),PZ(Z-8),14*k,16*k)}for(let i=0;i<26;i++){const a=-201+acak()*42,b=DESAG.z0+2+acak()*40;x.fillStyle='#2f2c2a';x.globalAlpha=.5;x.beginPath();x.ellipse(PX(a),PZ(b),(.5+acak()*1.2)*k,(.3+acak()*.7)*k,acak()*3,0,7);x.fill()}x.globalAlpha=1;
  for(const[X,Z]of POHON){const e=x.createRadialGradient(PX(X),PZ(Z),0,PX(X),PZ(Z),1.9*k);e.addColorStop(0,'rgba(96,74,50,.95)');e.addColorStop(.72,'rgba(104,82,56,.85)');e.addColorStop(1,'rgba(104,82,56,0)');x.fillStyle=e;x.fillRect(PX(X-2),PZ(Z-2),4*k,4*k)}
  const garis=(P,l,w,ds)=>{x.strokeStyle=w;x.lineWidth=l*k;x.lineJoin='round';x.lineCap=ds?'butt':'round';x.setLineDash(ds?ds.map(v=>v*k):[]);x.beginPath();P.forEach(([a,b],i)=>i?x.lineTo(PX(a),PZ(b)):x.moveTo(PX(a),PZ(b)));x.stroke();x.setLineDash([])},J=JALUR[0].p.filter(q=>q[0]<-90);
  for(const[l,w]of[[2.4,'#7d6d55'],[1.9,'#a8977a']]){garis([[JX,-108],[JX,-178]],l*1.3,w);garis([[-184,JZ],[-116,JZ]],l,w)}

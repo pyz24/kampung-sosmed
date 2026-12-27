@@ -1,8 +1,8 @@
 // Karaoke di lantai 2: empat room, siapa yang memakai, LC yang disewa, undangan teman, dan lagu.
 // Lagunya diputar lewat pemutar resmi YouTube dari kanal pemilik lagunya. Tidak ada rekaman atau lirik yang disimpan di game
-import {T,RINGAN,IRIT,Tumpuk,kotak,kotakB,tabung,bola} from './alat.js?v=6ab9c3f3';
-import {U} from './nyata.js?v=6ab9c3f3';
-import {lembarT} from './jalankota.js?v=6ab9c3f3';
+import {T,RINGAN,IRIT,Tumpuk,kotak,kotakB,tabung,bola} from './alat.js?v=64429a70';
+import {U} from './nyata.js?v=64429a70';
+import {lembarT} from './jalankota.js?v=64429a70';
 const PI=Math.PI,HR='"Barlow Condensed",Barlow,Arial,sans-serif';
 export const LT2=4.62,LAMA=600,TARIF=100000,TANGGA={x0:-1.9,n:18,l:.36,z:5.62,w:1.3};
 const RW=4.925,Z0=-4.6,Z1=3.1,WR=['#8a2348','#1f5a7a','#6a3a8a','#8a5a1f'],NW=['#ff4f9a','#35c4ff','#b26bff','#ffb23a'];

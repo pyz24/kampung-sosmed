@@ -3,7 +3,8 @@
 export const DETAK=200,JAUH=2000,DEKAT=60,BANYAK=600,TUNGGUB=30000,ISIB=8,CEPATB=9e4,AKRAB=50,KENAL=120;
 const ID=/^[a-z0-9]{9}$/,LANGSUNG=new Set(['vd','l','u','sly','ajy','nkd','sl','z','y','b','aj','sjm']),SEMUA=new Set(['c','ld','la','lk','mp']);
 const angka=v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=400;
-// ---- 50 toko Warung Sosmed. Satu toko: {u akun, n nama toko, j jenis, p nama pemilik, s terjual}
+// ---- 50 toko Warung Sosmed. Satu toko: {u akun, n nama toko, j jenis, p nama pemilik, s terjual, h hasil jualan, b [jam buka, tutup, cara], d isi 12 rak [barang, harga]}
+const HJT=[12000,20000,15000,14000,13000,18000],utuh=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b,jamT=b=>Array.isArray(b)&&b.length===3&&utuh(b[0],0,23)&&utuh(b[1],0,23)&&utuh(b[2],0,2),rakT=d=>Array.isArray(d)&&d.length===12&&d.every(q=>q===0||Array.isArray(q)&&q.length===2&&utuh(q[0],0,99)&&utuh(q[1],500,200000));
 const NT=50,KASAR=/anj(i|e)ng|bangsat|kontol|memek|ngentot|jancok|babi|tolol|goblok|fuck|bitch|kades|kepaladesa|admin/i,rapiT=(s,n)=>{s=typeof s==='string'?s.slice(0,60).normalize('NFC').replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim().slice(0,n):'';return KASAR.test(s.replace(/ /g,''))?'':s};
 export class Kampung{
  constructor(toko,simpan){this.TK=Array.from({length:NT},(_,i)=>toko?.[i]?.n?toko[i]:null);this.simpanT=simpan||(()=>{});this.O=new Map;this.no=Date.now();this.AB=[null,null,null];this.BL=new Map;this.nb=Date.now()%1e6;this.RK=[null,null,null,null]}
@@ -24,15 +25,19 @@ export class Kampung{
   if(d.p&&Array.isArray(d.p.p)&&angka(d.p.p[0])&&angka(d.p.p[1])){const t=JSON.stringify({p:d.p.p.slice(0,7),h:Array.isArray(d.p.h)?d.p.h.slice(0,3):undefined,n:typeof d.p.n==='string'?d.p.n.slice(0,9):undefined,s:Number.isSafeInteger(d.p.s)?d.p.s:undefined});if(t.length<300){if(!o.p)o.hv=n;o.p=true;o.pt=t;o.x=d.p.p[0];o.z=d.p.p[1];o.t=n}}
   if(Array.isArray(d.k))for(const k of d.k.slice(0,8)){if(!k||typeof k.t!=='string'||k.t.length>4)continue;const t=JSON.stringify({...k,i:undefined}),ke=ID.test(k.ke||'')&&LANGSUNG.has(k.t)?k.ke:'';if(t.length>(ke?9500:2500))continue;const b=`[${this.no++},"${id}",${t}]`;
    if(ke){this.O.get(ke)?.e.push(b);continue}const luas=SEMUA.has(k.t);for(const q of this.O.values())if(q!==o&&(luas||o.p&&q.p&&(q.x-o.x)**2+(q.z-o.z)**2<4900)&&q.e.length<150)q.e.push(b)}}
- barisT(i){const a=this.TK[i];return a?[i,a.n,a.j,a.p]:[i,'',0,'']}
+ barisT(i){const a=this.TK[i];return a?[i,a.n,a.j,a.p,...(a.b||a.d?[a.b||0,a.d||0]:[])]:[i,'',0,'']}
  kirimT(o,d){try{o.s.send(JSON.stringify({tk:d}))}catch{}}
  punyaT(uid){return this.TK.findIndex(a=>a&&a.u===uid)}
  // perubahan dikirim hanya ke yang pernah meminta daftarnya
  ubahT(i,o,ok){this.simpanT(this.TK);const L=[this.barisT(i)];for(const q of this.O.values())if(q.tk&&q!==o){const m=this.punyaT(q.uid);this.kirimT(q,{L,m,...(m===i?{u:this.TK[i].s}:{})})}const m=this.punyaT(o.uid);this.kirimT(o,{L,m,u:m<0?0:this.TK[m].s,ok,i})}
- toko(o,b,n){const m=this.punyaT(o.uid),i=b.i,a=this.TK[i],g=g=>this.kirimT(o,{g});if(b.a==='l'){o.tk=true;this.kirimT(o,{semua:1,L:this.TK.map((a,i)=>a?this.barisT(i):0).filter(Boolean),m,u:m<0?0:this.TK[m].s});return}
-  if(b.a==='s'){if(m<0)return g('izin');const s=this.TK[m].s;this.TK[m].s=0;this.simpanT(this.TK);this.kirimT(o,{ok:'s',n:s,u:0,m});return}
+ toko(o,b,n){const m=this.punyaT(o.uid),i=b.i,a=this.TK[i],g=g=>this.kirimT(o,{g});if(b.a==='l'){o.tk=true;this.kirimT(o,{v:2,h:m<0?0:this.TK[m].h||0,semua:1,L:this.TK.map((a,i)=>a?this.barisT(i):0).filter(Boolean),m,u:m<0?0:this.TK[m].s});return}
+  if(b.a==='s'){if(m<0)return g('izin');const s=this.TK[m].s,h=this.TK[m].h||0;this.TK[m].s=0;this.TK[m].h=0;this.simpanT(this.TK);this.kirimT(o,{ok:'s',n:s,h,u:0,m});return}
+  // isi rak dan jam buka
+  if(b.a==='d'){if(!utuh(i,0,NT-1)||!a||a.u!==o.uid)return g('izin');if(!jamT(b.b)||!rakT(b.d))return g('ganti');a.b=b.b;a.d=b.d;this.ubahT(i,o,'d');return}
+  // belanja: K berisi [rak, jumlah, barang, harga]. Harga dicocokkan dengan rak di sini supaya pembeli dan pemilik melihat angka yang sama
+  if(b.a==='t'){if(!utuh(i,0,NT-1)||!a||a.u===o.uid)return g('punya');if(!Array.isArray(b.K)||!b.K.length||b.K.length>12)return g('ganti');let h=0,c=0;const R=new Set;for(const q of b.K){if(!Array.isArray(q)||!utuh(q[0],0,11)||!utuh(q[1],1,9)||!utuh(q[2],0,99)||!utuh(q[3],500,200000)||R.has(q[0]))return g('ganti');R.add(q[0]);const r=a.d?.[q[0]];if(a.d&&(!r||r[0]!==q[2]||r[1]!==q[3]))return g('ganti');h+=q[1]*(a.d?q[3]:Math.min(q[3],85000));c+=q[1]}const U=this.BT??=new Map;if(n-(U.get(o.uid)||0)<4000)return g('cepat');if(U.size>3000)U.clear();U.set(o.uid,n);a.s=Math.min(9999,a.s+c);a.h=Math.min(1e8,(a.h||0)+h);this.simpanT(this.TK);this.kirimT(o,{ok:'t',i,h,no:++this.nb%1e6});for(const q of this.O.values())if(q.tk&&q.uid===a.u)this.kirimT(q,{u:a.s,h:a.h});return}
   if(!Number.isInteger(i)||i<0||i>=NT)return;
-  if(b.a==='b'){if(!a||a.u===o.uid)return g('punya');const U=this.BT??=new Map;if(n-(U.get(o.uid)||0)<14000)return g('cepat');if(U.size>3000)U.clear();U.set(o.uid,n);a.s=Math.min(500,a.s+1);this.simpanT(this.TK);this.kirimT(o,{ok:'b',i});for(const q of this.O.values())if(q.tk&&q.uid===a.u)this.kirimT(q,{u:a.s});return}
+  if(b.a==='b'){if(!a||a.u===o.uid)return g('punya');const U=this.BT??=new Map;if(n-(U.get(o.uid)||0)<14000)return g('cepat');if(U.size>3000)U.clear();U.set(o.uid,n);a.s=Math.min(9999,a.s+1);a.h=Math.min(1e8,(a.h||0)+HJT[a.j]);this.simpanT(this.TK);this.kirimT(o,{ok:'b',i});for(const q of this.O.values())if(q.tk&&q.uid===a.u)this.kirimT(q,{u:a.s});return}
   if(b.a==='x'){if(!a||a.u!==o.uid&&!o.kd)return g('izin');this.TK[i]=null;this.ubahT(i,o,'x');return}
   const N=rapiT(b.n,18),P=rapiT(b.p,16),J=Number.isInteger(b.j)&&b.j>=0&&b.j<6?b.j:0;if(N.length<3||!P)return g('nama');
   if(b.a==='k'){if(a)return g('punya');if(m>=0)return g('satu');this.TK[i]={u:o.uid,n:N,j:J,p:P,s:0};this.ubahT(i,o,'k')}

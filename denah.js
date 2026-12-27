@@ -18,13 +18,15 @@ const diJembatan=(x,z)=>Math.abs(x-JEMBATAN.x)<JEMBATAN.w&&Math.abs(z-JEMBATAN.z
 // kantor tes SIM: tempat tersendiri yang tidak ada di peta. Didatangi lewat pendaftaran driver di HP
 export const UJIAN={x:189,z:-188,w:36,d:33},diUjian=(x,z,m=4)=>Math.abs(x-UJIAN.x)<UJIAN.w+m&&Math.abs(z-UJIAN.z)<UJIAN.d+m;
 // sirkuit balap: juga di luar peta. LUARP.f diisi oleh sirkuit.js dan menjaga orang tetap di lintasan atau di padok
+// bagian dalam 50 ruko: tiap toko punya petak sendiri jauh di luar peta. RUKOP.i nomor toko yang sedang dimasuki, RUKOP.f diisi ruko.js
+export const RUKOP={i:-1,f:null},petakRuko=i=>[252+(i%10)*14,-300+(i/10|0)*14],diRuko=(x,z)=>x>240&&z<-235;
 export const SIRKUIT={x:-272,z:270},LUARP={f:null},diSirkuit=(x,z)=>x<-140&&z>130;
 // ---- kota pantai: pulau di laut timur, disambung jembatan dari ujung Jalan Anggrek
 export const KOTA={x0:163,x1:300,z0:-26,z1:119},JB={x0:104,x1:165,z:46.5,w:3.5};
 export const diKota=(x,z,m=0)=>x>KOTA.x0+m&&x<KOTA.x1-m&&z>KOTA.z0+m&&z<KOTA.z1-m,diJembatanKota=(x,z)=>x>JB.x0&&x<JB.x1+3&&Math.abs(z-JB.z)<JB.w+.4;
-export const air=(x,z)=>x>JB.x0&&(diKota(x,z)||diJembatanKota(x,z))?-20:pantai(x,z);
+export const air=(x,z)=>diRuko(x,z)?-60:x>JB.x0&&(diKota(x,z)||diJembatanKota(x,z))?-20:pantai(x,z);
 const tahanKota=p=>{const J=[Math.max(JB.x0,Math.min(JB.x1+3,p.x)),Math.max(JB.z-JB.w,Math.min(JB.z+JB.w,p.z))],K=[Math.max(KOTA.x0+1.6,Math.min(KOTA.x1-1.6,p.x)),Math.max(KOTA.z0+1.6,Math.min(KOTA.z1-1.6,p.z))],a=Math.hypot(J[0]-p.x,J[1]-p.z),b=Math.hypot(K[0]-p.x,K[1]-p.z);if(Math.min(a,b)>9&&p.x<150)return false;const q=a<b?J:K;p.x=q[0];p.z=q[1];return true};
-export const tahanPantai=(p,m=4)=>{if(p.x>JB.x0&&dL(p.x,p.z)+m>0&&tahanKota(p))return;if(diSirkuit(p.x,p.z)){LUARP.f?.(p);return}if(diUjian(p.x,p.z,9)){p.x=Math.max(UJIAN.x-UJIAN.w,Math.min(UJIAN.x+UJIAN.w,p.x));p.z=Math.max(UJIAN.z-UJIAN.d,Math.min(UJIAN.z+UJIAN.d,p.z));return}if(p.x<-93)return tahanKebun(p);p.z=Math.max(-97,p.z);if(p.z>102){const q=dekatJejak(p.x,p.z);if(q.d<=q.r)return;if(p.z-102<q.d-q.r)p.z=102;else{const k=q.r/q.d;p.x=q.x+(p.x-q.x)*k;p.z=q.z+(p.z-q.z)*k;return}}if(diJembatan(p.x,p.z)){if(pantai(p.x,p.z)>-2)p.z=Math.max(JEMBATAN.z-.95,Math.min(JEMBATAN.z+.95,p.z));return}for(let i=0;i<4;i++){const s=dS(p.x,p.z)>dL(p.x,p.z),f=s?dS:dL,d=f(p.x,p.z)+(s?1.1:m);if(d<=0){if(dL(p.x,p.z)+m<=0&&dS(p.x,p.z)+1.1<=0)return;continue}const e=.05,gx=(f(p.x+e,p.z)-f(p.x-e,p.z))/(2*e),gz=(f(p.x,p.z+e)-f(p.x,p.z-e))/(2*e),l=Math.hypot(gx,gz)||1;p.x-=gx/l*d;p.z-=gz/l*d}};
+export const tahanPantai=(p,m=4)=>{if(diRuko(p.x,p.z)){if(RUKOP.i>=0)RUKOP.f?.(p);return}if(p.x>JB.x0&&dL(p.x,p.z)+m>0&&tahanKota(p))return;if(diSirkuit(p.x,p.z)){LUARP.f?.(p);return}if(diUjian(p.x,p.z,9)){p.x=Math.max(UJIAN.x-UJIAN.w,Math.min(UJIAN.x+UJIAN.w,p.x));p.z=Math.max(UJIAN.z-UJIAN.d,Math.min(UJIAN.z+UJIAN.d,p.z));return}if(p.x<-93)return tahanKebun(p);p.z=Math.max(-97,p.z);if(p.z>102){const q=dekatJejak(p.x,p.z);if(q.d<=q.r)return;if(p.z-102<q.d-q.r)p.z=102;else{const k=q.r/q.d;p.x=q.x+(p.x-q.x)*k;p.z=q.z+(p.z-q.z)*k;return}}if(diJembatan(p.x,p.z)){if(pantai(p.x,p.z)>-2)p.z=Math.max(JEMBATAN.z-.95,Math.min(JEMBATAN.z+.95,p.z));return}for(let i=0;i<4;i++){const s=dS(p.x,p.z)>dL(p.x,p.z),f=s?dS:dL,d=f(p.x,p.z)+(s?1.1:m);if(d<=0){if(dL(p.x,p.z)+m<=0&&dS(p.x,p.z)+1.1<=0)return;continue}const e=.05,gx=(f(p.x+e,p.z)-f(p.x-e,p.z))/(2*e),gz=(f(p.x,p.z+e)-f(p.x,p.z-e))/(2*e),l=Math.hypot(gx,gz)||1;p.x-=gx/l*d;p.z-=gz/l*d}};
 // ---- jalan. p = titik, w = lebar aspal, g = garis tengah
 const bulatkan=(P,r=6)=>{const L=[];P.forEach((b,i)=>{const a=P[(i+P.length-1)%P.length],c=P[(i+1)%P.length],u=v=>{const l=Math.hypot(v[0]-b[0],v[1]-b[1]);return[b[0]+(v[0]-b[0])/l*r,b[1]+(v[1]-b[1])/l*r]},A=u(a),B=u(c);for(let k=0;k<=8;k++){const t=k/8;L.push([(1-t)*(1-t)*A[0]+2*t*(1-t)*b[0]+t*t*B[0],(1-t)*(1-t)*A[1]+2*t*(1-t)*b[1]+t*t*B[1]])}});L.push(L[0]);return L};
 const J=35.5;
@@ -35,10 +37,11 @@ export const JALUR=[
  {n:'Jalan Perumahan',p:[[J-1,0],[91,0]],w:4.8,g:1},{n:'Jalan Melati',b:'Blok A',p:[[46,0],[46,80]],w:4.6},{n:'Jalan Kenanga',b:'Blok B',p:[[91,0],[91,46.5]],w:4.6},{n:'Jalan Mawar',b:'Blok C',p:[[46,23],[91,23]],w:4.6},{n:'Jalan Anggrek',b:'Blok D',p:[[46,46.5],[106,46.5]],w:4.8},
  // kota pantai. u: selalu digambar aspalnya walau di luar daratan kampung
  {n:'Jembatan SOSMED',p:[[106,46.5],[168,46.5]],w:5.4,g:1,u:1},{bs:1,n:'Jalan Pengusaha',b:'Kota SOSMED',p:[[168,46.5],[270,46.5]],w:7,g:1,u:1},{bs:1,n:'Jalan Lingkar Kota',b:'Kota SOSMED',p:bulatkan([[180,8],[270,8],[270,85],[180,85]],9),w:5.4,g:1,u:1},{bs:1,n:'Jalan Niaga',b:'Kota SOSMED',p:[[225,8],[225,85]],w:5,g:1,u:1},
+ {n:'Jalan Pejabat',b:'Desa Gelap',p:haluskan([[-197,-85.5],[-205,-84.2],[-209.3,-79],[-209.6,-66],[-209.4,-51],[-205.5,-45.2],[-196,-44.2],[-180,-44.2],[-161,-44.2]],2),w:5.2,g:1,u:1},
  // desa di selatan kebun sawit
  {n:'Gang Gelap',p:haluskan([[-146.3,-100.4],[-153,-95.5],[-161,-90],[-173,-86.5],[-197,-85.5]],2),w:4.2,u:1}];
 const GG=JALUR[JALUR.length-1].p;
-export const DESAG={x0:-203,z0:-107,x1:-157,z1:-63},diGelap=(x,z,m=0)=>x>DESAG.x0+m&&x<DESAG.x1-m&&z>DESAG.z0+m&&z<DESAG.z1-m;
+export const DESAG={x0:-226,z0:-107,x1:-157,z1:-28},diGelap=(x,z,m=0)=>x>DESAG.x0+m&&x<DESAG.x1-m&&z>DESAG.z0+m&&z<DESAG.z1-m;
 // jalan setapak
 export const SETAPAK=[haluskan([[-54.6,-20],[-57.2,-29],[-57.4,-42],[-57.4,-56]],2),haluskan([[30,-66],[24,-75],[13,-84],[9,-93],[12,-104]],2),haluskan([[52,-45],[58,-40],[62,-38]],2),haluskan([[73,-38],[78,-38]],2),haluskan([[-42,-10],[-52,2],[-62,14],[-67.3,22]],2),[[-67.3,20],[-67.3,64]],[[-86,62.8],[-46,62.8]],haluskan([[-46,62.8],[-40,58],[-33,52]],2),haluskan([[44,62.6],[40,64.4],[34,68],[29,74],[25.5,80],[27.5,87],[33,92],[35,99],[36,110]],2)];
 export const jarakJalan=(x,z)=>{let d=99;for(const j of JALUR)if(diLuar(j.p,x,z)-j.w/2<d)d=Math.min(d,jarakGaris(j.p,x,z)-j.w/2);return d},jarakSetapak=(x,z)=>{let d=99;for(const L of SETAPAK)if(diLuar(L,x,z)-.95<d)d=Math.min(d,jarakGaris(L,x,z)-.95);return d};
@@ -70,7 +73,7 @@ export const PAVING=[kotakP(-41,-67.5,1.5,-43.5),[[-6,-44],[3,-44],[5,-39],[2,-3
 export const CADANGAN=[[41.6,14.5],[41.6,60.5],[22.5,60.5],[17.6,49],[15.6,38]];
 export const dalam=(P,x,z)=>{let k=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[c,d]=P[j];if(b>z!==d>z&&x<(c-a)*(z-b)/(d-b)+a)k=!k}return k};
 // ---- kebun sawit di luar kampung, jauh di barat laut, dicapai lewat terusan Jalan Utama
-export const KEBUN={x0:-216,z0:-210,x1:-95.5,z1:-36,A:[-186,-182,-114,-112]};
+export const KEBUN={x0:-240,z0:-210,x1:-95.5,z1:-12,A:[-186,-182,-114,-112]};
 export const diSawit=(x,z,m=0)=>x>KEBUN.A[0]+m&&x<KEBUN.A[2]-m&&z>KEBUN.A[1]+m&&z<KEBUN.A[3]-m;
 const JK=JALUR[0].p.filter(q=>q[0]<-84);
 const dekatL=(JK,x,z)=>{let b=null;for(let i=1;i<JK.length;i++){const[a,c]=JK[i-1],e=JK[i][0]-a,f=JK[i][1]-c,u=Math.max(0,Math.min(1,((x-a)*e+(z-c)*f)/(e*e+f*f||1))),X=a+e*u,Z=c+f*u,d=Math.hypot(x-X,z-Z);if(!b||d<b.d)b={d,x:X,z:Z}}return b},dekatJK=(x,z)=>dekatL(JK,x,z),dekatG=(x,z)=>dekatL(GG,x,z);

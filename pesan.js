@@ -1,10 +1,10 @@
 // Memesan GoSOSMED dan FoodSOSMED ke driver yang benar-benar pemain lain.
 // Statusnya dititipkan di data diri: ps = pesananku, oj = pekerjaan driver. Jadi tidak perlu pesan tambahan ke server.
-import {rute} from './peta.js?v=6ab9c3f3';
-import {Tokoh} from './tokoh.js?v=6ab9c3f3';
-import {JALUR,titikJalan} from './denah.js?v=6ab9c3f3';
-import {bukitT} from './desa.js?v=6ab9c3f3';
-import {tarifJarak,ORANG,PANGKAL} from './ojek.js?v=6ab9c3f3';
+import {rute} from './peta.js?v=64429a70';
+import {Tokoh} from './tokoh.js?v=64429a70';
+import {JALUR,titikJalan} from './denah.js?v=64429a70';
+import {bukitT} from './desa.js?v=64429a70';
+import {tarifJarak,ORANG,PANGKAL} from './ojek.js?v=64429a70';
 const jr=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 export const TUJU=['gapura','mushola','kantor','kafe','resto','warung','angkringan','showroom','motor','vila','pos','rumah1','rumah2','rumah3','rumah5','rumah6'],WARUNG=['warung','angkringan','alun','kafe','resto'];
 // pinggir jalan terdekat dari sebuah titik

@@ -1,9 +1,9 @@
 // Penjaga warung dan adegan jajan: pesan, disiapkan, disodorkan, lalu dimakan atau diminum.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,lepasKanvas} from './alat.js?v=6ab9c3f3';
-import {Tokoh,AWAL} from './tokoh.js?v=6ab9c3f3';
-import {halangan,tinggi,keDunia} from './desa.js?v=6ab9c3f3';
-import {diKios,KIOS,KIOSKU} from './denah.js?v=6ab9c3f3';
-import {muatBenda,benda,adaBenda} from './boga.js?v=6ab9c3f3';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,lepasKanvas} from './alat.js?v=64429a70';
+import {Tokoh,AWAL} from './tokoh.js?v=64429a70';
+import {halangan,tinggi,keDunia} from './desa.js?v=64429a70';
+import {diKios,KIOS,KIOSKU} from './denah.js?v=64429a70';
+import {muatBenda,benda,adaBenda} from './boga.js?v=64429a70';
 const PI=Math.PI,LK=(id,x,z)=>keDunia(id,x,z),KK=(id,x,z)=>diKios(KIOSKU[id],x,z),RK=id=>KIOS[KIOSKU[id]][2];
 // x, z, arah hadap, sisi kamera, karakter, dandanan, jarak pembeli, tinggi pijakan. Semua penjual berdiri di belakang mejanya
 export const PENJUAL={
@@ -76,7 +76,7 @@ export const BENDA={
 // makanan rinci: isi piring diganti model buatan Bob kalau sudah selesai diunduh. Kalau gagal, bentuk lama tetap dipakai
 let bogaBeres=false;export const siapBoga=()=>bogaBeres,muatBoga=()=>Promise.allSettled([muatBenda('boga'),muatBenda('alat')]).then(()=>{FOTO.clear();bogaBeres=true});
 for(const n in BENDA){const lama=BENDA[n];BENDA[n]=()=>{const b=lama();if(b.cara==='suap'&&adaBenda(n)){for(const m of[...b.isi.children]){b.isi.remove(m);m.geometry.dispose()}b.isi.add(benda(n))}return b}}
-export const minuman=n=>KOPI.includes(n)||NONKOPI.includes(n);
+const MINUMR=['Air mineral','Teh botol','Kopi susu','Susu cokelat','Jus jeruk','Soda merah'];export const minuman=n=>KOPI.includes(n)||NONKOPI.includes(n)||MINUMR.includes(n);
 const MANGKUK=['Bakso','Sop ayam','Mi rebus','Sauto Tegal','Es krim','Es campur'];
 // sajian untuk ditaruh di meja atau etalase
 export const sajian=(n,s=1.3)=>{const b=(BENDA[n]||BENDA['Tahu aci'])();b.g.scale.setScalar(s);b.g.userData.dasar=(b.cara==='sedot'?.077:b.cara==='teguk'?.041:n==='Popcorn'?.08:MANGKUK.includes(n)?.046:.016)*s;return b.g};
