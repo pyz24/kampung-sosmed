@@ -1,10 +1,10 @@
 // Sholat di mushola: jamaah bersama imam pada waktunya, memilih imam di luar waktu itu, atau sholat sendiri. Bacaan tidak disuarakan.
-import {T} from './alat.js?v=b829a26c';
-import {Tokoh} from './tokoh.js?v=b829a26c';
-import {TEMPAT} from './denah.js?v=b829a26c';
-import {Ngaji,urutan,keras} from './bacaan.js?v=b829a26c';
-import {SHOLAT,jadwal,waktuKini,teksJam,susun,lama,cariGerak,terlewat} from './waktu.js?v=b829a26c';
-import {ADZAN,lamaAdzan,WUDHU,WIRID,DOA,poseIbadah} from './ibadah.js?v=b829a26c';
+import {T} from './alat.js?v=fcf30b9b';
+import {Tokoh} from './tokoh.js?v=fcf30b9b';
+import {TEMPAT} from './denah.js?v=fcf30b9b';
+import {Ngaji,urutan,keras} from './bacaan.js?v=fcf30b9b';
+import {SHOLAT,jadwal,waktuKini,teksJam,susun,lama,cariGerak,terlewat} from './waktu.js?v=fcf30b9b';
+import {ADZAN,lamaAdzan,WUDHU,WIRID,DOA,poseIbadah} from './ibadah.js?v=fcf30b9b';
 export {SHOLAT,teksJam};
 const PI=Math.PI,[MX,MZ]=TEMPAT.mushola,FL=.49,saf=(i,k)=>[MX-4.7+k*1.175,MZ-3.0+i*1.25];
 export const diMushola=p=>Math.abs(p.x-MX)<5.4&&Math.abs(p.z-MZ)<4.7;
