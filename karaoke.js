@@ -1,11 +1,12 @@
 // Karaoke di lantai 2: empat room, siapa yang memakai, LC yang disewa, undangan teman, dan lagu.
 // Lagunya MP3 milik pemain sendiri, disimpan di HP-nya dan lewat pengolah suara game, jadi ikut terekam.
 // Teman di room yang sama mendengarnya lewat siaran.js
-import {T,IRIT,Tumpuk,kotak} from './alat.js?v=a4ca4656';
-import {Siaran} from './siaran.js?v=a4ca4656';
-import {U} from './nyata.js?v=a4ca4656';
-import {buatIstana,TINGGI} from './megah.js?v=a4ca4656';
-import {lembarT} from './jalankota.js?v=a4ca4656';
+import {T,IRIT,Tumpuk,kotak} from './alat.js?v=125ba333';
+import {Siaran} from './siaran.js?v=125ba333';
+import {U} from './nyata.js?v=125ba333';
+import {buatIstana,TINGGI} from './megah.js?v=125ba333';
+import {siapkanBawaan} from './lagu.js?v=125ba333';
+import {lembarT} from './jalankota.js?v=125ba333';
 const PI=Math.PI,HR='"Barlow Condensed",Barlow,Arial,sans-serif';
 export const LT2=4.62,LAMA=600,TARIF=100000,TANGGA={x0:-1.9,n:18,l:.36,z:5.62,w:1.3};
 const RW=4.925,Z0=-4.6,Z1=3.1,NW=['#ff4f9a','#35c4ff','#b26bff','#ffb23a'];
@@ -14,9 +15,11 @@ export const tengahRoom=r=>-9.85+(r+.5)*RW;
 export const nomorRoom=(x,y,z)=>y<LT2-.6||z<Z0||z>Z1||Math.abs(x)>9.85?-1:Math.min(3,Math.floor((x+9.85)/RW));
 // ---- MP3 di HP pemain. MP3HP dikirim ke server sebagai tanda saja, supaya warga lain melihat LC bernyanyi
 const MP3HP='mp3-dari-hp',MAKSB=30e6,buka=()=>new Promise((y,n)=>{const r=indexedDB.open('kampunglagu',1);r.onupgradeneeded=()=>r.result.createObjectStore('lagu',{keyPath:'id'});r.onsuccess=()=>y(r.result);r.onerror=r.onblocked=()=>n(r.error)}),simpanan=async(m,f)=>{const d=await buka();try{return await new Promise((y,n)=>{const t=d.transaction('lagu',m),r=f(t.objectStore('lagu'));t.oncomplete=()=>y(r.result);t.onerror=t.onabort=()=>n(t.error)})}finally{d.close()}};
-class LaguHP{
+export class LaguHP{
  constructor(BY,k){Object.assign(this,{BY,k,L:[],on:null,sr:new Siaran})}
- async muat(){if(this.dm)return;try{this.L=(await simpanan('readonly',s=>s.getAll())).sort((a,b)=>a.n.localeCompare(b.n));this.dm=1}catch{}}
+ async muat(){if(!this.bw){this.bw=1;siapkanBawaan(H=>{this.L=[...this.L.filter(q=>!q.bw),...H]}).catch(e=>console.warn('lagu',e.message))}if(this.dm)return;try{const M=(await simpanan('readonly',s=>s.getAll())).sort((a,b)=>a.n.localeCompare(b.n));this.L=[...M,...this.L.filter(q=>q.bw)];this.dm=1}catch{}}
+ // lagu milik pemain, tanpa bawaan game
+ get milik(){return this.L.filter(q=>!q.bw)}
  async tambah(F){let n=0;for(const f of F){if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|wav|ogg|opus|flac)$/i.test(f.name)||f.size>MAKSB||!f.size)continue;const q={id:Date.now()+n+'',n:f.name.replace(/\.[^.]+$/,'').replace(/_/g,' ').trim().slice(0,60)||'Lagu',b:new Blob([await f.arrayBuffer()],{type:f.type||'audio/mpeg'})};this.L.push(q);n++;try{await simpanan('readwrite',s=>s.put(q))}catch{this.penuh=1}}return n}
  hapus(id){if(this.on?.id===id)this.henti();this.L=this.L.filter(q=>q.id!==id);simpanan('readwrite',s=>s.delete(id)).catch(()=>{})}
  // harus dipanggil langsung dari ketukan, karena HP melarang suara tanpa sentuhan
@@ -55,7 +58,7 @@ export const bangunLantai2=({X,Z,G,bahan,papan,halangan,RUANG,pijakan,KURSI,neon
 // ---- sistem room
 export class Karaoke{
  // k: {S,rp,esc,uang,kabar,panel,tutup,bunyi,posisi,LW,kirim(o),id(),nama(),tuju(),LC:[nama],lc(r,i,aksi),joget(j),BY}
- constructor(k,B){Object.assign(this,{k,B,R:[null,null,null,null],di:-1,mp:new LaguHP(k.BY,{...k,siar:(o,m)=>{const q=this.R[o.r];if(q?.v===MP3HP&&q.P.length>1&&!k.macet?.())k.kirim({a:'m',r:o.r,m})}})});this.mp.muat();for(let r=0;r<4;r++)B.tulis(r,false);
+ constructor(k,B){Object.assign(this,{k,B,R:[null,null,null,null],di:-1,mp:new LaguHP(k.BY,{...k,siar:(o,m)=>{const q=this.R[o.r];if(q?.v===MP3HP&&q.P.length>1&&!k.macet?.())k.kirim({a:'m',r:o.r,m})}})});for(let r=0;r<4;r++)B.tulis(r,false);
   const s=document.createElement('style');s.textContent='.sg button[data-kr][disabled]{opacity:.38}#kar{position:fixed;z-index:7;left:calc(10px + env(safe-area-inset-left));top:calc(142px + env(safe-area-inset-top));width:min(60vw,300px);background:#120d1a;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px #0008}#kar div{display:flex;gap:6px;padding:6px;align-items:center;color:#fff;font-size:14px}#kar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}#kar button{border:0;border-radius:8px;background:#fff;color:#12203f;font-weight:700;font-size:14px;min-height:36px;padding:4px 10px}@media(orientation:landscape) and (max-height:540px){#kar{left:calc(84px + env(safe-area-inset-left));top:calc(56px + env(safe-area-inset-top));width:min(34vw,240px)}}';document.head.append(s);const e=this.e=document.createElement('div');e.id='kar';e.hidden=true;document.body.append(e);e.addEventListener('click',v=>{const b=v.target.closest('button');if(b)this.klik(b)})}
  get milik(){const i=this.k.id();return this.R.findIndex(q=>q&&q.P[0]===i)}
  boleh(r){const q=this.R[r];return!q||q.P.includes(this.k.id())}
@@ -76,19 +79,19 @@ export class Karaoke{
   if(this.R.every(Boolean)){k.panel(`<h2>Semua room PENUH</h2><p>Keempat room sedang dipakai. Yang paling cepat kosong sekitar ${Math.ceil(Math.min(...this.R.map(q=>this.sisa(q)))/60)} menit lagi.</p><div class="bw"><button class="b" data-a="tutup">Oke</button></div>`);return}
   if(r<0||this.R[r])r=this.R.findIndex(q=>!q);if(this.pr===undefined||this.R[this.pr]||r!==this.pr&&!this.ganti)this.pr=r;this.ganti=0;if(this.pc===undefined||pakai.includes(this.pc))this.pc=k.LC.findIndex((_,i)=>!pakai.includes(i));const kr=S.uang<TARIF;
   k.panel(`<h2>Sewa LC dan room</h2><p>Satu LC menemani nyanyi dan goyang di room selama 10 menit. Tarifnya <b>${k.rp(TARIF)}</b>, uangmu ${k.rp(S.uang)}.</p><p style="margin-bottom:4px"><b>Pilih room</b></p><div class="sg" style="grid-template-columns:1fr 1fr">${this.R.map((q,i)=>`<button data-kr="r${i}" aria-pressed="${i===this.pr}"${q?' disabled':''}>Room ${i+1}: ${q?'PENUH':'kosong'}</button>`).join('')}</div><p style="margin:10px 0 4px"><b>Pilih LC</b></p><div class="sg tiga">${k.LC.map((n,i)=>`<button data-kr="c${i}" aria-pressed="${i===this.pc}"${pakai.includes(i)?' disabled':''}>${n.replace('Mbak ','')}</button>`).join('')}</div><div class="bw"><button class="b" data-kr="sewa"${kr?' disabled':''}>${kr?'Uang belum cukup':'Sewa'}</button><button class="b w" data-a="tutup">Nanti dulu</button></div>`)}
- async pilihLagu(hps=0){const{k,mp}=this;await mp.muat();k.panel(`<h2>${hps?'Hapus lagu':'Pilih lagu'}</h2>${mp.L.length?`<div class="sg" style="grid-template-columns:1fr">${mp.L.map(q=>`<button data-kr="${hps?'x':'m'}${q.id}">${hps?'Hapus: ':''}${k.esc(q.n)}</button>`).join('')}</div>`:'<p>Masukkan MP3 dari HP-mu dulu. Sekali saja, nanti lagunya tersimpan di sini.</p>'}<div class="bw">${hps?'<button class="b" data-kr="lagu">Selesai</button>':`<label class="b" style="cursor:pointer">Tambah MP3<input id="krf" type="file" accept="audio/*,.mp3,.m4a" multiple style="position:absolute;width:1px;height:1px;opacity:0"></label>${mp.L.length?'<button class="b w" data-kr="kelola">Hapus lagu</button>':''}`}</div>${hps?'':'<p>Teman di room yang sama ikut mendengar, dan suaranya masuk saat kamu merekam video di game.</p>'}<button class="b w" data-a="tutup" style="width:100%;margin-top:8px">Tutup</button>`);
+ async pilihLagu(hps=0){const{k,mp}=this;await mp.muat();const DL=hps?mp.milik:[...mp.L].sort((a,b)=>(a.bw||0)-(b.bw||0));k.panel(`<h2>${hps?'Hapus lagu':'Pilih lagu'}</h2>${DL.length?`<div class="sg" style="grid-template-columns:1fr;max-height:min(38vh,320px);overflow-y:auto;margin-top:12px">${DL.map(q=>`<button data-kr="${hps?'x':'m'}${q.id}">${hps?'Hapus: ':''}${k.esc(q.n)}</button>`).join('')}</div>`:'<p>Lagunya sedang disiapkan. Buka lagi sebentar lagi.</p>'}<div class="bw">${hps?'<button class="b" data-kr="lagu">Selesai</button>':`<label class="b" style="cursor:pointer">Tambah MP3<input id="krf" type="file" accept="audio/*,.mp3,.m4a" multiple style="position:absolute;width:1px;height:1px;opacity:0"></label>${mp.milik.length?'<button class="b w" data-kr="kelola">Hapus lagu</button>':''}`}</div>${hps?'':'<p>Mau Serana, Wali, atau lagu lain? Tambahkan MP3-nya dari HP sekali saja, nanti selalu ada di paling atas. Teman di room yang sama ikut mendengar.</p>'}<button class="b w" data-a="tutup" style="width:100%;margin-top:8px">Tutup</button>`);
   const f=document.getElementById('krf');if(f)f.onchange=async()=>{const n=await mp.tambah([...f.files]);k.kabar(!n?'Pilih berkas lagu, paling besar 30 MB.':mp.penuh?'Lagunya bisa diputar sekarang, tapi memori HP penuh jadi tidak tersimpan.':'Lagu tersimpan. Ketuk judulnya untuk memutar.',3400);if(f.isConnected)this.pilihLagu()}}
  mainMp3(id){const r=this.di;if(r<0||!this.R[r]){this.k.tutup();return}const usai=()=>this.stopMp3(r);if(this.mp.main(id,usai,()=>{usai();this.k.kabar('Berkas ini tidak bisa diputar. Coba MP3 lain.',3200)})){this.mp.on.r=r;this.putar(MP3HP,this.mp.on.n)}}
  // lagu selesai atau pemiliknya keluar room
  stopMp3(r){this.mp.henti();const q=this.R[r];if(q?.v!==MP3HP)return;if(!this.k.kirim({a:'v',r,v:''})){q.s=this.sisa(q);q.w=performance.now();q.v='';q.d=0;this.segar()}}
  pilihTeman(){const{k}=this,r=this.milik,L=[...k.LW().values()].slice(0,40),p=this.R[r]?.P||[];k.panel(`<h2>Ajak teman ke Room ${r+1}</h2>${L.length?`<div class="sg" style="grid-template-columns:1fr 1fr">${L.map(w=>`<button data-kr="u${k.esc(w.id)}"${p.includes(w.id)?' disabled':''}>${k.esc(w.nama)}${p.includes(w.id)?' (diajak)':''}</button>`).join('')}</div>`:'<p>Belum ada warga lain yang online sekarang.</p>'}<div class="bw"><button class="b w" data-a="tutup">Tutup</button></div>`)}
  klik(b){const v=b.dataset.kr;if(v===undefined)return false;const a=v[0],s=v.slice(1);if(v==='sewa'){if(this.k.S.uang>=TARIF)this.ambil(this.pr,this.pc)}else if(v==='ajak')this.pilihTeman();else if(v==='lepas')this.lepas();else if(v==='lagu')this.pilihLagu();else if(v==='kelola')this.pilihLagu(1);else if(v==='stop'){this.mp.henti();this.putar('')}else if(v==='ikut'||v==='tidak'){const q=this.ajak;this.ajak=null;this.k.tutup();if(v==='ikut'&&q){this.k.tuju();this.k.kabar(`Room ${q.r+1} ada di lantai 2 diskotik. Naik tangga di kiri pintu masuk.`,5200)}}
-  else if(a==='r'){this.pr=+s;this.ganti=1;this.pilih(+s)}else if(a==='c'){this.pc=+s;this.ganti=1;this.pilih(this.pr)}else if(a==='m')this.mainMp3(s);else if(a==='x'){this.mp.hapus(s);this.pilihLagu(this.mp.L.length?1:0)}else if(a==='u'){this.k.kirim({a:'u',ke:s,p:this.k.nama()});this.k.kabar('Ajakan terkirim.',2200);this.k.tutup()}return true}
+  else if(a==='r'){this.pr=+s;this.ganti=1;this.pilih(+s)}else if(a==='c'){this.pc=+s;this.ganti=1;this.pilih(this.pr)}else if(a==='m')this.mainMp3(s);else if(a==='x'){this.mp.hapus(s);this.pilihLagu(this.mp.milik.length?1:0)}else if(a==='u'){this.k.kirim({a:'u',ke:s,p:this.k.nama()});this.k.kabar('Ajakan terkirim.',2200);this.k.tutup()}return true}
  // tombol di sekitar pemain
  aksi(L){const p=this.k.posisi(),x=p.x-this.B.X,z=p.z-this.B.Z;if(p.y<LT2-.6)return;const r=nomorRoom(x,p.y,z);if(r>=0){const q=this.R[r];if(q&&this.boleh(r)){if(!q.v)L.push([.3,'Pilih lagu',()=>this.pilihLagu()]);L.push([.6,`Goyang bareng ${this.k.LC[q.lc].replace('Mbak ','')}`,()=>{q.jg=performance.now()+9e3;this.k.joget('joget')}]);if(this.milik===r)L.push([.9,'Ajak teman',()=>this.pilihTeman()]);else L.push([.9,'Nyanyi',()=>this.k.joget('nyanyi')])}else L.push([.5,`Sewa Room ${r+1}`,()=>this.pilih(r)]);return}
   for(let i=0;i<4;i++){const d=Math.hypot(x-tengahRoom(i),z-Z1-.9);if(d<1.5)L.push([d,this.R[i]?this.boleh(i)?`Room ${i+1}`:`Room ${i+1} penuh`:`Sewa Room ${i+1}`,()=>this.R[i]&&!this.boleh(i)?this.k.kabar(`Room ${i+1} sedang dipakai ${this.R[i].n}.`,2600):this.pilih(i)])}}
  gerak(dt,p,kam,dalam,utama){const B=this.B,x=p.x-B.X,z=p.z-B.Z,atas=dalam&&p.y>1.2;B.I.visible=atas||dalam&&kam.y>LT2;const r=dalam?nomorRoom(x,p.y,z):-1;
-  if(Math.abs(x)<48&&Math.abs(z)<48)B.IS.muat();B.IS.A.L.value=r>=0&&this.R[r]?.v?1:0;{const o=B.IS.A.OR.value,l=r>=0&&this.R[r]&&this.lcDi?.[r];o[0].set(x,p.y-LT2,z);l?o[1].set(l.x-B.X,l.w?.35:.02,l.z-B.Z):o[1].y=-99}
+  if(Math.abs(x)<48&&Math.abs(z)<48){B.IS.muat();if(!this.ml){this.ml=1;this.mp.muat()}}B.IS.A.L.value=r>=0&&this.R[r]?.v?1:0;{const o=B.IS.A.OR.value,l=r>=0&&this.R[r]&&this.lcDi?.[r];o[0].set(x,p.y-LT2,z);l?o[1].set(l.x-B.X,l.w?.35:.02,l.z-B.Z):o[1].y=-99}
   if(dalam)B.PT.forEach((q,i)=>{const b=this.boleh(i),d=Math.hypot(p.x-q.x,p.z-q.h.z)<1.9&&p.y>LT2-1,u=b&&d?1:0;if(u&&!q.bk)this.k.bunyi('pintu');q.bk=u;q.u+=(u-q.u)*Math.min(1,dt*6);if(u-q.u<.004&&u)q.u=1;if(!u&&q.u<.004)q.u=0;for(const o of B.IS.DN[i])o.rotation.y=o.userData.s*-1.5*q.u;const hx=b?999:q.x;if(q.h.x!==hx)q.h.x=hx;/* isi room hanya digambar kalau pintunya terbuka atau pemain di dalam */B.RG[i].visible=r<0?q.u>0:r===i;const l=this.R[i]?.v?B.mM:B.mD;if(B.LY[i].material!==l)B.LY[i].material=l});
   // room yang baru dipakai orang lain: yang tidak diundang berdiri di lorong
   if(r>=0&&!this.boleh(r)){this.k.bangun();p.set(B.X+tengahRoom(r),LT2,B.Z+Z1+.9);this.k.kabar(`Room ${r+1} sudah disewa ${this.R[r].n}.`,2800);this.di=-1;return}this.di=r;
@@ -97,7 +100,7 @@ export class Karaoke{
   // pemutar: hanya untuk yang sedang di dalam room
   {const m=this.mp;if(m.on){const o=m.on,q=this.R[o.r];if(r!==o.r)this.stopMp3(o.r);else if(n-o.t>5000&&(q?.v!==MP3HP||q.w-q.d*1000-o.t>4000))m.henti();else m.jaga(n)}}
   const q=r>=0?this.R[r]:null,v=q?.v||'',mk=v?q.w-q.d*1000:0;if(v!==this.vk||r!==this.rk||Math.abs(mk-this.mk)>3000){this.vk=v;this.rk=r;this.mk=mk;this.e.innerHTML='';this.mp.sr.usai();if(v){const b=document.createElement('div');b.innerHTML=`<span></span><button data-kr="lagu">Ganti</button><button data-kr="stop">Stop</button>`;b.firstChild.textContent=this.mp.on?.n||q.j||'Lagu karaoke';this.e.append(b)}}
-  {const B=this.k.BY,l=!!v;if(!!B.lagu!==l){B.lagu=l;B.atur()}}const t=!!v;if(this.e.hidden===t)this.e.hidden=!t;
+  {const B=this.k.BY,l=!!v||!!B.live;if(!!B.lagu!==l){B.lagu=l;B.atur()}}const t=!!v;if(this.e.hidden===t)this.e.hidden=!t;
   if(this.ajak&&utama){const a=this.ajak;if(Date.now()-a.t>45000)this.ajak=null;else if(!a.on){a.on=1;this.k.panel(`<h2>${this.k.esc(a.n)} mengajakmu karaoke</h2><p>Tempatnya di Room ${a.r+1}, lantai 2 diskotik Desa Los Gelap.</p><div class="bw"><button class="b" data-kr="ikut">Ikut</button><button class="b w" data-kr="tidak">Nanti dulu</button></div>`)}}
   return!!v}
 }

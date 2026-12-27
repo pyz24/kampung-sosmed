@@ -1,12 +1,12 @@
 // Lahan tani bersama: keadaan tiap petak sama di semua pemain. Tiap petak berputar: ditanam, dirawat, dipanen, lalu hasilnya diangkut ke mandor.
 // Pekerjaannya dibagi per bagian. Mandor memberi lowongan, dan buruh tani mengisi bagian yang belum ada orangnya.
-import {T,RINGAN,Tumpuk,TANAHLIAT,bola,tabung,donat,kotakB,putar as pusing} from './alat.js?v=a4ca4656';
-import {Tokoh} from './tokoh.js?v=a4ca4656';
-import {suaraNama} from './bicara.js?v=a4ca4656';
-import {Kerja} from './kerja.js?v=a4ca4656';
-import {rumputG,padiG,jagungG,bungaG,TUMBUHAN} from './nyata.js?v=a4ca4656';
-import {LADANG,KEBUNBUNGA,PUTAR} from './denah.js?v=a4ca4656';
-import {bukitT,tabrak} from './desa.js?v=a4ca4656';
+import {T,RINGAN,Tumpuk,TANAHLIAT,bola,tabung,donat,kotakB,putar as pusing} from './alat.js?v=125ba333';
+import {Tokoh} from './tokoh.js?v=125ba333';
+import {suaraNama} from './bicara.js?v=125ba333';
+import {Kerja} from './kerja.js?v=125ba333';
+import {rumputG,padiG,jagungG,bungaG,TUMBUHAN} from './nyata.js?v=125ba333';
+import {LADANG,KEBUNBUNGA,PUTAR} from './denah.js?v=125ba333';
+import {bukitT,tabrak} from './desa.js?v=125ba333';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(4411),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},pilih=L=>L[Math.floor(Math.random()*L.length)];
 // tiap tahap: [nama kerja, gerakan, yang dilakukan, suara mandor]
 export const TANI={

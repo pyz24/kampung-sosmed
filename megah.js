@@ -1,8 +1,8 @@
 // Lantai 2 karaoke yang megah: marmer, panel damask, bingkai emas, tirai beludru, dan lampu kristal.
 // Tidak memakai lampu sungguhan. Cahaya lampu kristal, pantulan lantai, dan bayangan sudut dihitung langsung di bahannya, jadi tetap ringan di HP
-import {T,Tumpuk,kotak,tabung} from './alat.js?v=a4ca4656';
-import {U} from './nyata.js?v=a4ca4656';
-import {muatBenda,bentukBenda} from './boga.js?v=a4ca4656';
+import {T,Tumpuk,kotak,tabung} from './alat.js?v=125ba333';
+import {U} from './nyata.js?v=125ba333';
+import {muatBenda,bentukBenda} from './boga.js?v=125ba333';
 const PI=Math.PI,E='#c99a3e',KR='#eee2cc',KR2='#e2d3b8';
 export const TINGGI=4.7;
 // JENIS 0: benda rinci, 1: susunan kotak, 2: lantai marmer dan karpet, 3: kain damask
@@ -117,7 +117,7 @@ export const buatIstana=({X,Z,LT2,RW,Z0,Z1,NW,TANGGA:tg,tengah})=>{
   for(const e of[0,1]){const q=new Tumpuk;for(let i=e;i<n;i+=2)q.isi(kotak(.022,.022,tg.w-.06),'#ffffff',{p:[X+tg.x0-i*tg.l+.004,LT2+h0+(i+1)*rs-.045,Z+tg.z]});const u=q.jadi(new T.MeshBasicMaterial({color:e?'#2f6bff':'#ff2244'}),false);u.geometry.deleteAttribute('color');TG.add(u)}}
  // ---- benda rinci, diunduh saat pemain sudah dekat
  const DN=[[],[],[],[]],M=new T.Matrix4,Q=new T.Quaternion,EU=new T.Euler,V=new T.Vector3,S=new T.Vector3;
- const taruh=(g,n,L,w)=>{for(const{G}of bentukBenda(n)||[]){let m;if(L.length===1&&!w){const[x,y,z,ry=0,s=1]=L[0];m=new T.Mesh(G,MB);m.position.set(X+x,LT2+y,Z+z);m.rotation.y=ry;m.scale.setScalar(s)}else{m=new T.InstancedMesh(G,MB,L.length);L.forEach(([x,y,z,ry=0,s=1,sx=s],i)=>{m.setMatrixAt(i,M.compose(V.set(X+x,LT2+y,Z+z),Q.setFromEuler(EU.set(0,ry,0)),S.set(sx,s,s)));if(w)m.setColorAt(i,new T.Color(w))})}g.add(m)}};
+ const taruh=(g,n,L,w)=>{for(const{G}of bentukBenda(n)||[]){let m;if(L.length===1&&!w){const[x,y,z,ry=0,s=1]=L[0];m=new T.Mesh(G,MB);m.position.set(X+x,LT2+y,Z+z);m.rotation.y=ry;m.scale.setScalar(s)}else{m=new T.InstancedMesh(G,MB,L.length);L.forEach(([x,y,z,ry=0,s=1,sx=s],i)=>{m.setMatrixAt(i,M.compose(V.set(X+x,LT2+y,Z+z),Q.setFromEuler(EU.set(0,ry,0)),S.set(sx,s,s)));if(w)m.setColorAt(i,new T.Color(w))});m.computeBoundingSphere()}g.add(m)}};
  let mulai=0;const muat=()=>{if(mulai)return;mulai=1;muatBenda('rinci-klub').then(()=>{
   for(let r=0;r<4;r++){const c=tengah(r),g=RG[r],sf=[-1,1].map(s=>[c+s*(RW/2-.55),.012,.1,-s*PI/2]);taruh(g,'sofa',sf,['#a5163c','#1a5c9c','#6a30a8','#a86a14'][r]);taruh(g,'sofaemas',sf);taruh(g,'meja',[[c,.012,.2]]);taruh(g,'kandelir',[[c,TT-.22,-.75,0,1.15]]);
    const tr=[-1,1].map(s=>[c+s*2.02,.012,Z0+.20,0,1,.74*-s]);taruh(g,'tirai',tr.map(q=>[...q.slice(0,5),Math.abs(q[5])]),['#8a1030','#164a86','#55248c','#8a5510'][r]);taruh(g,'tiraiemas',tr.map(q=>[...q.slice(0,5),Math.abs(q[5])]));taruh(g,'bingkai',[[c,2.25,Z0+.13]]);taruh(g,'toa',[-1,1].map(s=>[c+s*2.0,.012,Z0+.66,-s*.25]));taruh(g,'tiangmik',[[c+.75,.12,Z0+1.10]]);

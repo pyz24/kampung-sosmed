@@ -1,9 +1,9 @@
 // Bagian dalam 50 ruko: minimarket dengan 12 rak. Pemilik memilih isi rak dan harganya, pembeli ambil sendiri lalu bayar di kasir.
 // Satu ruangan dipakai bergantian: digambar di petak milik toko yang sedang dimasuki, jadi sesama pembeli toko itu tetap saling lihat
-import {T,RINGAN,IRIT,Tumpuk,kotak,kotakB,tabung,bola,donat} from './alat.js?v=a4ca4656';
-import {lembarT} from './jalankota.js?v=a4ca4656';
-import {petakRuko,RUKOP} from './denah.js?v=a4ca4656';
-import {BENDA} from './jajan.js?v=a4ca4656';
+import {T,RINGAN,IRIT,Tumpuk,kotak,kotakB,tabung,bola,donat} from './alat.js?v=125ba333';
+import {lembarT} from './jalankota.js?v=125ba333';
+import {petakRuko,RUKOP} from './denah.js?v=125ba333';
+import {BENDA} from './jajan.js?v=125ba333';
 const PI=Math.PI,HURUF='"Barlow Condensed",Barlow,Arial,sans-serif';
 export const NRAK=12,HMIN=500,HMAX=200000,BANYAK=9;
 // kode angka = urutan di daftar ini. Jangan diubah urutannya, hanya boleh ditambah di belakang.

@@ -1,6 +1,6 @@
 // Warga figuran di kota dan desa: hanya ada saat pemain dekat, lalu dilepas lagi supaya memori HP longgar.
-import {T,RINGAN,IRIT} from './alat.js?v=a4ca4656';
-import {Tokoh,AWAL} from './tokoh.js?v=a4ca4656';
+import {T,RINGAN,IRIT} from './alat.js?v=125ba333';
+import {Tokoh,AWAL} from './tokoh.js?v=125ba333';
 const PALING=RINGAN?[10,8,5][IRIT]:16,MASUK=RINGAN?34:52,KELUAR=RINGAN?46:68;
 // daftar: {n nama, g peran, jk, b gaya baju, p:[x,z,arah,y], rute:[[x,z],..], joget, duduk, pose, kata:[[..],..], ada():boleh tampil}
 const NYANYI=k=>{k('lenganAR',-.7,0,-.12);k('lenganBR',-1.75)};
@@ -18,6 +18,6 @@ export class Figuran{
    else if(q.joget&&this.bicara!==q)o.joget=4;else o.joget=0;
    r.rotation.y+=Math.atan2(Math.sin(h-r.rotation.y),Math.cos(h-r.rotation.y))*Math.min(1,dt*6);const j=Math.hypot(kam.x-r.position.x,kam.z-r.position.z);o.jarak(j);o.gerak(dt,laju,wkt+q.i*1.7)}}
  dekat(p,m=2.3){let b=null;for(const q of this.L){if(!q.o||!q.kata)continue;const r=q.o.root.position;if(Math.abs(r.y-p.y)>1.6)continue;const d=Math.hypot(p.x-r.x,p.z-r.z);if(d<m&&(!b||d<b.d))b={d,q}}return b}
- label(taruh,p){for(const q of this.L){if(!q.o)continue;const r=q.o.root.position,d=Math.hypot(p.x-r.x,p.z-r.z);if(d<9&&Math.abs(r.y-p.y)<2&&(!this.k.sekat||this.k.sekat(r)===this.k.sekat(p))){q.l??=this.k.label('fig'+this.k.id+q.i,q.n,q.g);taruh(q.l,r,r.y+(q.o.duduk?1.6:2.02))}else if(q.l)q.l.style.display='none'}}
+ label(taruh,p){for(const q of this.L){if(!q.o||q.sunyi)continue;const r=q.o.root.position,d=Math.hypot(p.x-r.x,p.z-r.z);if(d<9&&Math.abs(r.y-p.y)<2&&(!this.k.sekat||this.k.sekat(r)===this.k.sekat(p))){q.l??=this.k.label('fig'+this.k.id+q.i,q.n,q.g);taruh(q.l,r,r.y+(q.o.duduk?1.6:2.02))}else if(q.l)q.l.style.display='none'}}
  ngobrol(q){const K=q.kata[(q.u=(q.u||0)+1)%q.kata.length];return K.map((t,i)=>[(i+1)%2,t])}
 }

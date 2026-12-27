@@ -1,13 +1,13 @@
 // Rincian Desa Gelap dan Kota SOSMED: papan dan seng lapuk, genteng satu per satu, lumut, isi etalase, lis, balkon, dan perabot jalan.
 // Berkasnya baru diunduh saat pemain mendekat, dan hanya yang dekat dan terlihat kamera yang digambar
-import {RINGAN,IRIT,T} from './alat.js?v=a4ca4656';
-import {muatBenda,bentukBenda,BAHANB,BENING} from './boga.js?v=a4ca4656';
+import {RINGAN,IRIT,T} from './alat.js?v=125ba333';
+import {muatBenda,bentukBenda,BAHANB,BENING} from './boga.js?v=125ba333';
 const D={gelap:{x:-190,z:-68,r:46,L:{}},kota:{x:228,z:46,r:80,L:{}}};
 // n: nama bentuk, s: ukuran, w: warna tambahan
 export const rinci=(d,n,x,y,z,ry=0,s=1,w=0)=>(D[d].L[n]??=[]).push([x,y,z,ry,s,w]);
-const FR=new T.Frustum,BL=new T.Sphere,M=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,V=new T.Vector3,S=new T.Vector3,C=new T.Color,K=RINGAN?IRIT>1?.42:.55:1;
+const FR=new T.Frustum,BL=new T.Sphere,M=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,V=new T.Vector3,S=new T.Vector3,C=new T.Color,K=RINGAN?IRIT>1?.36:.55:1;
 // jarak gambar tiap benda dalam meter, sebelum dikali K
-const JAUH={atap:95,'gubuk-a':75,'gubuk-b':75,'toko-a':42,'toko-b':42,'toko-c':42,lis:95,tandon:120,antena:90,balkon:62,ac:48,pipa:55,mejapayung:62,rumput:34,batulumut:38,'kucing-a':30,'kucing-b':30,papanmenu:40},BAYANG=new Set(['gubuk-a','gubuk-b','atap','mejapayung','sumur','gerobaksampah','tandon','kayubakar']);
+const JAUH={atap:95,'gubuk-a':75,'gubuk-b':75,'toko-a':42,'toko-b':42,'toko-c':42,lis:95,tandon:120,antena:90,balkon:62,ac:48,pipa:55,mejapayung:62,rumput:34,batulumut:38,'kucing-a':30,'kucing-b':30,papanmenu:40},BAYANG=new Set(IRIT>1?[]:['gubuk-a','gubuk-b','atap','mejapayung','sumur','gerobaksampah','tandon','kayubakar']);
 export class Detail{
  constructor(A){this.A=A;this.t=0;this.G={}}
  pasang(d){const q=D[d],g=this.G[d]=new T.Group,P=g.userData.P=[];for(const n in q.L){const B=bentukBenda(n);if(!B)continue;const L=q.L[n],m=B.map(({k,G})=>{const e=new T.InstancedMesh(G,k==='k'?BENING:BAHANB,L.length);e.frustumCulled=false;e.count=0;e.receiveShadow=true;e.castShadow=k!=='k'&&BAYANG.has(n);if(k==='k')e.renderOrder=3;if(L.some(a=>a[5])){for(let i=0;i<L.length;i++)e.setColorAt(i,C.set('#ffffff'))}g.add(e);return e}),b=B[0].G.boundingSphere;P.push({m,L,k:'?',t:b.center.y,r:b.radius+(BAYANG.has(n)?2.5:.6),j:(JAUH[n]||46)*K})}this.A.add(g)}

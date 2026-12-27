@@ -1,0 +1,37 @@
+// Lagu bawaan game, semua karangan sendiri dan dihitung di HP: tidak ada berkas yang diunduh dan tidak meniru lagu orang.
+// Nada ditulis [ketukan mulai, nada MIDI, lama ketukan]. Tiap lagu: pembuka, bait, reff, bait, reff
+const SR=22050,PI2=Math.PI*2,hz=m=>440*2**((m-69)/12);
+const AK={C:[48,55,60,64,67],G:[43,55,59,62,67],Am:[45,57,60,64,69],F:[41,53,57,60,65],Dm:[38,57,62,65,69],Em:[40,55,59,64,67],D:[38,57,62,66,69],Bm:[47,59,62,66,71],A:[45,57,61,64,69],E:[40,56,59,64,68]};
+export const BAWAAN=[
+ {id:'bawaan1',n:'Senja di Rooftop (lagu game)',t:74,g:'galau',bait:['Am','F','C','G'],reff:['F','G','Em','Am','F','G','C','C'],
+  b:[[0,69,1],[1,71,.5],[1.5,72,1.5],[3.5,71,.5],[4,69,1.5],[6,67,1],[7,65,1],[8,67,1],[9,64,2],[11.5,64,.5],[12,67,1],[13,69,.5],[13.5,67,2]],
+  r:[[0,72,1],[1,72,.5],[1.5,74,1],[3,72,1],[4,74,1.5],[6,71,1],[7,67,1],[8,71,1],[9,74,1],[10,76,1.5],[12,72,2],[15,69,1],[16,72,1],[17,74,.5],[17.5,76,1.5],[19.5,74,.5],[20,74,1.5],[22,71,1],[23,72,.5],[23.5,74,.5],[24,72,5]]},
+ {id:'bawaan2',n:'Janji di Alun-alun (lagu game)',t:112,g:'riang',bait:['C','G','Am','F'],reff:['F','G','C','Am','Dm','G','C','C'],
+  b:[[0,67,.5],[.5,67,.5],[1,72,1],[2,71,.5],[2.5,72,1],[4,74,1],[5,71,1.5],[8,72,.5],[8.5,72,.5],[9,76,1],[10,74,.5],[10.5,72,1],[12,69,1],[13,72,2]],
+  r:[[0,77,1],[1,76,.5],[1.5,77,1],[3,79,.5],[3.5,77,.5],[4,74,2],[6.5,74,.5],[7,76,.5],[7.5,77,.5],[8,76,1.5],[10,72,1],[11,74,.5],[11.5,76,.5],[12,76,1],[13,72,2],[16,74,1],[17,74,.5],[17.5,77,1],[19,76,.5],[19.5,74,.5],[20,74,1],[21,71,1],[22,74,1],[23,76,.5],[23.5,74,.5],[24,72,4]]},
+ {id:'bawaan3',n:'Goyang Kampung (lagu game)',t:136,g:'koplo',bait:['Am','Am','Dm','E'],reff:['Am','G','F','E','Am','G','F','E'],
+  b:[[0,69,.5],[.5,72,.5],[1,76,1],[2,74,.5],[2.5,72,.5],[3,71,.5],[3.5,72,.5],[4,69,2],[8,74,.5],[8.5,77,.5],[9,76,1],[10,74,.5],[10.5,72,.5],[11,74,1],[12,71,1],[13,68,.5],[13.5,71,1.5]],
+  r:[[0,81,1],[1,79,.5],[1.5,76,1],[3,79,.5],[3.5,81,.5],[4,79,1.5],[6,74,1],[7,76,.5],[7.5,79,.5],[8,77,1],[9,76,.5],[9.5,72,1],[11,74,1],[12,76,2],[14,71,1],[15,68,1],[16,69,.5],[16.5,72,.5],[17,76,1],[18,81,1],[19,79,.5],[19.5,76,.5],[20,74,1.5],[22,79,1],[23,76,1],[24,77,1],[25,76,.5],[25.5,74,.5],[26,72,1],[27,74,1],[28,71,1],[29,68,1],[30,69,2]]},
+ {id:'bawaan4',n:'Pulang ke Rumah (lagu game)',t:66,g:'galau',bait:['G','D','Em','C'],reff:['C','D','G','Em','C','D','G','G'],
+  b:[[0,67,1.5],[2,71,1],[3,69,1],[4,66,2],[6.5,69,.5],[7,71,1],[8,71,1.5],[10,67,1],[11,64,1],[12,64,1],[13,67,2.5]],
+  r:[[0,72,1],[1,74,1],[2,76,1.5],[4,74,1],[5,69,1],[6,74,1.5],[8,71,1],[9,74,1],[10,79,1.5],[12,76,1],[13,74,.5],[13.5,71,2],[16,72,1],[17,71,.5],[17.5,72,1],[19,76,1],[20,74,1.5],[22,69,1],[23,71,.5],[23.5,69,.5],[24,67,5]]}];
+const senar=(m,d)=>{const n=SR*d|0,o=new Float32Array(n),N=Math.round(SR/hz(m)),b=new Float32Array(N);let l=0;for(let i=0;i<N;i++){l=l*.5+(Math.random()*2-1)*.5;b[i]=l}for(let i=0,j=0;i<n;i++){const k=(j+1)%N,v=b[j];o[i]=v*Math.min(1,(n-i)/600);b[j]=(v+b[k])*.4988;j=k}return o};
+// suara utama mirip suling: gelombang lembut dengan getar yang datang belakangan
+const suling=(m,d,g)=>{const n=SR*(d+.18)|0,o=new Float32Array(n),f=hz(m);let p=0;for(let i=0;i<n;i++){const t=i/SR,v=1+.0065*Math.min(1,Math.max(0,t-.18)*4)*Math.sin(PI2*5.4*t);p+=PI2*f*v/SR;const e=Math.min(1,t/.045)*Math.min(1,Math.max(0,(d+.18-t)/.16));o[i]=(Math.sin(p)+.34*Math.sin(2*p)+.16*Math.sin(3*p)+(g==='koplo'?.18*Math.sin(5*p):0)+.05*(Math.random()-.5))*e}return o};
+const alas=(m,d)=>{const n=SR*d|0,o=new Float32Array(n),f=hz(m);for(let i=0;i<n;i++){const t=i/SR;o[i]=(Math.sin(PI2*f*t)+.5*Math.sin(PI2*f*1.004*t)+.25*Math.sin(PI2*f*2*t))*Math.min(1,t/.35)*Math.min(1,(d-t)/.4)}return o};
+const pukul=(a,b,k,d)=>Float32Array.from({length:SR*d|0},(_,i)=>{const t=i/SR;return Math.sin(PI2*(b*t+(a-b)*(1-Math.exp(-t*k))/k))*Math.exp(-t*(5/d))*Math.min(1,t*900)});
+const desis=(k,h,d)=>{let p=0;return Float32Array.from({length:SR*d|0},(_,i)=>{const r=Math.random()*2-1,v=r-p*h;p=r;return v*Math.exp(-i/SR*k)})};
+const tunda=()=>new Promise(r=>setTimeout(r,0));
+export const gubah=async L=>{const B=60/L.t,BR=[...L.bait.map(c=>[c,0]),...L.bait.map((c,i)=>[c,1,i]),...L.bait.map((c,i)=>[c,1,i]),...L.reff.map((c,i)=>[c,2,i]),...L.bait.map((c,i)=>[c,1,i]),...L.reff.map((c,i)=>[c,2,i]),[L.reff.at(-1),3]],n=Math.ceil((BR.length*4*B+1.5)*SR),o=new Float32Array(n),C=new Map,S=(k,f)=>{let v=C.get(k);if(!v)C.set(k,v=f());return v},add=(a,t,g)=>{const i=t*SR|0,m=Math.min(a.length,n-i);for(let k=0;k<m;k++)o[i+k]+=a[k]*g},pt=(m,d)=>S('s'+m+d,()=>senar(m,d)),kik=pukul(150,48,34,.30),sna=desis(24,.35,.18),hat=desis(80,.95,.05),buka=desis(16,.95,.22),dut=pukul(120,72,9,.34),tak=pukul(420,300,40,.11),tung=pukul(240,190,18,.16);
+ for(let b=0;b<BR.length;b++){const[c,j,x]=BR[b],a=AK[c],t0=b*4*B,at=(q,s,g)=>add(s,t0+q*B,g),R=j===2,akhir=j===3;if(b%2===0)await tunda();
+  if(akhir){a.forEach((m,i)=>at(i*.12,pt(m,2.6),.34));continue}
+  if(L.g==='galau'){[0,2,3,4,3,2,3,2].forEach((k,i)=>at(i/2,pt(a[k]+(k?0:12),1.8),.24));if(R)a.slice(1).forEach((m,i)=>at(.02*i,pt(m,2.2),.16));for(const q of R?[0,1.5,2,3.5]:[0,2])at(q,pt(a[0]<43?a[0]+12:a[0],1.5),.50);a.slice(1,4).forEach(m=>at(0,S('p'+m,()=>alas(m,4*B)),R?.055:.035));if(j){at(0,kik,.62);at(2,kik,.5);if(R)at(2.5,kik,.36);at(1,sna,R?.24:.10);at(3,sna,R?.26:.11);for(let i=0;i<8;i++)at(i/2,hat,i%2?.045:.08)}}
+  else if(L.g==='riang'){[0,.5,1.5,2,2.5,3.5].forEach((q,i)=>a.slice(1).forEach((m,e)=>at(q+.012*(i%2?3-e:e),pt(m+(R?0:0),.7),i%3?.13:.19)));for(const q of[0,1,1.5,2,3,3.5])at(q,pt(a[0]+(q%1?12:0),.5),.46);for(const q of[0,1,2,3])at(q,kik,q%2?.42:.62);at(1,sna,.24);at(3,sna,.27);for(let i=0;i<8;i++)at(i/2,i%2?buka:hat,i%2?.05:.09)}
+  else{for(const q of[0,.75,1.5,2,2.75,3.5])at(q,pt(a[0]+12*(q%1?1:0),.4),.50);for(const q of[.5,1.5,2.5,3.5])a.slice(2).forEach(m=>at(q,pt(m+12,.22),.17));/* kendang koplo */for(const[q,s,g]of[[0,dut,.75],[.5,tak,.32],[.75,tak,.26],[1,tung,.42],[1.5,dut,.62],[1.75,tak,.28],[2,dut,.5],[2.5,tak,.34],[2.75,tung,.34],[3,tak,.36],[3.25,tak,.26],[3.5,dut,.7],[3.75,dut,.5]])at(q,s,g);at(0,kik,.45);at(2,kik,.4);for(let i=0;i<16;i++)at(i/4,hat,i%4===2?.09:.035);if(b%4===3){at(3,sna,.24);at(3.5,sna,.3)}}
+  if(j===1&&x===0||j===2&&x===0)for(const[q,m,d]of R?L.r:L.b)add(suling(m,d*B*.94,L.g),t0+q*B,R?.20:.17);
+  if(R&&L.g!=='koplo'&&x===0)for(const[q,m,d]of L.r){const h=m-(m%12===0||m%12===7?5:4);add(suling(h,d*B*.9,L.g),t0+q*B,.055)}}
+ // gema ruang sederhana
+ {const D=[[.031*SR|0,.16],[.047*SR|0,.13],[.29*SR|0,.12]];for(const[d,g]of D)for(let i=d;i<n;i++)o[i]+=o[i-d]*g}
+ await tunda();let mx=0;for(let i=0;i<n;i++)mx=Math.max(mx,Math.abs(o[i]));const W=new DataView(new ArrayBuffer(44+n*2)),tx=(p,s)=>[...s].forEach((c,i)=>W.setUint8(p+i,c.charCodeAt(0)));tx(0,'RIFF');W.setUint32(4,36+n*2,true);tx(8,'WAVEfmt ');W.setUint32(16,16,true);W.setUint16(20,1,true);W.setUint16(22,1,true);W.setUint32(24,SR,true);W.setUint32(28,SR*2,true);W.setUint16(32,2,true);W.setUint16(34,16,true);tx(36,'data');W.setUint32(40,n*2,true);const P=new Int16Array(W.buffer,44);for(let i=0;i<n;i++)P[i]=Math.tanh(o[i]/mx*2.1)*27000;return new Blob([W.buffer],{type:'audio/wav'})};
+let L0=null;// satu salinan dipakai bersama oleh karaoke dan rooftop
+export const siapkanBawaan=ada=>{L0??=(async()=>{const H=[];for(const q of BAWAAN){H.push({id:q.id,n:q.n,b:await gubah(q),bw:1});await new Promise(r=>setTimeout(r,60))}return H})();return L0.then(ada)};

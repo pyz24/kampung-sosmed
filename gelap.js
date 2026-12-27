@@ -1,10 +1,10 @@
 // Desa Gelap di selatan kebun sawit: rumah kumuh, bandar, pejabat curang, dan diskotik karaoke. Semuanya cerita dengan tokoh karangan.
 // Paket selalu tertutup dan tidak bisa dibeli atau dipakai. Tugas pemain: kumpulkan bukti dan lapor ke pos ronda.
-import {rinci} from './detail.js?v=a4ca4656';
-import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,donat,DEKAT} from './alat.js?v=a4ca4656';
-import {U} from './nyata.js?v=a4ca4656';
-import {bahanRuko,papanNeon,sorotLampu,kabel} from './jalankota.js?v=a4ca4656';
-import {bangunLantai2,LT2,TANGGA,nomorRoom,tengahRoom} from './karaoke.js?v=a4ca4656';
+import {rinci} from './detail.js?v=125ba333';
+import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,donat,DEKAT} from './alat.js?v=125ba333';
+import {U} from './nyata.js?v=125ba333';
+import {bahanRuko,papanNeon,sorotLampu,kabel} from './jalankota.js?v=125ba333';
+import {bangunLantai2,LT2,TANGGA,nomorRoom,tengahRoom} from './karaoke.js?v=125ba333';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(913),GLOW='#ffe9ae';
 export const KLUB={x:-186,z:-98,w:10,d:6.5,y0:.12,t:4.3};
 export const diKlub=p=>Math.abs(p.x-KLUB.x)<KLUB.w-.1&&p.z>KLUB.z-KLUB.d&&p.z<KLUB.z+KLUB.d+.1;
@@ -120,4 +120,4 @@ export const ORANGK=()=>{const jas={celana:'chino',wCelana:'#22252e',sepatu:'bot
  {n:'Mbak Dewi',g:'Pegawai',jk:'cewe',b:L('lurus','#4a2a18','blus','#d7261e',{...jas,celana:'bawah'}),rute:[[186,12.2],[219,12.2]],kata:U1},
  {n:'Pak Hendra',g:'Investor',jk:'cowo',b:L('klimis','#b9b0a4','jaket','#5a4a3a',jas),p:[274.6,50.6,-PI/2],kata:U1},
  {n:'Mbak Nita',g:'Turis',jk:'cewe',b:L('kuncir','#8a4f28','kaos','#ffd028',{celana:'pendek',wCelana:'#4f8fd6'}),rute:[[205,-19.5],[250,-19.5]],kata:U1},
- {n:'Mas Bimo',g:'Turis',jk:'cowo',b:L('ikal','#1f1512','kaos','#39b7a5',{celana:'pendek',wCelana:'#c9a878',sepatu:'sandal'}),rute:[[294,20],[294,75]],kata:U1}]};
+ {n:'Mas Bimo',g:'Turis',jk:'cowo',b:L('ikal','#1f1512','kaos','#39b7a5',{celana:'pendek',wCelana:'#c9a878',sepatu:'sandal'}),rute:[[298,20],[298,75]],kata:U1}]};
