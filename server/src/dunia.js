@@ -13,7 +13,7 @@ export class Kampung{
  // d: {p:{p,h,n}, h:data diri, k:[kabar], q:1 = jadi penonton (sedang di ruang teman)}
  pesan(id,d,n=Date.now()){const o=this.O.get(id);if(!o||!d||typeof d!=='object')return;o.lihat=n;
   // ember pesan: rata-rata 6 per detik, boleh menumpuk 20
-  o.kb=Math.min(20,o.kb+(n-o.kt)/1000*6);o.kt=n;if(o.kb<1)return;o.kb--;
+  o.kb=Math.min(20,o.kb+(n-o.kt)/1000*(o.bl?12:6));o.kt=n;if(o.kb<1)return;o.kb--;
   if(d.b&&typeof d.b==='object')this.balap(o,d.b,n);
   if(d.q){o.baru=true;o.K.clear();o.D.clear();if(o.p){o.p=null;o.h='';this.hilang(id)}}
   if(d.h&&typeof d.h==='object'){const h=JSON.stringify(d.h);if(h.length<2500){o.h=h;o.hv=n}}
@@ -23,12 +23,18 @@ export class Kampung{
  // ---- balapan. Server hanya memegang antrean tiap mode, jam mulai, dan waktu finis. o.bl = nomor balapan yang sedang diikuti
  kabarB(ids,b){const t=JSON.stringify({b});for(const i of ids)try{this.O.get(i)?.s.send(t)}catch{}}
  antreB(m,n){const a=this.AB[m];if(a)this.kabarB(a.P,{a:'a',m,n:a.P.length,s:Math.max(0,a.t-n)})}
- keluarB(id){this.AB.forEach((a,m)=>{const i=a?a.P.indexOf(id):-1;if(i<0)return;a.P.splice(i,1);if(!a.P.length)this.AB[m]=null;else this.antreB(m,Date.now())});for(const r of this.BL.values())if(r.P.includes(id)&&!r.F.some(f=>f[0]===id)&&!r.x.includes(id)){r.x.push(id);this.kabarB(r.P,{a:'f',no:r.no,F:r.F,x:r.x})}const o=this.O.get(id);if(o)o.bl=0}
+ keluarB(id){this.AB.forEach((a,m)=>{const i=a?a.P.indexOf(id):-1;if(i<0)return;a.P.splice(i,1);if(!a.P.length)this.AB[m]=null;else this.antreB(m,Date.now())});for(const r of this.BL.values())if(r.P.includes(id)&&!r.g.includes(id)){r.g.push(id);if(!r.F.some(f=>f[0]===id))r.x.push(id);this.hasilB(r)}const o=this.O.get(id);if(o)o.bl=0}
+ // tuan rumah: pemain pertama yang masih di lintasan. HP-nya yang mengirim keadaan NPC ke pembalap lain
+ tuanB(r){return r.H.find(i=>!r.g.includes(i))||''}
+ hasilB(r){this.kabarB(r.P.filter(i=>!r.g.includes(i)),{a:'f',no:r.no,F:r.F,x:r.x,h:this.tuanB(r)})}
  balap(o,b,n){if(b.a==='b')return this.keluarB(o.id);
   if(b.a==='d'){if(![0,1,2].includes(b.m))return;this.keluarB(o.id);const a=this.AB[b.m]??={P:[],t:n+TUNGGUB};a.P.push(o.id);if(a.P.length>=ISIB)a.t=Math.min(a.t,n+3000);this.antreB(b.m,n);return}
-  if(b.a==='f'){const r=this.BL.get(o.bl);if(!r||!r.P.includes(o.id)||r.F.some(f=>f[0]===o.id))return;const w=n-r.s;if(w<CEPATB)return;const t=Number.isFinite(b.t)&&Math.abs(b.t-w)<4000?Math.round(b.t):w;r.F.push([o.id,t]);r.F.sort((a,c)=>a[1]-c[1]);this.kabarB(r.P,{a:'f',no:r.no,F:r.F,x:r.x})}}
- wasit(n){this.AB.forEach((a,m)=>{if(!a||n<a.t)return;const P=a.P.slice(0,ISIB),sisa=a.P.slice(ISIB);this.AB[m]=sisa.length?{P:sisa,t:n+TUNGGUB}:null;if(sisa.length)this.antreB(m,n);for(let i=P.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[P[i],P[j]]=[P[j],P[i]]}const no=++this.nb,r={no,m,P,s:n+9000,F:[],x:[]};this.BL.set(no,r);for(const i of P){const o=this.O.get(i);if(o)o.bl=no}this.kabarB(P,{a:'m',no,m,b:no%99991+1,P,s:9000})});
-  for(const r of this.BL.values())if(n>r.s+48e4||r.F.length+r.x.length>=r.P.length&&n>r.s+5000){this.BL.delete(r.no);for(const i of r.P){const o=this.O.get(i);if(o&&o.bl===r.no)o.bl=0}}}
+  if(b.a==='f'){const r=this.BL.get(o.bl);if(!r||!r.P.includes(o.id)||r.F.some(f=>f[0]===o.id))return;const w=n-r.s;if(w<CEPATB)return;const t=Number.isFinite(b.t)&&Math.abs(b.t-w)<4000?Math.round(b.t):w;r.F.push([o.id,t]);r.F.sort((a,c)=>a[1]-c[1]);this.hasilB(r);return}
+  if(b.a==='n'){const r=this.BL.get(o.bl);if(!r||this.tuanB(r)!==o.id||!Array.isArray(b.B)||b.B.length>ISIB||!b.B.every(q=>Array.isArray(q)&&q.length===7&&q.every(v=>Number.isInteger(v)&&Math.abs(v)<1e7)))return;r.nt=n;this.kabarB(r.P.filter(i=>i!==o.id&&!r.g.includes(i)),{a:'n',no:r.no,B:b.B})}}
+ wasit(n){this.AB.forEach((a,m)=>{if(!a||n<a.t)return;const P=a.P.slice(0,ISIB),sisa=a.P.slice(ISIB);this.AB[m]=sisa.length?{P:sisa,t:n+TUNGGUB}:null;if(sisa.length)this.antreB(m,n);for(let i=P.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[P[i],P[j]]=[P[j],P[i]]}const no=++this.nb,r={no,m,P,s:n+9000,F:[],x:[],g:[],H:[...P],nt:n+12e3};this.BL.set(no,r);for(const i of P){const o=this.O.get(i);if(o)o.bl=no}this.kabarB(P,{a:'m',no,m,b:no%99991+1,P,s:9000})});
+  // tuan rumah diam lebih dari 3 detik (HP-nya terkunci atau pindah aplikasi): tugasnya pindah ke pembalap berikutnya
+  for(const r of this.BL.values())if(r.P.length-r.g.length>1&&n-r.nt>3000){const h=this.tuanB(r);r.H=[...r.H.filter(i=>i!==h),h];r.nt=n;this.hasilB(r)}
+  for(const r of this.BL.values())if(n>r.s+48e4||r.g.length>=r.P.length){this.BL.delete(r.no);for(const i of r.P){const o=this.O.get(i);if(o&&o.bl===r.no)o.bl=0}}}
  // jarak kuadrat yang memuat sekitar n orang terdekat, paling jauh j meter.
  // Kalau ramai: 50 terdekat dikirim cepat, sampai 120 terdekat tiap 2 detik, sisanya tidak ditampilkan di HP itu
  batas(o,A,n,j){if(A.length<=n)return j*j;const B=this.B??=new Uint16Array(129),l=j/128;B.fill(0);for(const q of A){const a=q.x-o.x,b=q.z-o.z,d=a*a+b*b;if(d<j*j)B[Math.sqrt(d)/l|0]++}let m=0,i=0;while(i<128&&(m+=B[i])<=n)i++;return Math.max(4,i*l)**2}
