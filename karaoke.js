@@ -1,15 +1,15 @@
 // Karaoke di lantai 2: empat room, siapa yang memakai, LC yang disewa, undangan teman, dan lagu.
 // Lagunya diputar lewat pemutar resmi YouTube dari kanal pemilik lagunya. Tidak ada rekaman atau lirik yang disimpan di game
-import {T,RINGAN,IRIT,Tumpuk,kotak,kotakB,tabung,bola} from './alat.js?v=d219f540';
-import {U} from './nyata.js?v=d219f540';
-import {lembarT} from './jalankota.js?v=d219f540';
+import {T,RINGAN,IRIT,Tumpuk,kotak,kotakB,tabung,bola} from './alat.js?v=6ab9c3f3';
+import {U} from './nyata.js?v=6ab9c3f3';
+import {lembarT} from './jalankota.js?v=6ab9c3f3';
 const PI=Math.PI,HR='"Barlow Condensed",Barlow,Arial,sans-serif';
 export const LT2=4.62,LAMA=600,TARIF=100000,TANGGA={x0:-1.9,n:18,l:.36,z:5.62,w:1.3};
 const RW=4.925,Z0=-4.6,Z1=3.1,WR=['#8a2348','#1f5a7a','#6a3a8a','#8a5a1f'],NW=['#ff4f9a','#35c4ff','#b26bff','#ffb23a'];
 export const tengahRoom=r=>-9.85+(r+.5)*RW;
 // x,z di sini relatif ke tengah klub
 export const nomorRoom=(x,y,z)=>y<LT2-.6||z<Z0||z>Z1||Math.abs(x)>9.85?-1:Math.min(3,Math.floor((x+9.85)/RW));
-export const LAGU=[['for Revenge',[['Serana','bGsMkd8qHWI',255],['Sadrah','FQT69jQp1ho',248]]],['Wali',[['Cari Jodoh','dERdrEKmOHE',192],['Baik Baik Sayang','r6Z7Cpxl32k',252],['Yank','Oaifu0F_-Ro',283],['Dik','Pdh2h0tZjj8',281],['Doaku Untukmu Sayang','vCIpDmRvBcM',230],['Harga Diriku','Xva6fckcQX8',259],['Takkan Pisah','sSthIYOJlKQ',321],['Aku Bukan Bang Toyib','u9uNNyXX0L0',210],['Nenekku Pahlawanku','CU6rPv4xXhQ',259],['Ada Gajah Dibalik Batu','lcv-R5gVqCs',293],['Si Udin Bertanya','kEBGh86UjoY',260],['Tobat Maksiat','MDNWviGrINE',267],['Cari Berkah','RgqjMHiYMfg',265],['Langit Bumi','gTH0jMotNuE',285]]]];
+export const LAGU=[['Didik Budi',[['Ndoro Ayu 1','rsaOSb73mO0',295],['Ndoro Ayu 2 (cuplikan)','7duwJH5rreA',47]]],['for Revenge',[['Serana','bGsMkd8qHWI',255],['Sadrah','FQT69jQp1ho',248]]],['Wali',[['Cari Jodoh','dERdrEKmOHE',192],['Baik Baik Sayang','r6Z7Cpxl32k',252],['Yank','Oaifu0F_-Ro',283],['Dik','Pdh2h0tZjj8',281],['Doaku Untukmu Sayang','vCIpDmRvBcM',230],['Harga Diriku','Xva6fckcQX8',259],['Takkan Pisah','sSthIYOJlKQ',321],['Aku Bukan Bang Toyib','u9uNNyXX0L0',210],['Nenekku Pahlawanku','CU6rPv4xXhQ',259],['Ada Gajah Dibalik Batu','lcv-R5gVqCs',293],['Si Udin Bertanya','kEBGh86UjoY',260],['Tobat Maksiat','MDNWviGrINE',267],['Cari Berkah','RgqjMHiYMfg',265],['Langit Bumi','gTH0jMotNuE',285]]]];
 const judul=v=>{for(const[a,L]of LAGU)for(const[n,i]of L)if(i===v)return`${n}, ${a}`;return'Lagu pilihan'},lama=v=>{for(const[,L]of LAGU)for(const[,i,d]of L)if(i===v)return d+25;return 300},idYt=s=>{s=String(s).trim();const m=s.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})(?![\w-])/)||s.match(/^([\w-]{11})$/);return m?m[1]:''};
 // ---- bangunan lantai 2. bahan: bahan bercahaya milik klub
 export const bangunLantai2=({X,Z,G,bahan,papan,halangan,RUANG,pijakan,KURSI,neon,layar})=>{const I=new T.Group,k=new Tumpuk,FR=new T.Group,fk=new Tumpuk,FK=[];G.add(I);I.add(FR);const P=(x0,z0,x1,z1)=>{pijakan.push({x:X+(x0+x1)/2,z:Z+(z0+z1)/2,w:(x1-x0)/2-.18,d:(z1-z0)/2-.18,t:LT2});RUANG.push({x:X+(x0+x1)/2,z:Z+(z0+z1)/2,w:(x1-x0)/2,d:(z1-z0)/2,ry:0,y0:4.34,y1:4.6});k.isi(kotak(x1-x0,.28,z1-z0),'#3a2b45',{p:[X+(x0+x1)/2,LT2-.14,Z+(z0+z1)/2]})},tg=TANGGA,xe=tg.x0-tg.n*tg.l,zd=tg.z-tg.w/2;
