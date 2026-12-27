@@ -1,7 +1,7 @@
 // RUKO MENARA SOSMED di ujung jalan utama: dua lantai toko, lift, parkir depan belakang, dan rooftop dengan live musik.
 // Lagu rooftop: MP3 milik pemain sendiri yang tersimpan di HP-nya, menyala otomatis saat naik. Tanpa MP3, band memainkan lagu buatan game
-import {T,RINGAN,IRIT,Tumpuk,kotak,kotakB,tabung,bola} from './alat.js?v=9c0cd118';
-import {muatBenda,bentukBenda,BAHANB,BENING} from './boga.js?v=9c0cd118';
+import {T,RINGAN,IRIT,Tumpuk,kotak,kotakB,tabung,bola} from './alat.js?v=eca69b2c';
+import {muatBenda,bentukBenda,BAHANB,BENING} from './boga.js?v=eca69b2c';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(77);
 export const MN={x:284.6,z:46.5,w:6,d:23,F:[.12,4.92,9.72]};
 export const{x:X,z:Z,w:W,d:D,F}=MN,ZL=Z+D-2,PG=3.3;// ZL letak lift, PG lebar pintu masuk

@@ -1,7 +1,7 @@
 // Sudut-sudut Kampung SOSMED: rambatan di tembok, kotak bunga, lentera, gentong, sepeda, pakis di tepi jalan, dan meja kopi.
-import {RINGAN,IRIT} from './alat.js?v=9c0cd118';
-import {TEMPAT,JALUR,SETAPAK,KIOS,titikJalan,jarakJalan,jarakSetapak} from './denah.js?v=9c0cd118';
-import {rinci} from './detail.js?v=9c0cd118';
+import {RINGAN,IRIT} from './alat.js?v=eca69b2c';
+import {TEMPAT,JALUR,SETAPAK,KIOS,titikJalan,jarakJalan,jarakSetapak} from './denah.js?v=eca69b2c';
+import {rinci} from './detail.js?v=eca69b2c';
 const PI=Math.PI,K='kampung',acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(2207);
 export const sudutKampung=({halangan,KURSI,berumput})=>{
  const kosong=(x,z,m)=>berumput(x,z)>.5&&jarakJalan(x,z)>m*.6&&jarakSetapak(x,z)>.5&&!halangan.some(h=>h.r?Math.hypot(h.x-x,h.z-z)<h.r+m:h.w&&Math.abs((x-h.x)*Math.cos(h.ry||0)-(z-h.z)*Math.sin(h.ry||0))<h.w+m&&Math.abs((x-h.x)*Math.sin(h.ry||0)+(z-h.z)*Math.cos(h.ry||0))<h.d+m);
