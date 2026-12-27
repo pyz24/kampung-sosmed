@@ -41,7 +41,7 @@ float computeSpecularOcclusion(const in float a,const in float b,const in float 
  +(1.-f.x)*texture2DCompare(shadowMap,c+vec2(-tx.x,0.),z)+texture2DCompare(shadowMap,c,z)+f.x*texture2DCompare(shadowMap,c+vec2(tx.x,0.),z)
  +f.y*((1.-f.x)*texture2DCompare(shadowMap,c+vec2(-tx.x,tx.y),z)+texture2DCompare(shadowMap,c+vec2(0.,tx.y),z)+f.x*texture2DCompare(shadowMap,c+tx,z)))*.25;
 `)+S.slice(j)}
-{const C=T.ShaderChunk,a='gl_FragColor.rgb = toneMapping( gl_FragColor.rgb );';if(C.tonemapping_fragment.includes(a))C.tonemapping_fragment=C.tonemapping_fragment.replace(a,a+'\n{vec3 q=gl_FragColor.rgb;q=mix(vec3(dot(q,vec3(.3,.59,.11))),q,1.08);gl_FragColor.rgb=clamp(mix(q,q*q*(3.-2.*q),.16),0.,1.);}');else console.warn('warna akhir')}
+{const C=T.ShaderChunk,a='gl_FragColor.rgb = toneMapping( gl_FragColor.rgb );';if(C.tonemapping_fragment.includes(a))C.tonemapping_fragment=C.tonemapping_fragment.replace(a,a+'\n{vec3 q=gl_FragColor.rgb;float ql=dot(q,vec3(.3,.59,.11));q=mix(vec3(ql),q,1.11)*mix(vec3(.90,1.,1.02),vec3(1.055,1.005,.93),smoothstep(.06,.62,ql));gl_FragColor.rgb=clamp(mix(q,q*q*(3.-2.*q),.22),0.,1.);}');else console.warn('warna akhir')}
 export {T};
 const simpan=new Map(),G=(k,f)=>{if(!simpan.has(k))simpan.set(k,f());return simpan.get(k)};
 // di mode ringan bentuk bulat memakai lebih sedikit sisi

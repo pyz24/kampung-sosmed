@@ -1,8 +1,8 @@
 // Jalur pendakian: tanah bukit, jalan setapak naik turun, jembatan, tempat foto, dan ular
-import {T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotakB} from './alat.js?v=ecdbfbc6';
-import {tanahNyata} from './nyata.js?v=ecdbfbc6';
-import {DAKI,JEJAK,POSDAKI,JEMBATANDAKI,dekatJejak} from './denah.js?v=ecdbfbc6';
-import {alamT} from './kota.js?v=ecdbfbc6';
+import {T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotakB} from './alat.js?v=d2c46beb';
+import {tanahNyata} from './nyata.js?v=d2c46beb';
+import {DAKI,JEJAK,POSDAKI,JEMBATANDAKI,dekatJejak} from './denah.js?v=d2c46beb';
+import {alamT} from './kota.js?v=d2c46beb';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(733),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},S=1.5,{x0,z0,x1,z1}=DAKI,NX=Math.round((x1-x0)/S),NZ=Math.round((z1-z0)/S);
 let H=null,TY=null;const JB=JEMBATANDAKI;
 // tinggi jalan mengikuti bentuk bukit, dihaluskan supaya enak didaki. Tanah di kiri kanannya menyesuaikan
