@@ -37,7 +37,7 @@ export const JALUR=[
  {n:'Jalan Perumahan',p:[[J-1,0],[91,0]],w:4.8,g:1},{n:'Jalan Melati',b:'Blok A',p:[[46,0],[46,80]],w:4.6},{n:'Jalan Kenanga',b:'Blok B',p:[[91,0],[91,46.5]],w:4.6},{n:'Jalan Mawar',b:'Blok C',p:[[46,23],[91,23]],w:4.6},{n:'Jalan Anggrek',b:'Blok D',p:[[46,46.5],[106,46.5]],w:4.8},
  // kota pantai. u: selalu digambar aspalnya walau di luar daratan kampung
  {n:'Jembatan SOSMED',p:[[106,46.5],[168,46.5]],w:5.4,g:1,u:1},{bs:1,n:'Jalan Pengusaha',b:'Kota SOSMED',p:[[168,46.5],[270,46.5]],w:7,g:1,u:1},{bs:1,n:'Jalan Lingkar Kota',b:'Kota SOSMED',p:bulatkan([[180,8],[270,8],[270,85],[180,85]],9),w:5.4,g:1,u:1},{bs:1,n:'Jalan Niaga',b:'Kota SOSMED',p:[[225,8],[225,85]],w:5,g:1,u:1},
- {n:'Jalan Pejabat',b:'Desa Gelap',p:haluskan([[-197,-85.5],[-205,-84.2],[-209.3,-79],[-209.6,-66],[-209.4,-51],[-205.5,-45.2],[-196,-44.2],[-180,-44.2],[-161,-44.2]],2),w:5.2,g:1,u:1},
+ {n:'Jalan Pejabat',b:'Desa Los Gelap',p:haluskan([[-197,-85.5],[-205,-84.2],[-209.3,-79],[-209.6,-66],[-209.4,-51],[-205.5,-45.2],[-196,-44.2],[-180,-44.2],[-161,-44.2]],2),w:5.2,g:1,u:1},
  // desa di selatan kebun sawit
  {n:'Gang Gelap',p:haluskan([[-146.3,-100.4],[-153,-95.5],[-161,-90],[-173,-86.5],[-197,-85.5]],2),w:4.2,u:1}];
 const GG=JALUR[JALUR.length-1].p;

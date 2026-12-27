@@ -1,7 +1,7 @@
 // Hiasan rinci alun-alun, isi kios, dan pos ronda. Letaknya didaftar saat kampung dibangun, bentuknya menyusul dari benda/alun
-import {RINGAN,T,sederhana} from './alat.js?v=29b53389';
-import {muatBenda,bentukBenda,BAHANB,BENING} from './boga.js?v=29b53389';
-import {TEMPAT} from './denah.js?v=29b53389';
+import {RINGAN,T,sederhana} from './alat.js?v=c345ff90';
+import {muatBenda,bentukBenda,BAHANB,BENING} from './boga.js?v=c345ff90';
+import {TEMPAT} from './denah.js?v=c345ff90';
 const PI=Math.PI,L={},[PX,PZ]=TEMPAT.pos;
 export const hias=(n,x,y,z,ry=0,s=1)=>(L[n]??=[]).push([x,y,z,ry,s]);
 export const JAM=[0,-17.6],KENTONGAN=[PX-2.6,PZ+1.6];

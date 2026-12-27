@@ -1,13 +1,13 @@
 // Kompleks pejabat di Desa Gelap: sepuluh rumah mewah di tengah desa kumuh. Semua nama, jabatan, dan orangnya karangan
-import {rinci} from './detail.js?v=29b53389';
-import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,DEKAT} from './alat.js?v=29b53389';
-import {sorotLampu,kabel} from './jalankota.js?v=29b53389';
+import {rinci} from './detail.js?v=c345ff90';
+import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,DEKAT} from './alat.js?v=c345ff90';
+import {sorotLampu,kabel} from './jalankota.js?v=c345ff90';
 const PI=Math.PI,GLOW='#ffe9ae';
 // [x, z, arah hadap, nama di papan, warna dinding, warna atap, warna mobil]
 export const RUMAHP=[
- [-219.5,-79,PI/2,'PAK CAMAT LICIN','#efe9dc','#6b2f24','#101114'],[-219.5,-62.5,PI/2,'BU DEWAN REJEKI','#f3dfe0','#3a4254','#f4f2ea'],[-219.5,-46,PI/2,'PAK KADIS MULUS','#dfe8ea','#22262d','#7a1e35'],
- [-199,-54,0,'PAK SEKDA AMPLOP','#f1e6cf','#5a2f1c','#101114'],[-182.5,-54,0,'BU BENDAHARA BOCOR','#e9e4f0','#6b2f24','#c9a45c'],[-166,-54,0,'PAK LURAH SETOR','#eef0e2','#2f4a3a','#f4f2ea'],
- [-199,-34.6,PI,'PAK KABID PROYEK','#efe9dc','#22262d','#101114'],[-182.5,-34.6,PI,'PAK KETUA KOMISI','#e6ebf2','#6b2f24','#5a5f66'],[-166,-34.6,PI,'BU KEPALA PAJAK','#f3e4d6','#3a4254','#7a1e35']];
+ [-219.5,-79,PI/2,'DON LICIN','#efe9dc','#6b2f24','#101114'],[-219.5,-62.5,PI/2,'DONA VIPERA','#f3dfe0','#3a4254','#f4f2ea'],[-219.5,-46,PI/2,'DON MULUS','#dfe8ea','#22262d','#7a1e35'],
+ [-199,-54,0,'DON AMPLOP','#f1e6cf','#5a2f1c','#101114'],[-182.5,-54,0,'DONA BOCOR','#e9e4f0','#6b2f24','#c9a45c'],[-166,-54,0,'DON SETOR','#eef0e2','#2f4a3a','#f4f2ea'],
+ [-199,-34.6,PI,'DON PROYEK','#efe9dc','#22262d','#101114'],[-182.5,-34.6,PI,'DON KOMISI','#e6ebf2','#6b2f24','#5a5f66'],[-166,-34.6,PI,'DONA ESCORPIA','#f3e4d6','#3a4254','#7a1e35']];
 const W=10.4,D=7.4;
 export const depanRumah=(i,d=7.4,s=0)=>{const[x,z,r]=RUMAHP[i];return[x+Math.sin(r)*d+Math.cos(r)*s,z+Math.cos(r)*d-Math.sin(r)*s]};
 export const buatPejabat=function*({g,papan,halangan,RUANG,LAMPU}){
@@ -42,10 +42,10 @@ export const buatPejabat=function*({g,papan,halangan,RUANG,LAMPU}){
 // ---- penghuninya
 const L=(n,w,b,c,k)=>({rambut:n,wRambut:w,baju:b,wBaju:c,...k}),dinas={celana:'chino',wCelana:'#7d6b46',sepatu:'bot',wSepatu:'#15161a'},K=(...L)=>L;
 export const ORANGPJ=boleh=>[
- [0,'Pak Camat Licin','cowo','klimis','#1f1512',K('Rumah saya? Hasil menabung, dong.','Menabung berapa lama, Pak?','Dua bulan. Sudah, jangan tanya terus.')],
- [1,'Bu Dewan Rejeki','cewe','bob','#1f1512',K('Saya wakil rakyat.','Terus rakyatnya di mana, Bu?','Di gang sana, yang atapnya seng.')],
- [3,'Pak Sekda Amplop','cowo','peci','#1f1512',K('Kalau mau cepat, ada jalurnya.','Jalur apa, Pak?','Jalur cokelat. Tipis, bisa dilipat.')],
- [4,'Bu Bendahara Bocor','cewe','hijab_pashmina','#1f1512',K('Kas desa kosong, Dik.','Kok rumah Ibu ada balkonnya?','Itu… bocor ke sini.')],
- [6,'Pak Kabid Proyek','cowo','low_taper','#1f1512',K('Jalan desa sudah saya aspal.','Yang mana, Pak?','Yang di depan rumah saya ini.')],
- [7,'Pak Ketua Komisi','cowo','klimis','#b9b0a4',K('Saya anti suap.','Serius, Pak?','Serius. Kalau kurang dari satu miliar, saya anti.')]
+ [0,'Don Licin','cowo','klimis','#1f1512',K('Rumah saya? Hasil menabung, dong.','Menabung berapa lama, Don?','Dua bulan. Sudah, jangan tanya terus.')],
+ [1,'Dona Vipera','cewe','bob','#1f1512',K('Saya wakil rakyat.','Terus rakyatnya di mana, Dona?','Di gang sana, yang atapnya seng.')],
+ [3,'Don Amplop','cowo','peci','#1f1512',K('Kalau mau cepat, ada jalurnya.','Jalur apa, Don?','Jalur cokelat. Tipis, bisa dilipat.')],
+ [4,'Dona Bocor','cewe','hijab_pashmina','#1f1512',K('Kas desa kosong, Dik.','Kok rumah Dona ada balkonnya?','Itu… bocor ke sini.')],
+ [6,'Don Proyek','cowo','low_taper','#1f1512',K('Jalan desa sudah saya aspal.','Yang mana, Don?','Yang di depan rumah saya ini.')],
+ [7,'Don Komisi','cowo','klimis','#b9b0a4',K('Saya anti suap.','Serius, Don?','Serius. Kalau kurang dari satu miliar, saya anti.')]
 ].map(([i,n,jk,rb,w,k])=>{const[x,z]=depanRumah(i,6.3,1.4),r=RUMAHP[i][2];return{n,g:'Pejabat curang',jk,b:L(rb,w,'blus','#b39b68',{...dinas,wHijab:'#ece4d8'}),p:[x,z,r],ada:boleh,kata:[k]}});
