@@ -6,18 +6,19 @@ const angka=v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=400;
 // ---- 50 toko Warung Sosmed. Satu toko: {u akun, n nama toko, j jenis, p nama pemilik, s terjual}
 const NT=50,KASAR=/anj(i|e)ng|bangsat|kontol|memek|ngentot|jancok|babi|tolol|goblok|fuck|bitch|kades|kepaladesa|admin/i,rapiT=(s,n)=>{s=typeof s==='string'?s.slice(0,60).normalize('NFC').replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim().slice(0,n):'';return KASAR.test(s.replace(/ /g,''))?'':s};
 export class Kampung{
- constructor(toko,simpan){this.TK=Array.from({length:NT},(_,i)=>toko?.[i]?.n?toko[i]:null);this.simpanT=simpan||(()=>{});this.O=new Map;this.no=Date.now();this.AB=[null,null,null];this.BL=new Map;this.nb=Date.now()%1e6}
+ constructor(toko,simpan){this.TK=Array.from({length:NT},(_,i)=>toko?.[i]?.n?toko[i]:null);this.simpanT=simpan||(()=>{});this.O=new Map;this.no=Date.now();this.AB=[null,null,null];this.BL=new Map;this.nb=Date.now()%1e6;this.RK=[null,null,null,null]}
  // sesi yang sama dari akun yang sama menggantikan sambungan lamanya
  masuk(s,id,uid,n=Date.now()){if(!ID.test(id))return 'sesi';const l=this.O.get(id);if(l&&l.uid!==uid)return 'sesi';if(!l){if(this.O.size>=BANYAK)return 'penuh';let m=0;for(const o of this.O.values())if(o.uid===uid)m++;if(m>=4)return 'perangkat'}
   if(l){this.O.delete(id);try{l.s.close(4001,'ganti')}catch{}}this.O.set(id,{id,uid,kd:false,s,p:null,pt:'',x:0,z:0,h:'',t:0,hv:0,lihat:n,baru:true,tj:n-JAUH*Math.random(),e:[],K:new Map,D:new Map,kb:20,kt:n});return ''}
  keluar(s){for(const[id,o]of this.O)if(o.s===s){this.O.delete(id);this.hilang(id);return}}
- hilang(id){this.keluarB(id);for(const o of this.O.values())(o.y??=[]).push(id)}
+ hilang(id){this.keluarB(id);this.tinggalR();for(const o of this.O.values())(o.y??=[]).push(id)}
  // d: {p:{p,h,n}, h:data diri, k:[kabar], q:1 = jadi penonton (sedang di ruang teman)}
  pesan(id,d,n=Date.now()){const o=this.O.get(id);if(!o||!d||typeof d!=='object')return;o.lihat=n;
   // ember pesan: rata-rata 6 per detik, boleh menumpuk 20
   o.kb=Math.min(20,o.kb+(n-o.kt)/1000*(o.bl?12:6));o.kt=n;if(o.kb<1)return;o.kb--;
   if(d.b&&typeof d.b==='object')this.balap(o,d.b,n);
   if(d.tk&&typeof d.tk==='object')this.toko(o,d.tk,n);
+  if(d.kr&&typeof d.kr==='object')this.karaoke(o,d.kr,n);
   if(d.q){o.baru=true;o.K.clear();o.D.clear();if(o.p){o.p=null;o.h='';this.hilang(id)}}
   if(d.h&&typeof d.h==='object'){const h=JSON.stringify(d.h);if(h.length<2500){o.h=h;o.hv=n}}
   if(d.p&&Array.isArray(d.p.p)&&angka(d.p.p[0])&&angka(d.p.p[1])){const t=JSON.stringify({p:d.p.p.slice(0,7),h:Array.isArray(d.p.h)?d.p.h.slice(0,3):undefined,n:typeof d.p.n==='string'?d.p.n.slice(0,9):undefined,s:Number.isSafeInteger(d.p.s)?d.p.s:undefined});if(t.length<300){if(!o.p)o.hv=n;o.p=true;o.pt=t;o.x=d.p.p[0];o.z=d.p.p[1];o.t=n}}
@@ -37,6 +38,18 @@ export class Kampung{
   if(b.a==='k'){if(a)return g('punya');if(m>=0)return g('satu');this.TK[i]={u:o.uid,n:N,j:J,p:P,s:0};this.ubahT(i,o,'k')}
   if(b.a==='u'){if(!a||a.u!==o.uid)return g('izin');Object.assign(a,{n:N,j:J,p:P});this.ubahT(i,o,'u')}
   if(b.a==='g'){if(!o.kd)return g('izin');this.TK[i]={u:a?.u||'',n:N,j:J,p:P,s:a?.s||0};this.ubahT(i,o,'u')}}
+ // ---- 4 room karaoke di memori: {u akun pemilik, n nama, lc nomor LC, t habis, v video YouTube, w mulai lagu, P akun yang boleh masuk}
+ barisR(q,n){if(!q||n>q.t)return 0;const S=[];let k='';for(const o of this.O.values())if(o.uid===q.u)k=o.id;else if(q.P.has(o.uid))S.push(o.id);return[q.n,q.lc,Math.round((q.t-n)/1000),q.v,Math.round((n-q.w)/1000),[k,...S]]}
+ kirimR(o,d){try{o.s.send(JSON.stringify({kr:d}))}catch{}}
+ segarR(n){const R=this.RK.map(q=>this.barisR(q,n));for(const o of this.O.values())if(o.kr)this.kirimR(o,{R})}
+ // pemilik keluar: room ditahan 90 detik, kembali utuh kalau dia masuk lagi
+ tinggalR(n=Date.now()){let u=0;for(const q of this.RK)if(q&&!q.a&&![...this.O.values()].some(o=>o.uid===q.u)){q.a=q.t;q.t=Math.min(q.t,n+9e4);u=1}if(u)this.segarR(n)}
+ karaoke(o,b,n){this.RK.forEach((q,i)=>{if(q&&n>q.t)this.RK[i]=null});const g=g=>this.kirimR(o,{g}),m=this.RK.findIndex(q=>q&&q.u===o.uid),r=b.r;
+  if(b.a==='l'){o.kr=true;if(m>=0&&this.RK[m].a){this.RK[m].t=this.RK[m].a;this.RK[m].a=0}if(this.RK.some(q=>q&&q.P.has(o.uid)))this.segarR(n);else this.kirimR(o,{R:this.RK.map(q=>this.barisR(q,n))});return}
+  if(b.a==='s'){if(![0,1,2,3].includes(r)||!Number.isInteger(b.lc)||b.lc<0||b.lc>9)return;if(m>=0)return g('satu');if(this.RK[r])return g('penuh');if(this.RK.some(q=>q&&q.lc===b.lc))return g('lc');o.kr=true;this.RK[r]={u:o.uid,n:rapiT(b.p,16)||'Warga',lc:b.lc,t:n+6e5,v:'',w:n,P:new Set([o.uid]),a:0,U:new Map};this.segarR(n);return}
+  if(b.a==='k'){if(m>=0){this.RK[m]=null;this.segarR(n)}return}
+  if(b.a==='v'){const q=this.RK[r];if(!q||!q.P.has(o.uid))return g('izin');if(typeof b.v!=='string'||b.v&&!/^[\w-]{11}$/.test(b.v)||n-(q.g||0)<800)return;q.g=n;q.v=b.v;q.w=n;this.segarR(n);return}
+  if(b.a==='u'){const q=this.RK[m],t=ID.test(b.ke||'')?this.O.get(b.ke):null;if(!q||!t||t===o||q.P.size>11&&!q.P.has(t.uid)||n-(q.U.get(t.uid)||0)<2e4)return;q.U.set(t.uid,n);q.P.add(t.uid);this.kirimR(t,{u:q.n,r:m});this.segarR(n)}}
  // ---- balapan. Server hanya memegang antrean tiap mode, jam mulai, dan waktu finis. o.bl = nomor balapan yang sedang diikuti
  kabarB(ids,b){const t=JSON.stringify({b});for(const i of ids)try{this.O.get(i)?.s.send(t)}catch{}}
  antreB(m,n){const a=this.AB[m];if(a)this.kabarB(a.P,{a:'a',m,n:a.P.length,s:Math.max(0,a.t-n)})}

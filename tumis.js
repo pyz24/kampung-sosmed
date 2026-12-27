@@ -1,6 +1,6 @@
 // Memasak bertahap: bahan masuk satu per satu ke wajan, penggorengan, panci, atau panggangan, sesuai masakannya
-import {T,tabung,bola} from './alat.js?v=ba44a23f';
-import {benda,bentukBenda,adaBenda,BAHANB} from './boga.js?v=ba44a23f';
+import {T,tabung,bola} from './alat.js?v=d219f540';
+import {benda,bentukBenda,adaBenda,BAHANB} from './boga.js?v=d219f540';
 const PI=Math.PI,hal=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},acak=(i,s)=>{const x=Math.sin(i*127.1+s*311.7)*43758.5453;return x-Math.floor(x)};
 // c cara masak. L tahap: [tulisan, bobot waktu, ...[bahan, jumlah]]. ubah: bahan yang berganti warna saat dituangi kecap
 const TAHAP={

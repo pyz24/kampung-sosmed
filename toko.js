@@ -1,5 +1,5 @@
 // 50 Warung Sosmed: siapa pemiliknya disimpan di server, jadi semua pemain melihat papan nama yang sama.
-import {TOKO,depanToko} from './pesisir.js?v=ba44a23f';
+import {TOKO,depanToko} from './pesisir.js?v=d219f540';
 // nama jenis, barang, harga, tambahan energi, warna papan
 export const JENISTK=[['Kelontong','Roti dan susu',12000,12,'#1450d2'],['Makanan','Nasi bungkus',20000,24,'#d7261e'],['Minuman','Es kopi susu',15000,14,'#7a4a2a'],['Kue','Kue lapis',14000,13,'#c33a7a'],['Buah','Buah potong',13000,13,'#1f7a4a'],['Kerajinan','Gantungan kunci',18000,0,'#7a4fd0']],HARGATK=1500000,BUKATK=[70000,130000];
 const TERSIMPAN='kampungtoko',nama=s=>String(s||'').replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim().slice(0,18);
