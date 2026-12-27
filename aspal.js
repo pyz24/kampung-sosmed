@@ -1,8 +1,8 @@
 // Jalan aspal: permukaan sendiri di atas tanah, jadi butiran, retakan, tambalan, dan bekas ban tetap tajam dari dekat.
 // Garis putih, zebra, dan tepi beton berupa bentuk sungguhan, bukan gambar buram. Semua digambar dua kali jalan saja
-import {T,RINGAN,potong} from './alat.js?v=64429a70';
-import {JALUR,jarakGaris,hijauT,pantai} from './denah.js?v=64429a70';
-import {aspalNyata,catJalan} from './nyata.js?v=64429a70';
+import {T,RINGAN,potong} from './alat.js?v=6b1fd34e';
+import {JALUR,jarakGaris,hijauT,pantai} from './denah.js?v=6b1fd34e';
+import {aspalNyata,catJalan} from './nyata.js?v=6b1fd34e';
 const titik=(P,d=1)=>{const L=[];let s=0;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[c,e]=P[i],l=Math.hypot(c-a,e-b),n=Math.max(1,Math.round(l/d));for(let k=0;k<n;k++)L.push([a+(c-a)*k/n,b+(e-b)*k/n,s+l*k/n]);s+=l}L.push([...P.at(-1),s]);return L};
 export const buatAspal=(IR,ZEBRA)=>{const D0={p:[],j:[],i:[]},DB={p:[],j:[],i:[]},C={p:[],j:[],i:[]},titikD=(o,x,y,z,j)=>{o.p.push(x,y+hijauT(x,z),z);o.j.push(...j);return o.p.length/3-1},segi=(o,a,b,c,d)=>o.i.push(a,b,c,b,d,c),dalam=(x,z)=>x>IR.x0+.5&&x<IR.x1-.5&&z>IR.z0+.5&&z<IR.z1-.5&&pantai(x,z)<-2.5;
  JALUR.forEach((J,n)=>{const D=J.bs?DB:D0;const L=titik(J.p,1.6),h=J.w/2,N=L.length,tutup=Math.hypot(L[0][0]-L[N-1][0],L[0][1]-L[N-1][1])<.1,Y=.010+(J.g?.006:0)+(n===1?.003:0)+n*.0003,lain=(x,z,r)=>JALUR.some((k,m)=>m!==n&&jarakGaris(k.p,x,z)<k.w/2+r);let S=null;

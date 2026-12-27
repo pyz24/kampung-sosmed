@@ -1,6 +1,6 @@
 // Warga figuran di kota dan desa: hanya ada saat pemain dekat, lalu dilepas lagi supaya memori HP longgar.
-import {T,RINGAN,IRIT} from './alat.js?v=64429a70';
-import {Tokoh,AWAL} from './tokoh.js?v=64429a70';
+import {T,RINGAN,IRIT} from './alat.js?v=6b1fd34e';
+import {Tokoh,AWAL} from './tokoh.js?v=6b1fd34e';
 const PALING=RINGAN?[10,8,5][IRIT]:16,MASUK=RINGAN?34:52,KELUAR=RINGAN?46:68;
 // daftar: {n nama, g peran, jk, b gaya baju, p:[x,z,arah,y], rute:[[x,z],..], joget, duduk, pose, kata:[[..],..], ada():boleh tampil}
 const NYANYI=k=>{k('lenganAR',-.7,0,-.12);k('lenganBR',-1.75)};

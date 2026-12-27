@@ -1,6 +1,6 @@
 // Lensa sinematik: lampu berpendar (bloom), pinggir atas dan bawah lembut seperti foto miniatur, dan sudut gambar sedikit gelap.
 // Gambar yang sudah jadi disalin sekali, dikecilkan jadi seperempat untuk dihaluskan, lalu ditimpakan tipis. Jadi murah untuk HP
-import {T} from './alat.js?v=64429a70';
+import {T} from './alat.js?v=6b1fd34e';
 const V='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
 export class Lensa{constructor(R){this.R=R;this.nyala=true;this.siap=0;this.K=new T.OrthographicCamera(-1,1,1,-1,0,1);this.S=new T.Scene;this.q=new T.Mesh(new T.PlaneGeometry(2,2),null);this.q.frustumCulled=false;this.S.add(this.q);const M=(f,u,o={})=>new T.ShaderMaterial({vertexShader:V,fragmentShader:f,uniforms:u,depthTest:false,depthWrite:false,toneMapped:false,fog:false,...o});
   // kecilkan: a menyimpan seberapa terang titik itu, dipakai untuk pendaran
