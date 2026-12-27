@@ -12,7 +12,7 @@ export class Kampung{
  masuk(s,id,uid,n=Date.now()){if(!ID.test(id))return 'sesi';const l=this.O.get(id);if(l&&l.uid!==uid)return 'sesi';if(!l){if(this.O.size>=BANYAK)return 'penuh';let m=0;for(const o of this.O.values())if(o.uid===uid)m++;if(m>=4)return 'perangkat'}
   if(l){this.O.delete(id);try{l.s.close(4001,'ganti')}catch{}}this.O.set(id,{id,uid,kd:false,s,p:null,pt:'',x:0,z:0,h:'',t:0,hv:0,lihat:n,baru:true,tj:n-JAUH*Math.random(),e:[],K:new Map,D:new Map,kb:20,kt:n});return ''}
  keluar(s){for(const[id,o]of this.O)if(o.s===s){this.O.delete(id);this.hilang(id);return}}
- hilang(id){this.keluarB(id);this.tinggalR();for(const o of this.O.values())(o.y??=[]).push(id)}
+ hilang(id){this.keluarB(id);this.tinggalR(id);for(const o of this.O.values())(o.y??=[]).push(id)}
  // d: {p:{p,h,n}, h:data diri, k:[kabar], q:1 = jadi penonton (sedang di ruang teman)}
  pesan(id,d,n=Date.now()){const o=this.O.get(id);if(!o||!d||typeof d!=='object')return;o.lihat=n;
   // ember pesan: rata-rata 6 per detik, boleh menumpuk 20
@@ -44,16 +44,18 @@ export class Kampung{
   if(b.a==='u'){if(!a||a.u!==o.uid)return g('izin');Object.assign(a,{n:N,j:J,p:P});this.ubahT(i,o,'u')}
   if(b.a==='g'){if(!o.kd)return g('izin');this.TK[i]={u:a?.u||'',n:N,j:J,p:P,s:a?.s||0};this.ubahT(i,o,'u')}}
  // ---- 4 room karaoke di memori: {u akun pemilik, n nama, lc nomor LC, t habis, v video YouTube, w mulai lagu, P akun yang boleh masuk}
- barisR(q,n){if(!q||n>q.t)return 0;const S=[];let k='';for(const o of this.O.values())if(o.uid===q.u)k=o.id;else if(q.P.has(o.uid))S.push(o.id);return[q.n,q.lc,Math.round((q.t-n)/1000),q.v,Math.round((n-q.w)/1000),[k,...S]]}
+ barisR(q,n){if(!q||n>q.t)return 0;const S=[];let k='';for(const o of this.O.values())if(o.uid===q.u)k=o.id;else if(q.P.has(o.uid))S.push(o.id);return[q.n,q.lc,Math.round((q.t-n)/1000),q.v,Math.round((n-q.w)/1000),[k,...S],q.j||'']}
  kirimR(o,d){try{o.s.send(JSON.stringify({kr:d}))}catch{}}
  segarR(n){const R=this.RK.map(q=>this.barisR(q,n));for(const o of this.O.values())if(o.kr)this.kirimR(o,{R})}
  // pemilik keluar: room ditahan 90 detik, kembali utuh kalau dia masuk lagi
- tinggalR(n=Date.now()){let u=0;for(const q of this.RK)if(q&&!q.a&&![...this.O.values()].some(o=>o.uid===q.u)){q.a=q.t;q.t=Math.min(q.t,n+9e4);u=1}if(u)this.segarR(n)}
+ tinggalR(id,n=Date.now()){let u=0;for(const q of this.RK)if(q&&q.o===id){q.v=q.o='';u=1}for(const q of this.RK)if(q&&!q.a&&![...this.O.values()].some(o=>o.uid===q.u)){q.a=q.t;q.t=Math.min(q.t,n+9e4);u=1}if(u)this.segarR(n)}
  karaoke(o,b,n){this.RK.forEach((q,i)=>{if(q&&n>q.t)this.RK[i]=null});const g=g=>this.kirimR(o,{g}),m=this.RK.findIndex(q=>q&&q.u===o.uid),r=b.r;
   if(b.a==='l'){o.kr=true;if(m>=0&&this.RK[m].a){this.RK[m].t=this.RK[m].a;this.RK[m].a=0}if(this.RK.some(q=>q&&q.P.has(o.uid)))this.segarR(n);else this.kirimR(o,{R:this.RK.map(q=>this.barisR(q,n))});return}
   if(b.a==='s'){if(![0,1,2,3].includes(r)||!Number.isInteger(b.lc)||b.lc<0||b.lc>9)return;if(m>=0)return g('satu');if(this.RK[r])return g('penuh');if(this.RK.some(q=>q&&q.lc===b.lc))return g('lc');o.kr=true;this.RK[r]={u:o.uid,n:rapiT(b.p,16)||'Warga',lc:b.lc,t:n+6e5,v:'',w:n,P:new Set([o.uid]),a:0,U:new Map};this.segarR(n);return}
   if(b.a==='k'){if(m>=0){this.RK[m]=null;this.segarR(n)}return}
-  if(b.a==='v'){const q=this.RK[r];if(!q||!q.P.has(o.uid))return g('izin');if(typeof b.v!=='string'||b.v&&!/^[\w-]{11}$/.test(b.v)||n-(q.g||0)<800)return;q.g=n;q.v=b.v;q.w=n;this.segarR(n);return}
+  if(b.a==='v'){const q=this.RK[r];if(!q||!q.P.has(o.uid))return g('izin');if(typeof b.v!=='string'||b.v&&!/^[\w-]{11}$/.test(b.v)||n-(q.g||0)<800)return;q.g=n;q.v=b.v;q.w=n;q.o=b.v?o.id:'';q.j=b.v?rapiT(b.n,40):'';this.segarR(n);return}
+  // potongan suara lagu: diteruskan ke anggota yang sedang di room, tidak disimpan
+  if(b.a==='m'){const q=this.RK[r];if(!q||!q.v||q.o!==o.id||typeof b.m!=='string'||b.m.length>24000||!/^[A-Za-z0-9+/=]+$/.test(b.m))return;const t=JSON.stringify({kr:{m:b.m,r}});for(const p of this.O.values())if(p!==o&&p.kr&&q.P.has(p.uid)&&(p.x-o.x)**2+(p.z-o.z)**2<144)try{p.s.send(t)}catch{}return}
   if(b.a==='u'){const q=this.RK[m],t=ID.test(b.ke||'')?this.O.get(b.ke):null;if(!q||!t||t===o||q.P.size>11&&!q.P.has(t.uid)||n-(q.U.get(t.uid)||0)<2e4)return;q.U.set(t.uid,n);q.P.add(t.uid);this.kirimR(t,{u:q.n,r:m});this.segarR(n)}}
  // ---- balapan. Server hanya memegang antrean tiap mode, jam mulai, dan waktu finis. o.bl = nomor balapan yang sedang diikuti
  kabarB(ids,b){const t=JSON.stringify({b});for(const i of ids)try{this.O.get(i)?.s.send(t)}catch{}}

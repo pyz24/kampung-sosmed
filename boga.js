@@ -1,6 +1,6 @@
 // Benda rinci buatan sendiri: makanan, alat masak, dan hiasan alun-alun. Warna, kasar, kilap logam, dan bayangan sela sudah tersimpan di tiap titik
-import {RINGAN,T} from './alat.js?v=c345ff90';
-import {buka} from './tokoh.js?v=c345ff90';
+import {RINGAN,T} from './alat.js?v=a4ca4656';
+import {buka} from './tokoh.js?v=a4ca4656';
 const ISI=new Map,JANJI=new Map,MALAM={value:0};
 const rupa=m=>{m.onBeforeCompile=s=>{s.uniforms.uM=MALAM;s.vertexShader='attribute vec4 sifat;varying vec3 vSf;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvSf=sifat.xyz;');s.fragmentShader='varying vec3 vSf;uniform float uM;\n'+s.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=vColor.rgb*vColor.rgb;').replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(vSf.x,.04,1.);').replace('#include <metalnessmap_fragment>','float metalnessFactor=vSf.y;').replace('#include <emissivemap_fragment>','{float j=vSf.z*255.;if(j>90.)totalEmissiveRadiance+=vColor.rgb*vColor.rgb*(.12+uM*2.6);else if(j>30.)totalEmissiveRadiance+=vColor.rgb*vColor.rgb*1.1;}')};m.customProgramCacheKey=()=>'benda';return m};
 export const BAHANB=rupa(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,envMapIntensity:1.15})),BENING=new T.MeshStandardMaterial({color:'#eaf7ff',roughness:.06,transparent:true,opacity:.30,depthWrite:false,side:T.DoubleSide,envMapIntensity:1.5});

@@ -1,10 +1,10 @@
 // Kota SOSMED di tengah laut: gedung tinggi, jembatan, dan 50 toko Warung Sosmed yang siap dicari pemiliknya.
 // Gedung cuma kotak dan tabung. Jendelanya dihitung di kartu grafis, jadi seluruh kota satu-dua kali gambar saja
-import {rinci} from './detail.js?v=c345ff90';
-import {T,RINGAN,IRIT,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,donat,DEKAT} from './alat.js?v=c345ff90';
-import {KOTA,JB} from './denah.js?v=c345ff90';
-import {nyatakan,U} from './nyata.js?v=c345ff90';
-import {ETALASE,selEtalase,lembarT,buatRuko,buatPerabot,buatHujan,Lalulintas} from './jalankota.js?v=c345ff90';
+import {rinci} from './detail.js?v=a4ca4656';
+import {T,RINGAN,IRIT,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,donat,DEKAT} from './alat.js?v=a4ca4656';
+import {KOTA,JB} from './denah.js?v=a4ca4656';
+import {nyatakan,U} from './nyata.js?v=a4ca4656';
+import {ETALASE,selEtalase,lembarT,buatRuko,buatPerabot,buatHujan,Lalulintas} from './jalankota.js?v=a4ca4656';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(505),KACA='#ffe9ae';
 // ---- 50 toko: [x, z tepi depan, arah hadap]. 24 di jalan utama, 24 di jalan lingkar, 2 di tengah
 const LB=5.7;export const TOKO=[];
