@@ -2,10 +2,10 @@
 // Jalur utamanya server Cloudflare (folder server). Kalau tidak bisa dihubungi, otomatis lewat kampung_dunia di Supabase.
 // Ruang teman (pakai kode) tetap lewat Supabase Realtime karena mic-nya bisa butuh jalur server.
 // Yang dikirim nama karakter, baju, posisi, sapaan, like, dan chat yang sudah disaring.
-import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=26159982';
-import {saring} from './obrolan.js?v=26159982';
-import {AKSI} from './aksi.js?v=26159982';
-import {sahBk,sahVp} from './kunci.js?v=26159982';
+import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=189d7eaf';
+import {saring} from './obrolan.js?v=189d7eaf';
+import {AKSI} from './aksi.js?v=189d7eaf';
+import {sahBk,sahVp} from './kunci.js?v=189d7eaf';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
@@ -55,9 +55,9 @@ export class Jaring{
  get alamat(){return this.k.awan??AWAN}
  cs(o){try{if(this.cw?.readyState===1)this.cw.send(JSON.stringify(o))}catch{}}
  cawan(){if(!this.nyala||this.cw||!this.alamat||!this.k.masuk2?.())return false;let w;try{w=this.cw=new WebSocket(this.alamat)}catch{return false}const mulai=Date.now();
-  w.onopen=async()=>{try{const a=await this.k.token();if(w===this.cw)w.send(JSON.stringify({a,i:this.id}))}catch{w.close()}};
-  w.onmessage=e=>{if(w!==this.cw)return;let d;try{d=JSON.parse(e.data)}catch{return}this.dok=Date.now();if(d.b){this.k.balap?.(d.b);return}
-   if(d.ok){const lama=this.dS;this.cf=true;this.cg=0;if(lama&&!this.kode)this.k.rpc('dunia',{p_id:this.id,p_pergi:true}).catch(()=>{});this.dS=this.dJ=0;clearTimeout(this.dt1);this.dw=0;this.osiap=true;this.k.status('obrol');if(!this.kode){this.dh=true;this.siap=true;this.k.status('nyala')}this.tik();return}
+  w.onopen=async()=>{try{const a=await this.k.token();if(w===this.cw)w.send(JSON.stringify({a,i:this.id,k:this.k.kd?.()?1:undefined}))}catch{w.close()}};
+  w.onmessage=e=>{if(w!==this.cw)return;let d;try{d=JSON.parse(e.data)}catch{return}this.dok=Date.now();if(d.b){this.k.balap?.(d.b);return}if(d.tk){this.k.toko?.(d.tk);return}
+   if(d.ok){const lama=this.dS;this.cf=true;this.cg=0;if(lama&&!this.kode)this.k.rpc('dunia',{p_id:this.id,p_pergi:true}).catch(()=>{});this.dS=this.dJ=0;clearTimeout(this.dt1);this.dw=0;this.osiap=true;this.k.status('obrol');if(!this.kode){this.dh=true;this.siap=true;this.k.status('nyala');this.k.tokoBuka?.()}this.tik();return}
    if(d.a&&!this.kode){const A=new Set(d.w.map(q=>q[0]));for(const i of[...this.warga.keys()])if(!A.has(i))this.hapus(i)}if(d.x&&!this.kode)for(const i of d.x)this.hapus(i);if(d.n)this.jml=d.n;this.olah(d,this.kode)};
   w.onerror=()=>{};w.onclose=()=>{if(w!==this.cw)return;this.cw=null;const tadi=this.cf;this.cf=false;if(!this.nyala)return;this.cg=tadi&&Date.now()-mulai>60000?0:(this.cg||0)+1;clearTimeout(this.cu);this.cu=setTimeout(()=>this.cawan(),this.cg<2?1500:Math.min(300000,30000*this.cg));
    // sambungan putus sebentar: coba lagi dulu, baru pindah ke jalur cadangan

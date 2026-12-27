@@ -1,7 +1,7 @@
 // Hiasan rinci alun-alun, isi kios, dan pos ronda. Letaknya didaftar saat kampung dibangun, bentuknya menyusul dari benda/alun
-import {RINGAN,T} from './alat.js?v=26159982';
-import {muatBenda,bentukBenda,BAHANB,BENING} from './boga.js?v=26159982';
-import {TEMPAT} from './denah.js?v=26159982';
+import {RINGAN,T,sederhana} from './alat.js?v=189d7eaf';
+import {muatBenda,bentukBenda,BAHANB,BENING} from './boga.js?v=189d7eaf';
+import {TEMPAT} from './denah.js?v=189d7eaf';
 const PI=Math.PI,L={},[PX,PZ]=TEMPAT.pos;
 export const hias=(n,x,y,z,ry=0,s=1)=>(L[n]??=[]).push([x,y,z,ry,s]);
 export const JAM=[0,-17.6],KENTONGAN=[PX-2.6,PZ+1.6];
@@ -11,11 +11,13 @@ const BAYANG=new Set(['posronda','bangku','pot','jamtaman','becak','ontel','samp
 export class Hias{
  // k: {jam()}
  constructor(D,k){Object.assign(this,{k,g:new T.Group,pos:new T.Group,B:[],ay:0});this.g.visible=this.pos.visible=false;D.add(this.g,this.pos);muatBenda('alun').then(()=>this.pasang()).catch(()=>{})}
- rakit(n,D){return bentukBenda(n).map(({k,G})=>{const m=new T.InstancedMesh(G,k==='k'?BENING:BAHANB,D.length);m.castShadow=k!=='k'&&BAYANG.has(n);m.receiveShadow=true;if(k==='k')m.renderOrder=3;D.forEach((d,i)=>m.setMatrixAt(i,this.letak(d)));m.computeBoundingSphere();return m})}
+ rakit(n,D,v=0){return bentukBenda(n).map(({k,G})=>{const m=new T.InstancedMesh(v?this.tipis(G,v):G,k==='k'?BENING:BAHANB,D.length);m.castShadow=v<2&&k!=='k'&&BAYANG.has(n);m.receiveShadow=true;if(k==='k')m.renderOrder=3;D.forEach((d,i)=>m.setMatrixAt(i,this.letak(d)));m.computeBoundingSphere();return m})}
+ // tiga tingkat rincian: dekat, sedang, jauh
+ tipis(G,v){const C=G.userData.tp??=[];if((G.index?.count||G.attributes.position.count)<900)return G;return C[v]??=sederhana(G,(RINGAN?[0,.030,.075]:[0,.022,.055])[v])}
  letak([x,y,z,r,s]){return M.compose(V.set(x,y,z),Q.setFromEuler(E.set(0,r,0)),S.setScalar(s))}
  // yang jauh atau di belakang kamera tidak ikut digambar
- pilah(K){FR.setFromProjectionMatrix(M.multiplyMatrices(K.projectionMatrix,K.matrixWorldInverse));const k=K.position;for(const q of this.P){let n=0,kunci='';q.D.forEach((d,i)=>{const j=Math.hypot(k.x-d[0],k.z-d[2]);BL.center.set(d[0],d[1]+q.t,d[2]);BL.radius=q.r;if(j<q.j&&(j<q.r+2||FR.intersectsSphere(BL)))kunci+=i+','});if(kunci===q.k)continue;q.k=kunci;const I=kunci.split(',').slice(0,-1);n=I.length;for(const m of q.m){m.visible=n>0;m.count=n;I.forEach((i,u)=>m.setMatrixAt(u,this.letak(q.D[i])));m.instanceMatrix.needsUpdate=true}}}
- pasang(){this.P=[];for(const n in L)if(bentukBenda(n)){const m=this.rakit(n,L[n]),b=bentukBenda(n)[0].G.boundingSphere,by=BAYANG.has(n);if(n==='posronda'){this.pos.add(...m);continue}this.g.add(...m);for(const q of m)q.frustumCulled=false;this.P.push({m,D:L[n],k:'?',t:b.center.y,r:b.radius+(by?2.5:.6),j:JAUH*({setmeja:.42,semangka:.5,sampah:.6,ontel:.7,becak:.8}[n]||(n.startsWith('meja')||n.startsWith('rak')||n.startsWith('gerobak')||n.startsWith('kembang')||n==='pisang'?.72:n==='jamtaman'?1.4:1))})}
+ pilah(K){FR.setFromProjectionMatrix(M.multiplyMatrices(K.projectionMatrix,K.matrixWorldInverse));const k=K.position;for(const q of this.P){let n=0,kunci='';const b1=(RINGAN?9:15)+q.r*.6,b2=(RINGAN?19:32)+q.r;q.D.forEach((d,i)=>{const j=Math.hypot(k.x-d[0],k.z-d[2]);BL.center.set(d[0],d[1]+q.t,d[2]);BL.radius=q.r;if(j<q.j&&(j<q.r+2||FR.intersectsSphere(BL))){const l=q.v[i]||0;q.v[i]=j<b1-(l>0?.8:0)?0:j<b2-(l>1?1.2:0)?1:2;kunci+=q.v[i]+'_'+i+','}});if(kunci===q.k)continue;q.k=kunci;const A=kunci.split(',').slice(0,-1);for(let v=0;v<3;v++){const I=A.filter(a=>+a[0]===v).map(a=>a.slice(2));n=I.length;for(const m of q.m[v]){m.visible=n>0;m.count=n;I.forEach((i,u)=>m.setMatrixAt(u,this.letak(q.D[i])));m.instanceMatrix.needsUpdate=true}}}}
+ async pasang(){this.P=[];for(const n in L)if(bentukBenda(n)){const m=[0,1,2].map(v=>this.rakit(n,L[n],v)),b=bentukBenda(n)[0].G.boundingSphere,by=BAYANG.has(n);await new Promise(r=>setTimeout(r,0));if(n==='posronda'){this.pr=m;for(const q of m.flat())this.pos.add(q);continue}for(const q of m.flat()){this.g.add(q);q.frustumCulled=false;q.visible=false}this.P.push({m,v:[],D:L[n],k:'?',t:b.center.y,r:b.radius+(by?2.5:.6),j:JAUH*({setmeja:.42,semangka:.5,sampah:.6,ontel:.7,becak:.8}[n]||(n.startsWith('meja')||n.startsWith('rak')||n.startsWith('gerobak')||n.startsWith('kembang')||n==='pisang'?.72:n==='jamtaman'?1.4:1))})}
   // pemukul kentongan
   this.pm=this.rakit('pemukul',[[0,-.20,0,0,1]])[0];const p=this.pp=new T.Group;p.position.set(PX-1.86,2.42,PZ+1.92);p.rotation.set(.12,0,0);p.add(this.pm);this.pos.add(p);
   // jarum jam taman di empat sisi
@@ -25,7 +27,7 @@ export class Hias{
   this.B=Array.from({length:n},(_,i)=>{const a=.5+(i%3)*.12+(i/3|0)*PI/2+Math.sin(i*7)*.1,r=6.1+(i*37%10)*.11;return{x:Math.cos(a)*r,z:Math.sin(a)*r,h:i*2.1,f:i*1.7,t:0,u:-1}});this.jadi=1}
  pukul(){this.ay=1.5}
  gerak(dt,w,p,kam,K){if(!this.jadi)return;const d=Math.hypot(kam.x,kam.z),e=Math.hypot(kam.x-PX,kam.z-PZ);this.g.visible=d<JAUH+22;this.pos.visible=e<JAUH;
-  if(this.pos.visible){this.ay=Math.max(0,this.ay-dt);const t=1.5-this.ay,k=this.ay?Math.max(0,Math.sin(t*PI*4.6)):0;this.pp.position.set(PX-1.86,2.42,PZ+1.92-k*.10);this.pp.rotation.x=.12+k*.42}
+  if(this.pos.visible){const v=e<(RINGAN?11:17)?0:e<(RINGAN?22:36)?1:2;if(v!==this.pv){this.pv=v;this.pr?.forEach((L,i)=>L.forEach(m=>m.visible=i===v))}this.ay=Math.max(0,this.ay-dt);const t=1.5-this.ay,k=this.ay?Math.max(0,Math.sin(t*PI*4.6)):0;this.pp.position.set(PX-1.86,2.42,PZ+1.92-k*.10);this.pp.rotation.x=.12+k*.42}
   if(!this.g.visible)return;
   if((this.pt=(this.pt||0)-1)<0){this.pt=3;this.pilah(K)}
   const j=this.k.jam(),mt=Math.floor(j*60);if(mt!==this.mt){this.mt=mt;for(const[m,k]of this.jr){const a=-(k?mt%60/60:(j%12)/12)*PI*2;for(let i=0;i<4;i++){const r=i*PI/2;m.setMatrixAt(i,M.makeRotationY(r).multiply(new T.Matrix4().makeTranslation(0,3.21,.352+k*.007)).multiply(new T.Matrix4().makeRotationZ(a)).premultiply(new T.Matrix4().makeTranslation(JAM[0],0,JAM[1])))}m.instanceMatrix.needsUpdate=true}}
