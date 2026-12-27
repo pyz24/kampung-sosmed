@@ -1,7 +1,8 @@
 // Alun-alun: lantai batu berpola, air mancur bertingkat dengan ikan koi, pagar batu, pilar gerbang, dan tiang bendera.
-import {IRIT,kecil,lepasKanvas,RINGAN,T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=844a7d9b';
-import {tanahNyata,U} from './nyata.js?v=844a7d9b';
-import {dalam} from './denah.js?v=844a7d9b';
+import {IRIT,kecil,lepasKanvas,RINGAN,T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=b829a26c';
+import {tanahNyata,U} from './nyata.js?v=b829a26c';
+import {hias,JAM} from './hias.js?v=b829a26c';
+import {dalam} from './denah.js?v=b829a26c';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(23),BT='#cfc6b6',BT2='#b7ad9b',BG='#8f8676',EM='#b8893a';
 // lantai belah ketupat. Titik lokal: a ke timur laut, b ke tenggara. Sisi timur laut dan barat laut berpaving untuk kios
 const lantai=()=>{const N=2048,S=43,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),k=N/S,P=v=>N/2+v*k,lk=(r,w)=>{x.fillStyle=w;x.beginPath();x.arc(P(0),P(0),r*k,0,7);x.fill()},jl=(a,b,e,f,w)=>{x.fillStyle=w;x.fillRect(P(a),P(b),(e-a)*k,(f-b)*k)};x.fillStyle='#8a8273';x.fillRect(0,0,N,N);
@@ -46,8 +47,10 @@ export const buatAlun=({t,g,tanam,LAMPU,KURSI,blok,bulat,papan,pohon})=>{const[F
  const IK=[];[['#f2ede2','#d8461c'],['#f2ede2','#d8461c','#1c1c20'],['#e0701c','#f0a030'],['#e8c25a','#f2e2a0'],['#26282e','#d8461c','#f2ede2']].forEach((w,v)=>{const n=v<2?7:5,m=new T.InstancedMesh(koi(w,77+v*31),SISIK,n);m.frustumCulled=false;g.add(m);for(let i=0;i<n;i++)IK.push({m,i,r:1.75+acak()*2.1,a:acak()*7,v:(.16+acak()*.20)*(acak()>.35?1:-1),y:.28+acak()*.20,f:acak()*7,s:.62+acak()*.42})});
  for(let i=0;i<13;i++){const a=acak()*PI*2,r=3.4+acak()*.75,s=.16+acak()*.13;t.isi(tabung(1,1,.012,18),i%2?'#3f7a3a':'#4f8f45',{p:[Math.cos(a)*r,.672,Math.sin(a)*r],s:[s,1,s]});if(i%4===0)for(let k=0;k<8;k++){const b=k/8*PI*2;t.isi(bola(8,6),k%2?'#f3b9cf':'#f7dbe6',{p:[Math.cos(a)*r+Math.cos(b)*.05,.73,Math.sin(a)*r+Math.sin(b)*.05],s:[.05,.035,.03],r:[0,-b,.5]})}}
  // bangku batu dan pot besar mengelilingi plaza
- for(let i=0;i<8;i++){const a=(i+.5)/8*PI*2,x=Math.cos(a)*8.1,z=Math.sin(a)*8.1,ry=-PI/2-a;blok(x,z,2.1,.62,PI/2-a,.50);t.dalam(x,0,z,ry,()=>{t.isi(kotakB(2.1,.12,.60,.03),'#7a5236',{p:[0,.47,0]});for(let k=0;k<4;k++)t.isi(kotakB(2.06,.02,.115,.006),'#8d6242',{p:[0,.535,-.215+k*.143]});for(const s of[-1,1])t.isi(putar([[.0,0],[.25,0],[.25,.06],[.17,.12],[.15,.30],[.24,.41],[.0,.41]],4),BT,{p:[s*.78,0,0],r:[0,PI/4,0]})});KURSI.push([x,z,Math.atan2(-Math.cos(a),-Math.sin(a)),.54])}
- const pot=(x,z,s=1)=>{bulat(x,z,.52*s);t.isi(putar([[.0,0],[.34,0],[.34,.08],[.22,.14],[.17,.26],[.30,.44],[.50,.72],[.56,.86],[.60,.90],[.60,.96],[.50,.96],[.46,.88],[.0,.86]],24),BT,{p:[x,0,z],s});tanam('bunga',x,z,1,.86*s);tanam('bunga',x+.12*s,z-.10*s,.9,.86*s)};for(let i=0;i<8;i++){const a=i/8*PI*2+(i%2?0:.30),r=9.35;if(Math.abs(Math.sin(a*2))<.7&&Math.min(Math.abs(Math.cos(a)),Math.abs(Math.sin(a)))*r<2.8)continue;pot(Math.cos(a)*r,Math.sin(a)*r)}for(const s of[-1,1])for(const q of[-1,1]){pot(s*3.35,q*9.3);pot(s*9.3,q*3.35)}
+ for(let i=0;i<8;i++){const a=(i+.5)/8*PI*2,x=Math.cos(a)*8.1,z=Math.sin(a)*8.1,ry=-PI/2-a;blok(x,z,2.1,.62,PI/2-a,.50);hias('bangku',x,.02,z,ry);KURSI.push([x,z,Math.atan2(-Math.cos(a),-Math.sin(a)),.54])}
+ const pot=(x,z,s=1)=>{bulat(x,z,.52*s);hias('pot',x,.02,z,x*3+z,s);hias(Math.round(x+z*3)%2?'kembang-a':'kembang-b',x,.02,z,x+z*2,s)};for(let i=0;i<8;i++){const a=i/8*PI*2+(i%2?0:.30),r=9.35;if(Math.abs(Math.sin(a*2))<.7&&Math.min(Math.abs(Math.cos(a)),Math.abs(Math.sin(a)))*r<2.8)continue;pot(Math.cos(a)*r,Math.sin(a)*r)}for(const s of[-1,1])for(const q of[-1,1]){pot(s*3.35,q*9.3);pot(s*9.3,q*3.35)}
+ // jam taman di antara deretan kios, becak dan sepeda onthel mangkal, dan tempat sampah pilah
+ hias('jamtaman',JAM[0],.02,JAM[1]);bulat(...JAM,.42);hias('becak',-1.9,.02,-25.4,2.2);blok(-1.9,-25.4,1.3,2.2,2.2,1.1);hias('ontel',1.9,.02,-24.9,-2.0);blok(1.9,-24.9,.5,1.8,-2.0,1);for(const[x,z,r]of[[-3.35,14.2,PI/2],[3.35,14.2,-PI/2],[14.2,-3.6,0],[-14.2,-3.6,0]]){hias('sampah',x,.02,z,r);blok(x,z,1.3,.45,r,.95)}
  // lampu antik tiga bola
  const lampuA=(x,z)=>{bulat(x,z,.24);t.isi(putar([[.0,0],[.26,0],[.26,.10],[.17,.18],[.13,.42],[.075,.52],[.06,2.55],[.085,2.62],[.05,2.70],[.045,3.05],[.0,3.06]],16),'#23282c',{p:[x,0,z]});for(const y of[.9,1.8])t.isi(donat(.068,.014),EM,{p:[x,y,z],r:[PI/2,0,0]});for(let i=0;i<3;i++){const a=i/3*PI*2+.5,X=x+Math.cos(a)*.36,Z=z+Math.sin(a)*.36;t.isi(tabung(.016,.016,.38,8),'#23282c',{p:[x+Math.cos(a)*.18,2.72,z+Math.sin(a)*.18],r:[0,-a,PI/2-.12]});t.isi(tabung(.07,.05,.05,14),'#23282c',{p:[X,2.77,Z]});t.isi(bola(16,12),'#ffe9ae',{p:[X,2.90,Z],s:.125})}t.isi(bola(16,12),'#ffe9ae',{p:[x,3.16,z],s:.14});LAMPU.push([x,3.0,z])};
  for(const s of[-1,1])for(const q of[-1,1]){lampuA(s*3.1,q*11.8);lampuA(s*11.8,q*3.1)}

@@ -1,8 +1,9 @@
 // Penjaga warung dan adegan jajan: pesan, disiapkan, disodorkan, lalu dimakan atau diminum.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,lepasKanvas} from './alat.js?v=844a7d9b';
-import {Tokoh,AWAL} from './tokoh.js?v=844a7d9b';
-import {halangan,tinggi,keDunia} from './desa.js?v=844a7d9b';
-import {diKios,KIOS,KIOSKU} from './denah.js?v=844a7d9b';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,lepasKanvas} from './alat.js?v=b829a26c';
+import {Tokoh,AWAL} from './tokoh.js?v=b829a26c';
+import {halangan,tinggi,keDunia} from './desa.js?v=b829a26c';
+import {diKios,KIOS,KIOSKU} from './denah.js?v=b829a26c';
+import {muatBenda,benda,adaBenda} from './boga.js?v=b829a26c';
 const PI=Math.PI,LK=(id,x,z)=>keDunia(id,x,z),KK=(id,x,z)=>diKios(KIOSKU[id],x,z),RK=id=>KIOS[KIOSKU[id]][2];
 // x, z, arah hadap, sisi kamera, karakter, dandanan, jarak pembeli, tinggi pijakan. Semua penjual berdiri di belakang mejanya
 export const PENJUAL={
@@ -72,6 +73,9 @@ export const BENDA={
  'Mendoan':piring(t=>{for(let i=0;i<4;i++)t.isi(kotakB(.095,.009,.075,.003),i%2?'#e3b050':'#d29a3c',{p:[(i%2-.5)*.03,.008+i*.01,(i>1?.5:-.5)*.02],r:[.04*i,.35*i,.03]});cincin(6,.05,(x,z,i)=>t.isi(kapsul(.0025,.008),'#3f8f3a',{p:[x,.047,z],r:[1.5,i,0]}))},t=>{t.isi(kotakB(.045,.008,.04,.003),'#e3b050',{p:[0,0,.03]})},{garis:'#3f8f3a'}),
  'Gorengan':piring(goreng('#d9942f','#eab959',7),potong('#d9942f'),{warna:'#ffd028',garis:'#d7261e'}),
  'Nasi kucing':piring(t=>{nasi(t,0,0,.95);t.isi(bola(12,8),'#c0392b',{p:[.03,.04,.015],s:[.022,.01,.018]});t.isi(kapsul(.008,.03),'#a0642f',{p:[-.02,.045,.01],r:[PI/2,0,.6]})},sendok('#fffdf4'),{daun:1,sendok:1})};
+// makanan rinci: isi piring diganti model buatan Bob kalau sudah selesai diunduh. Kalau gagal, bentuk lama tetap dipakai
+let bogaBeres=false;export const siapBoga=()=>bogaBeres,muatBoga=()=>Promise.allSettled([muatBenda('boga'),muatBenda('alat')]).then(()=>{FOTO.clear();bogaBeres=true});
+for(const n in BENDA){const lama=BENDA[n];BENDA[n]=()=>{const b=lama();if(b.cara==='suap'&&adaBenda(n)){for(const m of[...b.isi.children]){b.isi.remove(m);m.geometry.dispose()}b.isi.add(benda(n))}return b}}
 export const minuman=n=>KOPI.includes(n)||NONKOPI.includes(n);
 const MANGKUK=['Bakso','Sop ayam','Mi rebus','Sauto Tegal','Es krim','Es campur'];
 // sajian untuk ditaruh di meja atau etalase
@@ -79,7 +83,7 @@ export const sajian=(n,s=1.3)=>{const b=(BENDA[n]||BENDA['Tahu aci'])();b.g.scal
 // foto menu: tiap sajian difoto sekali memakai penggambar yang sama
 const FOTO=new Map,SG=160;let RT,PS,PK;
 export const fotoMenu=(R,n)=>{if(FOTO.has(n))return FOTO.get(n);if(!RT){RT=new T.WebGLRenderTarget(SG,SG,{samples:4});PS=new T.Scene;PS.add(new T.HemisphereLight('#ffffff','#e9d9c0',2.1));const l=new T.DirectionalLight('#fff4e0',2.6);l.position.set(1,2.2,1.4);PS.add(l);PK=new T.PerspectiveCamera(26,1,.05,5)}
- const g=sajian(n,1),b=new T.Box3().setFromObject(g),c=b.getCenter(new T.Vector3),u=b.getSize(new T.Vector3),mn=minuman(n),gl=mn&&u.y>.15,r=Math.max(u.x*.56,u.z*.5,u.y*(gl?.42:.62))*.92;if(gl)c.y-=u.y*.1;const kc=KACA.opacity;KACA.opacity=.12;PS.add(g);PK.position.set(c.x+r*.9,c.y+r*(gl?1.7:2.7),c.z+r*(gl?4.2:3.7));PK.lookAt(c);const lama=R.getRenderTarget(),a=R.getClearAlpha(),w=R.getClearColor(new T.Color),sh=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;R.setClearColor(0,0);R.setRenderTarget(RT);R.clear();R.render(PS,PK);const px=new Uint8Array(SG*SG*4);R.readRenderTargetPixels(RT,0,0,SG,SG,px);R.setRenderTarget(lama);KACA.opacity=kc;R.setClearColor(w,a);R.shadowMap.autoUpdate=sh;PS.remove(g);g.traverse(m=>{if(m.isMesh&&m.geometry.attributes.color)m.geometry.dispose()});
+ const g=sajian(n,1),b=new T.Box3().setFromObject(g),c=b.getCenter(new T.Vector3),u=b.getSize(new T.Vector3),mn=minuman(n),gl=mn&&u.y>.15,r=Math.max(u.x*.56,u.z*.5,u.y*(gl?.42:.62))*.92;if(gl)c.y-=u.y*.1;const kc=KACA.opacity;KACA.opacity=.12;PS.add(g);PK.position.set(c.x+r*.9,c.y+r*(gl?1.7:2.7),c.z+r*(gl?4.2:3.7));PK.lookAt(c);const lama=R.getRenderTarget(),a=R.getClearAlpha(),w=R.getClearColor(new T.Color),sh=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;R.setClearColor(0,0);R.setRenderTarget(RT);R.clear();R.render(PS,PK);const px=new Uint8Array(SG*SG*4);R.readRenderTargetPixels(RT,0,0,SG,SG,px);R.setRenderTarget(lama);KACA.opacity=kc;R.setClearColor(w,a);R.shadowMap.autoUpdate=sh;PS.remove(g);g.traverse(m=>{if(m.isMesh&&m.geometry.attributes.color&&!m.geometry.userData.tetap)m.geometry.dispose()});
  const k=document.createElement('canvas');k.width=k.height=SG;const x=k.getContext('2d'),d=x.createImageData(SG,SG);for(let y=0;y<SG;y++)for(let i=0;i<SG;i++){const p=((SG-1-y)*SG+i)*4,q=(y*SG+i)*4,al=px[p+3];for(let j=0;j<3;j++){const v=al?Math.min(1,px[p+j]/al):0;d.data[q+j]=255*(v<=.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055)}d.data[q+3]=al}x.putImageData(d,0,0);const h={k,u:k.toDataURL('image/png')};FOTO.set(n,h);return h};
 // ---- urutan waktu dalam detik
 const A=new T.Vector3;export const pasanganTangan=(o,s,v)=>{o.b['lenganB'+s].getWorldPosition(A);o.b['tangan'+s].getWorldPosition(v);return v.add(A.subVectors(v,A).normalize().multiplyScalar(.085))};
@@ -104,6 +108,6 @@ export class Jajan{
  bilang(j,t){this.kata(t);this.u=t?{j,t:9}:null}
  kata(t){const e=this.l.firstChild;e.textContent=t;e.hidden=!t}
  // dipanggil setelah semua tokoh bergerak
- gerak(dt,wkt,p,kam){for(const j in PENJUAL){const[x,z,r]=PENJUAL[j],d=Math.hypot(p.x-x,p.z-z);if(d>30){if(this.P[j])this.P[j].root.visible=false;if(this.X[j])this.X[j].visible=false;continue}if(!this.X[j]&&!this.baru&&PAPAN[j]){this.baru=1;setTimeout(()=>{this.pajang(j);this.baru=0},60)}else if(this.X[j])this.X[j].visible=true;const o=this.penjual(j);o.root.visible=true;o.jarak(Math.hypot(kam.x-x,kam.z-z));let ar=r;if(o.masak!==undefined)ar=o.masak;else if(o.aksi)ar=o.root.rotation.y;else if(d<4)ar=r+Math.max(-1.1,Math.min(1.1,Math.atan2(Math.sin(Math.atan2(p.x-x,p.z-z)-r),Math.cos(Math.atan2(p.x-x,p.z-z)-r))));o.root.rotation.y+=(ar-o.root.rotation.y)*Math.min(1,dt*5);o.gerak(dt,0,wkt+x)}
+ gerak(dt,wkt,p,kam){for(const j in PENJUAL){const[x,z,r]=PENJUAL[j],d=Math.hypot(p.x-x,p.z-z);if(d>30){if(this.P[j])this.P[j].root.visible=false;if(this.X[j])this.X[j].visible=false;continue}if(!this.X[j]&&!this.baru&&PAPAN[j]&&bogaBeres){this.baru=1;setTimeout(()=>{this.pajang(j);this.baru=0},60)}else if(this.X[j])this.X[j].visible=true;const o=this.penjual(j);o.root.visible=true;o.jarak(Math.hypot(kam.x-x,kam.z-z));let ar=r;if(o.masak!==undefined)ar=o.masak;else if(o.aksi)ar=o.root.rotation.y;else if(d<4)ar=r+Math.max(-1.1,Math.min(1.1,Math.atan2(Math.sin(Math.atan2(p.x-x,p.z-z)-r),Math.cos(Math.atan2(p.x-x,p.z-z)-r))));o.root.rotation.y+=(ar-o.root.rotation.y)*Math.min(1,dt*5);o.gerak(dt,0,wkt+x)}
   if(this.u&&(this.u.t-=dt)>0)this.taruh(this.l,this.P[this.u.j].root.position,2.02);else if(this.u||!this.l.firstChild.textContent){this.u=null;this.l.style.display='none'}}
 }

@@ -1,6 +1,6 @@
 // Kendaraan nyata dari model 3D .glb berlisensi terbuka (lihat kendaraan/LISENSI.txt), diringkas jadi tiga tingkat rincian: dekat, sedang, jauh
-import {T,RINGAN,Tumpuk,tabung,kotakB} from './alat.js?v=844a7d9b';
-import {buka} from './tokoh.js?v=844a7d9b';
+import {T,RINGAN,Tumpuk,tabung,kotakB} from './alat.js?v=b829a26c';
+import {buka} from './tokoh.js?v=b829a26c';
 const PI=Math.PI,SIAP=new Map;
 export const muatK=n=>{if(!SIAP.has(n)){const j=buka('../kendaraan/'+n).then(({h,b,o})=>({pusat:h.pusat,t:h.t.map(H=>Object.fromEntries(Object.entries(H).map(([bn,L])=>[bn,L.map(d=>{const G=new T.BufferGeometry,a=(C,x,c)=>new C(b,o+x,c),A=(n,v,c,z)=>G.setAttribute(n,new T.BufferAttribute(v,c,z));A('position',Float32Array.from(a(Int16Array,d.p,d.n*3),v=>v/8000),3);A('normal',a(Int8Array,d.r,d.n*4),4,true);if(d.c){A('color',a(Uint8Array,d.c,d.n*4),4,true);A('sifat',a(Uint8Array,d.s,d.n*4),4,true)}G.setIndex(new T.BufferAttribute(a(Uint16Array,d.i,d.m),1));G.computeBoundingSphere();G.userData.tetap=1;return{k:d.k,G}})])))}));const J=n==='matik'?j.then(modif):j;J.catch(()=>SIAP.delete(n));SIAP.set(n,J)}return SIAP.get(n)};
 // ---- skutik ceper: bodi turun, roda, garpu bawah, dan lengan belakang tetap di porosnya, jadi peredam kejut depan dan belakang memendek.

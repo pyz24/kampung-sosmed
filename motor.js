@@ -1,7 +1,7 @@
 // Motor: matik, bebek, naked, sport, dan klasik. Semua model dan mereknya rekaan sendiri. Menghadap +z
-import {tetap,T,Tumpuk,tabung,donat,kotakB,putar,bola,kapsul} from './alat.js?v=844a7d9b';
-import {BARUM,rangkaMotor} from './kendaraan.js?v=844a7d9b';
-import {LAMPUM,plat} from './mobil.js?v=844a7d9b';
+import {tetap,T,Tumpuk,tabung,donat,kotakB,putar,bola,kapsul} from './alat.js?v=b829a26c';
+import {BARUM,rangkaMotor} from './kendaraan.js?v=b829a26c';
+import {LAMPUM,plat} from './mobil.js?v=b829a26c';
 const PI=Math.PI;
 export const MOTOR=[
  {n:'Kliwir Matic 125',s:'Matic',h:300000,v:14,r:.245,w:1.26},
