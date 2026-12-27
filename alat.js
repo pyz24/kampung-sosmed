@@ -3,6 +3,11 @@ import * as T from './three.module.min.js';
 // mode ringan: otomatis di HP dan tablet, kecuali pemain memilih Bagus
 let gf='auto';try{gf=localStorage.getItem('kampunggrafis2')||'auto'}catch{}
 export const HP=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),RINGAN=gf==='hemat'||gf!=='bagus'&&HP;
+// hemat memori kartu gambar. 0: komputer dan iPhone, 1: Android, 2: HP yang memorinya kecil atau grafisnya pernah dimatikan browser
+let hm=0;try{hm=+localStorage.getItem('kampungmem')||0;/* catatan dari versi lama: grafisnya pernah mati di HP ini */if(!hm&&/gambar hilang/.test(localStorage.getItem('kampunggalat')||''))localStorage.setItem('kampungmem',hm=2)}catch{}
+export const IRIT=Math.min(2,Math.max(hm,!RINGAN?0:!/Android/i.test(navigator.userAgent)?0:(navigator.deviceMemory||4)<=4?2:1));
+// perkecil kanvas di tempat kalau sisi terpanjangnya lebih dari m piksel
+export const kecil=(c,m)=>{const W=c.width,H=c.height,s=m/Math.max(W,H);if(s>=1)return c;const w=Math.round(W*s),h=Math.round(H*s),q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,w,h);c.width=w;c.height=h;c.getContext('2d').drawImage(q,0,0);q.width=q.height=1;return c};
 // di mode ringan semua bahan memakai rumus cahaya sederhana: tanpa pantulan gambar langit, tanpa tonjolan halus
 if(RINGAN){const C=T.ShaderChunk,A=C.lights_physical_pars_fragment,s=A.slice(0,A.indexOf('};')+2);
  C.lights_physical_pars_fragment=s+`

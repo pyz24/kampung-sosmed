@@ -1,8 +1,8 @@
 // Karakter realistis. Bentuk tubuh, baju, dan rambut dari MakeHuman (CC0), diolah ulang; kain, sablon, sarung, hoodie, hijab, dan peci dibuat sendiri.
-import{SENDI,DUDUK}from'./pose.js?v=814ec3bb';
-import {T,RINGAN,lepasKanvas} from './alat.js?v=814ec3bb';
-import {Ponsel} from './ponsel.js?v=814ec3bb';
-import {poseAksi} from './aksi.js?v=814ec3bb';
+import{SENDI,DUDUK}from'./pose.js?v=ecdbfbc6';
+import {IRIT,kecil,T,RINGAN,lepasKanvas} from './alat.js?v=ecdbfbc6';
+import {Ponsel} from './ponsel.js?v=ecdbfbc6';
+import {poseAksi} from './aksi.js?v=ecdbfbc6';
 const PI=Math.PI,JALUR=new URL('./orang/',import.meta.url).href,VQ='?a=69762464';
 // data padat (.kps): gzip, selisih antar titik, dipisah per bita. HP lama yang belum bisa membukanya memakai .bin
 export const buka=async(n,lapor,kira=7e5)=>{const padat=typeof DecompressionStream!=='undefined',r=await fetch(JALUR+n+(padat?'.kps':'.bin')+VQ);if(!r.ok)throw new Error(n);let b;if(lapor&&r.body?.getReader){const g=r.body.getReader(),q=[];let k=0;for(;;){const{done,value}=await g.read();if(done)break;q.push(value);k+=value.length;lapor(Math.min(1,k/(padat?kira:kira*2.2)))}b=await new Blob(q).arrayBuffer()}else b=await r.arrayBuffer();
@@ -46,7 +46,7 @@ const tipis=(G,sel,kunci)=>{const A=G.attributes,p=A.position.array,u=A.uv.array
 const versi=(G,t,n)=>{if(!t||G.index.count<900||/rok|sarung|jarit|kain|alis|bulu|^mata/.test(n)||G.attributes.position.count>65535)return G;let L=TP.get(G);if(!L)TP.set(G,L=[]);if(L[t])return L[t];const k=performance.now();if(k-jatahT<30)return null;jatahT=k;return L[t]=tipis(G,SEL[t]*(/muka/.test(n)?.42:/rambut/.test(n)?1.25:1),/^kulit/.test(n))};
 // ---- warna kain: baris 1 bayangan kain, baris 2 sablon atau garis, baris 3 bagian yang tetap putih
 const GB=new Map,gambar=n=>{if(!GB.has(n))GB.set(n,new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>{GB.delete(n);no(new Error(n))};i.src=JALUR+n+'.webp'+VQ}));return GB.get(n)};
-const siapT=(c,srgb=true)=>{const t=c instanceof Image?new T.Texture(c):new T.CanvasTexture(c);if(srgb)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;t.needsUpdate=true;return t.isCanvasTexture?lepasKanvas(t):t};
+const siapT=(c,srgb=true)=>{if(IRIT>1){if(c instanceof Image&&c.width>512){const q=document.createElement('canvas');q.width=c.width;q.height=c.height;q.getContext('2d').drawImage(c,0,0);c=q}if(!(c instanceof Image))kecil(c,512)}const t=c instanceof Image?new T.Texture(c):new T.CanvasTexture(c);if(srgb)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;t.needsUpdate=true;return t.isCanvasTexture?lepasKanvas(t):t};
 export const segarkanKain=()=>TC.clear();
 const hx=w=>[1,3,5].map(i=>parseInt(w.slice(i,i+2),16)),TC=new Map,ingat=(k,f)=>{if(TC.has(k)){const v=TC.get(k);TC.delete(k);TC.set(k,v);return v}const v=f();v.catch(()=>TC.delete(k));TC.set(k,v);return v};
 const kain=(n,w,ko,kc)=>ingat(['k',n,w,ko,kc?1:0].join(),async()=>{const i=await gambar(n),W=kc?i.width/2:i.width,h=(kc?i.height/2:i.height)/3,c=document.createElement('canvas');c.width=W;c.height=h*3;const x=c.getContext('2d',{willReadFrequently:true});for(let j=0;j<3;j++)x.drawImage(i,0,j*i.height/3,i.width,i.height/3,0,j*h,W,h);const s=x.getImageData(0,0,W,h*3).data,o=x.createImageData(W,h),d=o.data,[r,g,b]=hx(w),t=r*.3+g*.59+b*.11,[R,G,B2]=ko?hx(ko):t>140?[28,30,38]:[244,242,236],N=W*h,LR=new Uint8ClampedArray(256),LG=new Uint8ClampedArray(256),LB=new Uint8ClampedArray(256),s32=new Uint32Array(s.buffer),d32=new Uint32Array(d.buffer);for(let i=0;i<256;i++){LR[i]=i/242*r;LG[i]=i/242*g;LB[i]=i/242*b}for(let k=0;k<N;k++){if(!((s32[k+N]|s32[k+2*N])&255)){const D=s[k*4];d32[k]=4278190080|LB[D]<<16|LG[D]<<8|LR[D];continue}const D=s[k*4]/242,C=s[(k+N)*4]/255,Z=s[(k+2*N)*4]/255,a=(1-C)*(1-Z),e=C*(1-Z);d[k*4]=D*(r*a+R*e+242*Z);d[k*4+1]=D*(g*a+G*e+242*Z);d[k*4+2]=D*(b*a+B2*e+242*Z);d[k*4+3]=255}c.height=h;c.getContext('2d').putImageData(o,0,0);return siapT(c)});
