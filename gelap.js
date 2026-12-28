@@ -1,10 +1,10 @@
 // Desa Gelap di selatan kebun sawit: rumah kumuh, bandar, pejabat curang, dan diskotik karaoke. Semuanya cerita dengan tokoh karangan.
 // Paket selalu tertutup dan tidak bisa dibeli atau dipakai. Tugas pemain: kumpulkan bukti dan lapor ke pos ronda.
-import {rinci} from './detail.js?v=1f4d7c28';
-import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,DEKAT} from './alat.js?v=1f4d7c28';
-import {U} from './nyata.js?v=1f4d7c28';
-import {bahanRuko,papanNeon,sorotLampu,kabel} from './jalankota.js?v=1f4d7c28';
-import {bangunLantai2,LT2,TANGGA,nomorRoom,tengahRoom} from './karaoke.js?v=1f4d7c28';
+import {rinci} from './detail.js?v=ce12da5c';
+import {T,RINGAN,Tumpuk,TANAHLIAT,kotak,kotakB,tabung,bola,DEKAT} from './alat.js?v=ce12da5c';
+import {U} from './nyata.js?v=ce12da5c';
+import {bahanRuko,papanNeon,sorotLampu,kabel} from './jalankota.js?v=ce12da5c';
+import {bangunLantai2,LT2,TANGGA,nomorRoom,tengahRoom} from './karaoke.js?v=ce12da5c';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(913),GLOW='#ffe9ae';
 export const KLUB={x:-186,z:-98,w:10,d:6.5,y0:.12,t:4.3};
 export const diKlub=p=>Math.abs(p.x-KLUB.x)<KLUB.w-.1&&p.z>KLUB.z-KLUB.d&&p.z<KLUB.z+KLUB.d+.1;

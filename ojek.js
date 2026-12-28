@@ -1,8 +1,8 @@
 // GoSOSMED: antar penumpang. FoodSOSMED: antar makanan. Tiga orderan sekali narik, dibayar tiap orderan sampai.
-import {T,Tumpuk,TANAHLIAT,tabung,kotakB} from './alat.js?v=1f4d7c28';
-import {Tokoh} from './tokoh.js?v=1f4d7c28';
-import {papan,tabrak,bukitT,halangan,KURSI} from './desa.js?v=1f4d7c28';
-import {level} from './misi.js?v=1f4d7c28';import {JALUR,titikJalan,jarakGaris} from './denah.js?v=1f4d7c28';
+import {T,Tumpuk,TANAHLIAT,tabung,kotakB} from './alat.js?v=ce12da5c';
+import {Tokoh} from './tokoh.js?v=ce12da5c';
+import {papan,tabrak,bukitT,halangan,KURSI} from './desa.js?v=ce12da5c';
+import {level} from './misi.js?v=ce12da5c';import {JALUR,titikJalan,jarakGaris} from './denah.js?v=ce12da5c';
 export const tarifJarak=m=>Math.round((17000+m*170)/1000)*1000;
 const PI=Math.PI,pilih=L=>L[Math.random()*L.length|0],putar=(o,a,k)=>{const e=Math.atan2(Math.sin(a-o.rotation.y),Math.cos(a-o.rotation.y));o.rotation.y+=e*Math.min(1,k)};
 export const PANGKAL=[23.9,20.9],ARAH=-PI*.75,diPangkal=(x,z)=>{const c=Math.cos(ARAH),s=Math.sin(ARAH);return[PANGKAL[0]+x*c+z*s,PANGKAL[1]-x*s+z*c]};

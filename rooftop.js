@@ -1,11 +1,10 @@
 // Bagian hidup Ruko Menara SOSMED: lift, belanja, bar, band, pengunjung, dan lagu rooftop
-import {RINGAN,IRIT} from './alat.js?v=1f4d7c28';
-import {Figuran} from './figuran.js?v=1f4d7c28';
-import {buatMobil} from './mobil.js?v=1f4d7c28';
-import {BARANG,GOL} from './ruko.js?v=1f4d7c28';
-import {LAGU,alamat} from './lagubebas.js?v=1f4d7c28';
-import {LaguHP} from './karaoke.js?v=1f4d7c28';
-import {X,Z,D,F,ZL,R1,R2,K1,K2,MEJA,PG0,dalamMenara} from './menara.js?v=1f4d7c28';
+import {RINGAN,IRIT} from './alat.js?v=ce12da5c';
+import {Figuran} from './figuran.js?v=ce12da5c';
+import {buatMobil} from './mobil.js?v=ce12da5c';
+import {LAGU,alamat} from './lagubebas.js?v=ce12da5c';
+import {LaguHP} from './karaoke.js?v=ce12da5c';
+import {X,Z,D,F,ZL,MEJA,PG0,dalamMenara} from './menara.js?v=ce12da5c';
 const PI=Math.PI;
 // ---- lagu band buatan game: petikan gitar, bas, dan drum, dihitung sekali di HP
 const senar=(sr,f,d,g)=>{const n=sr*d|0,o=new Float32Array(n),N=Math.round(sr/f),b=new Float32Array(N);let l=0;for(let i=0;i<N;i++){l=l*.45+(Math.random()*2-1)*.55;b[i]=l}for(let i=0,j=0;i<n;i++){const k=(j+1)%N,v=b[j];o[i]=v*g;b[j]=(v+b[k])*.4985;j=k}return o};
@@ -26,7 +25,7 @@ export class Menara{
    O('Mas Petik','Gitaris','cowo',{rambut:'ikal',baju:'kaos',wBaju:'#ffffff'},-2.2,-D+3.75,.12,y,{pose:gt}),O('Mbak Dentum','Basis','cewe',{rambut:'bob',wRambut:'#b23a48',baju:'kaos',wBaju:'#22252e'},2.2,-D+3.55,-.12,y,{pose:gt}),O('Kang Gebuk','Drummer','cowo',{rambut:'cepak',baju:'kaos',wBaju:'#d7261e'},.2,-D+1.03,0,y,{duduk:1,pose:dr}),
    O('Mbak Racik','Barista','cewe',{rambut:'cepol',baju:'kemeja',wBaju:'#f4f2ea'},5.5,ZL-Z-3.4,-PI/2,h),
    ...[['Rio','cowo',0,0,'#1450d2','crop'],['Nadin','cewe',0,1,'#ff8fb0','gelombang'],['Dito','cowo',2,2,'#2f9a5a','low_taper'],['Sasa','cewe',2,3,'#ffd028','kuncir'],['Bagas','cowo',7,1,'#f4f2ea','ikal'],['Laras','cewe',7,2,'#6a35c8','lurus'],['Yoga','cowo',5,0,'#e8862a','crop']].map(([n,jk,m,i,w,r])=>{const a=PI/4+i*PI/2,[x,z]=MEJA[m];return O(n,'Pengunjung',jk,{rambut:r,baju:'kaos',wBaju:w},x+Math.sin(a)*.82,z+Math.cos(a)*.82,a+PI,h+.02,{duduk:1,sunyi:1})}),
-   O('Mbak Kasirah','Kasir','cewe',{rambut:'hijab_segiempat',wHijab:'#ffd028',baju:'kemeja',wBaju:'#1450d2'},-1.35,0,-PI/2,F[0],{kata:kt('Selamat datang di Ruko Menara SOSMED!','Rooftop-nya lewat mana, Mbak?','Naik lift di ujung kanan, Kak. Ada live musik di atas.')}),O('Mas Ramah','Pramuniaga','cowo',{rambut:'klimis',baju:'kemeja',wBaju:'#1450d2'},-4.6,2.5,PI/2,F[1])]);
+   O('Mbak Kasirah','Kasir','cewe',{rambut:'hijab_segiempat',wHijab:'#ffd028',baju:'kemeja',wBaju:'#1450d2'},-1.2,0,-PI/2,F[0],{kata:kt('Selamat datang! Ambil barangnya dari rak, bayarnya di sini.','Rooftop-nya lewat mana, Mbak?','Naik lift di ujung kanan, Kak. Ada live musik di atas.')}),O('Mas Ramah','Pramuniaga','cowo',{rambut:'klimis',baju:'kemeja',wBaju:'#1450d2'},-4.6,2.5,PI/2,F[1])]);
   this.x=0}
  get atap(){const p=this.k.posisi();return p.y>F[2]-1&&dalamMenara(p)}
  // lagu berikutnya: Serana dulu, lalu Wali, lalu yang lain, berputar terus
@@ -34,18 +33,16 @@ export class Menara{
  lift(i){const k=this.k,p=k.posisi();if(k.uji!==2)k.bunyi('ting');/* lagu dinyalakan langsung dari ketukan ini karena HP melarang suara tanpa sentuhan */if(i===2&&!this.mp.on){this.rusak=0;this.putar()}k.gelapkan(i===2?'Naik ke rooftop':`Ke lantai ${i+1}`,()=>{p.set(X,F[i],ZL-2.5);k.hadapkan(PI);if(i===2&&!this.mp.milik.length&&!this.kasihTahu){this.kasihTahu=1;k.kabar('Mau ganti lagu? Ketuk "Lagu rooftop".',4600)}})}
  async panelLagu(hps=0){const k=this.k,mp=this.mp;await mp.muat();const L=hps?mp.milik:[...mp.milik.sort((a,b)=>URUT(a)-URUT(b)),...BEBAS,...mp.L.filter(q=>q.bw)];k.panel(`<h2>${hps?'Hapus lagu':'Lagu rooftop'}</h2>${L.length||!hps?`<div class="sg" style="grid-template-columns:1fr;max-height:min(38vh,320px);overflow-y:auto;margin-top:12px">${L.map(q=>`<button data-mn="${hps?'x':'m'}${q.id}" aria-pressed="${this.mp.on?.id===q.id}">${hps?'Hapus: ':''}${k.esc(q.n)}</button>`).join('')}</div>`:'<p>Lagunya sedang disiapkan. Buka lagi sebentar lagi.</p>'}<div class="bw">${hps?'<button class="b" data-mn="lagu">Selesai</button>':`<label class="b" style="cursor:pointer">Tambah MP3<input id="mnf" type="file" accept="audio/*,.mp3,.m4a" multiple style="position:absolute;width:1px;height:1px;opacity:0"></label>${this.mp.on?'<button class="b w" data-mn="stop">Kembali ke band</button>':''}${mp.milik.length?'<button class="b w" data-mn="kelola">Hapus lagu</button>':''}`}</div>${hps?'':'<p>Mau Serana, Wali, atau lagu lain? Tambahkan MP3-nya dari HP sekali saja. Lagumu diputar lebih dulu, otomatis tiap kamu naik ke rooftop. Lagu band di daftar ini berlisensi Creative Commons, <a href="./musik/" target="_blank" rel="noopener">lihat artis dan lisensinya</a>.</p>'}<button class="b w" data-a="tutup" style="width:100%;margin-top:8px">Tutup</button>`);
   const f=document.getElementById('mnf');if(f)f.onchange=async()=>{const n=await mp.tambah([...f.files]);if(!n){k.kabar('Pilih berkas lagu, paling besar 30 MB.',3000);return}k.kabar(mp.penuh?'Lagunya menyala, tapi memori HP penuh jadi tidak tersimpan.':'Lagu tersimpan dan langsung diputar.',3200);this.rusak=0;n>1?(this.akhir=0,this.putar()):this.putar(mp.L.at(-1).id);if(f.isConnected)this.panelLagu()}}
- belanja(j){const k=this.k,[n,L]=GOL[j];k.panel(`<h2>${n}</h2><p>Uangmu ${k.rp(k.S.uang)}.</p><div class="sg">${L.map(b=>`<button data-mn="b${b}"${k.S.uang<BARANG[b][1]?' disabled':''}>${BARANG[b][0]}<small style="display:block;font-weight:400">${k.rp(BARANG[b][1])}</small></button>`).join('')}</div><div class="bw"><button class="b w" data-a="tutup">Selesai belanja</button></div>`);this.j=j}
  bar(){const k=this.k;k.panel(`<h2>Bar rooftop</h2><p>Pesan sambil dengar live musik. Uangmu ${k.rp(k.S.uang)}.</p><div class="sg" style="grid-template-columns:1fr">${MENUB.map(([n,h,e],i)=>`<button data-mn="p${i}"${k.S.uang<h?' disabled':''}>${n}, ${k.rp(h)}<small style="display:block;font-weight:400">Energi ${e}</small></button>`).join('')}</div><div class="bw"><button class="b w" data-a="tutup">Nanti dulu</button></div>`)}
  klik(b){const v=b.dataset.mn;if(v===undefined)return false;const k=this.k,S=k.S,a=v[0],s=v.slice(1);
   if(v==='lagu')this.panelLagu();else if(v==='kelola')this.panelLagu(1);else if(v==='stop'){this.mp.henti();this.senyap=0;k.tutup()}else if(a==='m'){this.rusak=0;this.putar(s);k.tutup()}else if(a==='x'){this.mp.hapus(s);this.panelLagu(this.mp.milik.length?1:0)}
-  else if(a==='b'){const q=BARANG[+s],h=q?.[1];if(!q||S.uang<h)return true;k.uang(-h);k.bunyi('uang');if(q[6]){if(S.bekal.length<20){S.bekal.push([q[0],q[2]]);k.kabar(`${q[0]} masuk ke bekal.`,2200)}else{S.kenyang=Math.min(100,S.kenyang+q[2]);k.kabar(`${q[0]} dimakan, energi bertambah ${q[2]}.`,2200)}}else{k.hati(1);k.kabar(`${q[0]} dibeli. Dapat 1 hati.`,2200)}k.simpan();this.belanja(this.j)}
   else if(a==='p'){const q=MENUB[+s];if(!q||S.uang<q[1])return true;k.uang(-q[1]);k.bunyi('teguk');S.kenyang=Math.min(100,S.kenyang+q[2]);k.simpan();k.tutup();k.kabar(`${q[0]} habis. Energi bertambah ${q[2]}.`,2600)}return true}
  aksi(L,p){if(!dalamMenara(p))return;const x=p.x-X,f=p.y>8?2:p.y>3?1:0;if(Math.abs(x)<1.7&&p.z>ZL-4.7&&p.z<ZL-1){for(const i of[2,1,0])if(i!==f)L.push([.2+(2-i)*.05,i===2?'Lift ke rooftop':`Lift ke lantai ${i+1}`,()=>this.lift(i)]);return}
-  if(f<2){const R=f?R2:R1,KK=f?K2:K1;let b=null;R.forEach((z,i)=>{const d=Math.abs(p.z-z);if(d<1.9&&Math.abs(x)<5.7&&(!b||d<b[0]))b=[d,KK[i]]});if(b)L.push([.6,`Belanja ${GOL[b[1]][0].toLowerCase()}`,()=>this.belanja(b[1])]);return}
+  if(f<2){this.k.swa()?.aksiDalam(L,p,f);return}
   if(Math.hypot(x-3.6,p.z-ZL+3.4)<2.2)L.push([.4,'Pesan di bar',()=>this.bar()]);L.push([1.5,'Lagu rooftop',()=>this.panelLagu()])}
  label(taruh,p){if(this.dk)this.f.label(taruh,p)}
  gerak(dt,wkt,p,kam){const jr=IRIT>1?24:RINGAN?42:64,d=Math.hypot(kam.x-X,Math.max(0,Math.abs(kam.z-Z)-D)),B=this.B,di=dalamMenara(p),f=!di?-1:p.y>8?2:p.y>3?1:0,BY=this.k.BY;B.I[0].visible=d<jr&&f<1;B.I[1].visible=d<jr&&(f<0&&kam.y<9||f===1);B.I[2].visible=d<(IRIT>1?70:RINGAN?90:150)&&(f<0||f===2);for(const m of B.MB)m.visible=d<(RINGAN?40:70);
-  if(d<70){B.muat();B.mobil(buatMobil);if(!this.dm&&d<45){this.dm=1;this.mp.muat()}}const dk=d<46;if(dk)this.f.gerak(dt,wkt,p,kam);else if(this.dk)this.f.kosongkan();this.dk=dk;
+  this.k.swa()?.gerakM(dt,p,kam,B,f,di,this.dk&&this.f.L.find(q=>q.n==='Mbak Kasirah'),this.k.arah());if(d<70){B.muat();B.mobil(buatMobil);if(!this.dm&&d<45){this.dm=1;this.mp.muat()}}const dk=d<46;if(dk)this.f.gerak(dt,wkt,p,kam);else if(this.dk)this.f.kosongkan();this.dk=dk;
   if(di)for(const q of B.PL){const u=f===q.i&&Math.hypot(p.x-X,p.z-ZL+1.9)<2.3?1:0;q.u+=(u-q.u)*Math.min(1,dt*5);q.g.position.x=X+q.s*(.42+.80*q.u)}
   // suara: penuh di rooftop, sayup dari jalan
   const v=f===2?1:f>=0?.10:Math.max(0,.22*(1-d/38)),m=this.mp;if(m.on){if(f!==2)this.senyap+=dt;else this.senyap=0;if(this.senyap>25||v<=0)m.henti();else{if(m.g)m.g.gain.setTargetAtTime(BY.set.suara?.85*v:0,BY.c.currentTime,.2);m.jaga(performance.now())}}

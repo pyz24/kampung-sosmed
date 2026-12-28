@@ -1,6 +1,6 @@
 // Musik DJ buat room karaoke: remix jedag-jedug dari lagu bawaan game di lagu.js.
 // Semua suaranya dihitung di HP saat dipilih, tanpa berkas yang diunduh dan tanpa potongan lagu orang
-import {BAWAAN} from './lagu.js?v=1f4d7c28';
+import {BAWAAN} from './lagu.js?v=ce12da5c';
 const SR=32000,PI2=Math.PI*2,hz=m=>440*2**((m-69)/12);
 // nada dasar dan akor tiap kunci
 const AK={C:[36,60,64,67],G:[31,59,62,67],Am:[33,60,64,69],F:[29,60,65,69],Dm:[38,62,65,69],Em:[28,59,64,67],D:[38,62,66,69],E:[28,59,64,68]};
