@@ -1,9 +1,9 @@
 // Misi gelap: antar paket titipan bandar. Hanya ada di dalam Desa Gelap, ada patroli polisi, dan selalu ada pilihan melapor.
 // Ini cerita saja: paket selalu tertutup, tidak bisa dibuka, dibeli, atau dipakai
-import {T,RINGAN,kotakB} from './alat.js?v=eca69b2c';
-import {Figuran} from './figuran.js?v=eca69b2c';
-import {diGelap} from './denah.js?v=eca69b2c';
-import {RUMAHP,depanRumah} from './pejabat.js?v=eca69b2c';
+import {T,RINGAN,kotakB} from './alat.js?v=2d75f868';
+import {Figuran} from './figuran.js?v=2d75f868';
+import {diGelap} from './denah.js?v=2d75f868';
+import {RUMAHP,depanRumah} from './pejabat.js?v=2d75f868';
 const PI=Math.PI,AMBIL=[-176,-73.4],WAKTU=150,UPAH=150000,DENDA=200000,SEHARI=3,PANDANG=8.5,SUDUT=.5;
 const POL={baju:'jaket',wBaju:'#2b3a55',celana:'chino',wCelana:'#1b2436',sepatu:'bot',wSepatu:'#15161a',rambut:'cepak',wRambut:'#1f1512'};
 const RUTE=[[[-161,-86.6],[-197,-81.8]],[[-209.5,-81],[-209.5,-45.5],[-162,-44.2]],[[-198.5,-74.6],[-160.5,-72.4]]];

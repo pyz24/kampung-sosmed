@@ -1,6 +1,6 @@
 // Tampilan realistis: tanaman bertekstur, tanah dan dinding dengan butiran halus, kaca, air laut, langit berawan, dan gunung.
-import {pantai,PETALAUT} from './denah.js?v=eca69b2c';
-import {IRIT,RINGAN,T,Tumpuk,TANAHLIAT,KILAP,tabung,bola} from './alat.js?v=eca69b2c';
+import {pantai,PETALAUT} from './denah.js?v=2d75f868';
+import {IRIT,RINGAN,T,Tumpuk,TANAHLIAT,KILAP,tabung,bola} from './alat.js?v=2d75f868';
 const PI=Math.PI,VQ='?a=69762464',J=new URL('./tekstur/',import.meta.url).href,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(41);
 export const U={waktu:{value:0},malam:{value:0},rinci:{value:null},arahSurya:{value:new T.Vector3(0,1,0)},cahL:{value:new T.Color(.7,.75,.8)},cahS:{value:new T.Color(.8,.78,.7)}};
 const abu=new T.DataTexture(new Uint8Array([128,128,128,255]),1,1);abu.needsUpdate=true;U.rinci.value=abu;
@@ -22,7 +22,7 @@ const DINDING=`vec3 an=abs(vNW);vec2 uvd=an.y>.6?vW.xz:an.x>an.z?vW.zy:vW.xy;vec
 float lm=dot(diffuseColor.rgb,vec3(.3,.59,.11)),tg=1.-step(.6,an.y),at=step(.6,vNW.y),yy=vW.y,ter=smoothstep(.36,.60,lm),hk;
 {/* tiap papan, bata, atau ubin punya warna sendiri */vec2 kb=an.y>.6?vW.xz*2.4:vec2(uvd.x*1.6,uvd.y*2.6);kb.x+=.5*mod(floor(kb.y),2.);hk=fract(sin(dot(floor(kb),vec2(127.1,311.7)))*43758.5453);diffuseColor.rgb*=mix(.84+.32*hk,.97+.06*hk,ter*tg);kt=clamp(kt+(hk-.5)*.22*(1.-ter*tg),0.,1.);}
 diffuseColor.rgb*=.76+.42*kt;
-{/* noda cucuran air, debu dekat tanah, dan lumut */float cr=texture2D(uRinci,vec2(uvd.x*.63,uvd.y*.050)).g,no=smoothstep(.40,.78,cr*.65+r2.g*.35)*tg;diffuseColor.rgb*=mix(vec3(1.),vec3(.70,.66,.57),no*(.35+.55*ter));
+{/* noda cucuran air, debu dekat tanah, dan lumut */float cr=${RINGAN?'r2.r':'texture2D(uRinci,vec2(uvd.x*.63,uvd.y*.050)).g'},no=smoothstep(.40,.78,cr*.65+r2.g*.35)*tg;diffuseColor.rgb*=mix(vec3(1.),vec3(.70,.66,.57),no*(.35+.55*ter));
 float bw=1.-smoothstep(0.,1.25,yy-r2.b*.8);diffuseColor.rgb*=1.-tg*bw*.40;diffuseColor.rgb*=mix(1.,.72+.28*smoothstep(0.,.32,yy),tg);
 float lt=r2.b*.62+r1.b*.38,ms=smoothstep(.46,.66,lt+.30*(1.-smoothstep(0.,.6,yy)))*tg*(1.-smoothstep(.15,.95,yy))+smoothstep(.58,.76,lt)*at*(step(2.3,yy)*step(yy,9.)*.75+step(yy,.16)*step(.03,yy)*.6);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.070,.115,.026)*(.55+1.1*r1.r),clamp(ms,0.,1.)*.82*vSt);}
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.040,.055,.066)+(.10+uMalam)*vec3(.10,.07,.03)+vec3(.05,.08,.10)*smoothstep(-.4,.9,vNW.x*.5+fract(vW.y*.31)*.6),kc);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.70,.36),kp);`;

@@ -31,6 +31,12 @@ T.ShaderChunk.tonemapping_fragment=`#if defined( TONE_MAPPING )
 gl_FragColor.rgb=toneMapping(gl_FragColor.rgb);{vec3 q=sqrt(max(gl_FragColor.rgb,vec3(0.)));float l=dot(q,vec3(.25,.65,.10));q=mix(vec3(l),q,1.10);q+=vec3(.040,.012,-.034)*smoothstep(.34,.92,l)+vec3(-.016,.004,.026)*(1.-smoothstep(.06,.46,l));q=mix(q,q*q*(3.-2.*q),.30);q=clamp(q,0.,1.);gl_FragColor.rgb=q*q;}
 #endif`;
 // ringan: lampu yang padam atau jauh tidak dihitung, dan bayangan cukup sembilan contoh yang dihaluskan
+// bayangan: bidang yang membelakangi matahari tidak perlu membaca peta bayangan. Di HP cukup 4 bacaan per titik, bukan 16
+{const C=T.ShaderChunk,a='directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap',b='directLight.color *= ( directLight.visible && receiveShadow && dot( geometryNormal, directLight.direction ) > 0.0 ) ? getShadow( directionalShadowMap';if(C.lights_fragment_begin.includes(a))C.lights_fragment_begin=C.lights_fragment_begin.replace(a,b);else console.warn('bayangan');
+ if(RINGAN){const S=C.shadowmap_pars_fragment,i=S.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )'),j=S.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )',i);if(i>0&&j>i)C.shadowmap_pars_fragment=S.slice(0,i)+`#elif defined( SHADOWMAP_TYPE_PCF_SOFT )
+vec2 ts=vec2(1.)/shadowMapSize,uv=shadowCoord.xy*shadowMapSize-.5,f=fract(uv);uv=(floor(uv)+.5)*ts;f=f*f*(3.-2.*f);
+shadow=mix(mix(texture2DCompare(shadowMap,uv,shadowCoord.z),texture2DCompare(shadowMap,uv+vec2(ts.x,0.),shadowCoord.z),f.x),mix(texture2DCompare(shadowMap,uv+vec2(0.,ts.y),shadowCoord.z),texture2DCompare(shadowMap,uv+ts,shadowCoord.z),f.x),f.y);
+`+S.slice(j);else console.warn('bayangan hp')}}
 {const C=T.ShaderChunk,L=C.lights_fragment_begin,a=L.indexOf('getPointLightInfo( pointLight'),b=L.indexOf('RE_Direct(',a);if(a>0&&b>0)C.lights_fragment_begin=L.slice(0,b)+'if ( directLight.visible ) '+L.slice(b);
  const P=C.lights_pars_begin,p=P.indexOf('void getPointLightInfo'),q=P.indexOf('light.visible',p);if(p>0&&q>0){const e=P.indexOf(';',q);C.lights_pars_begin=(P.slice(0,q)+'light.visible = max( light.color.r, max( light.color.g, light.color.b ) ) > 0.002'+P.slice(e)).replace(/(void getPointLightInfo\([^)]*\) \{)/,'$1\nif(max(pointLight.color.r,max(pointLight.color.g,pointLight.color.b))<=0.002){light.color=vec3(0.);light.direction=vec3(0.,1.,0.);light.visible=false;return;}')}
  // sisi yang membelakangi matahari sudah gelap, jadi bayangannya tidak perlu dicari
