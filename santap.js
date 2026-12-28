@@ -1,9 +1,9 @@
 // Adegan makan: dimasak, dihidangkan di meja, dimakan sambil duduk, atau dibungkus.
-import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar} from './alat.js?v=2d75f868';
-import {BENDA,PENJUAL,POSE,campur,lengan,halus,pasanganTangan,minuman} from './jajan.js?v=2d75f868';
-import {MEJA,ARAH,keDunia,tinggi,dalamRuang} from './desa.js?v=2d75f868';
-import {Tumis,adaTahap} from './tumis.js?v=2d75f868';
-import {benda,adaBenda} from './boga.js?v=2d75f868';
+import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar} from './alat.js?v=1f4d7c28';
+import {BENDA,PENJUAL,POSE,campur,lengan,halus,pasanganTangan,minuman} from './jajan.js?v=1f4d7c28';
+import {MEJA,ARAH,keDunia,tinggi,dalamRuang} from './desa.js?v=1f4d7c28';
+import {Tumis,adaTahap} from './tumis.js?v=1f4d7c28';
+import {benda,adaBenda} from './boga.js?v=1f4d7c28';
 const PI=Math.PI,MASAK=3.6,LAMAT=8.2,SERAH=2.2,MULAI=.7,SUAP=1.15,N=4,HABIS=MULAI+SUAP*N,B=new T.Vector3,C=new T.Vector3;
 // tinggi kompor atau meja tempat memasak di tiap penjual
 const TM={kafe:1.07,resto:1.12,warung:1.085,angkringan:1.085,alun:1.085};

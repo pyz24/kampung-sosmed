@@ -1,11 +1,11 @@
 // Warga Kota SOSMED dan Desa Gelap, serta cerita penyelidikan: kumpulkan tiga bukti, lalu lapor ke pos ronda. Semua tokoh dan pejabat di sini karangan
-import {Figuran} from './figuran.js?v=2d75f868';
-import {BUKTI,KLUB,diKlub,diRuangLC,ORANGG,ORANGK} from './gelap.js?v=2d75f868';
-import {ORANGPJ,RUMAHP} from './pejabat.js?v=2d75f868';
-import {Menara} from './rooftop.js?v=2d75f868';
-import {buatMobil} from './mobil.js?v=2d75f868';
-import {U} from './nyata.js?v=2d75f868';
-import {Karaoke,LT2,tengahRoom,nomorRoom} from './karaoke.js?v=2d75f868';
+import {Figuran} from './figuran.js?v=1f4d7c28';
+import {BUKTI,KLUB,diKlub,diRuangLC,ORANGG,ORANGK} from './gelap.js?v=1f4d7c28';
+import {ORANGPJ,RUMAHP} from './pejabat.js?v=1f4d7c28';
+import {Menara} from './rooftop.js?v=1f4d7c28';
+import {buatMobil} from './mobil.js?v=1f4d7c28';
+import {U} from './nyata.js?v=1f4d7c28';
+import {Karaoke,LT2,tengahRoom,nomorRoom} from './karaoke.js?v=1f4d7c28';
 const{x:X,z:Z}=KLUB;
 export class Cerita{
  // k: {S, D, desa, label, kabar, adegan, uang, hati, bunyi, tuju, panel, simpan, halangan, pos, soda(), joget(n)}

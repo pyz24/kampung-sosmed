@@ -1,8 +1,8 @@
 // Jalan aspal: permukaan sendiri di atas tanah, jadi butiran, retakan, tambalan, dan bekas ban tetap tajam dari dekat.
 // Garis putih, zebra, dan tepi beton berupa bentuk sungguhan, bukan gambar buram. Semua digambar dua kali jalan saja
-import {T,RINGAN,potong} from './alat.js?v=2d75f868';
-import {JALUR,jarakGaris,hijauT,pantai,tepiJalan,titikJalan} from './denah.js?v=2d75f868';
-import {aspalNyata,catJalan} from './nyata.js?v=2d75f868';
+import {T,RINGAN,potong} from './alat.js?v=1f4d7c28';
+import {JALUR,jarakGaris,hijauT,pantai,tepiJalan,titikJalan} from './denah.js?v=1f4d7c28';
+import {aspalNyata,catJalan} from './nyata.js?v=1f4d7c28';
 const titik=(P,d=1)=>{const L=[];let s=0;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[c,e]=P[i],l=Math.hypot(c-a,e-b),n=Math.max(1,Math.round(l/d));for(let k=0;k<n;k++)L.push([a+(c-a)*k/n,b+(e-b)*k/n,s+l*k/n]);s+=l}L.push([...P.at(-1),s]);return L};
 // garis tepi seluruh jalan kampung sebagai lingkaran-lingkaran tertutup, ditambah segitiga aspalnya. Dihitung sekali
 let TP;export const bidangJalan=()=>{if(TP)return TP;const S=RINGAN?1.5:1.25,N=JALUR.filter(j=>!j.bs),f=(x,z)=>tepiJalan(x,z,false),K=(i,k)=>(i+2000)*5000+k+2000,sel=new Set,nil=new Map;

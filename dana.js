@@ -1,7 +1,7 @@
 // Dana Desa: kas bersama di server, papan di kantor desa, dan bangunan yang dibiayainya.
-import {T,Tumpuk,TANAHLIAT,tabung,donat,kotakB} from './alat.js?v=2d75f868';
-import {halangan,LAMPU,lampu} from './desa.js?v=2d75f868';
-import {JALUR,titikJalan,jarakGaris,hijauT} from './denah.js?v=2d75f868';
+import {T,Tumpuk,TANAHLIAT,tabung,donat,kotakB} from './alat.js?v=1f4d7c28';
+import {halangan,LAMPU,lampu} from './desa.js?v=1f4d7c28';
+import {JALUR,titikJalan,jarakGaris,hijauT} from './denah.js?v=1f4d7c28';
 const PI=Math.PI;
 export const PROYEK={jalan:{n:'Perbaikan jalan',h:1500000,d:'Paku pantul kuning di garis tengah semua jalan kampung.'},lampu:{n:'Lampu jalan tambahan',h:2000000,d:'Tujuh lampu di jalan yang masih gelap.'},air:{n:'Menara air bersih',h:2500000,d:'Dibangun di barat laut alun-alun, dekat kebun sawit.',k:[-38,-30]},bermain:{n:'Taman bermain',h:3000000,d:'Perosotan dan ayunan di timur alun-alun, dekat Kafe.',k:[30.5,-17]}};
 export const PAPAN=[-2.6,-46.4];

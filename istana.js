@@ -1,7 +1,7 @@
 // Rumah kepala desa: ruang bawah menyatu tanpa sekat, dua ruang setinggi dua lantai, dinding kaca, garasi kaca, balkon senja.
 // Titik lokal sama dengan rumah.js: x ke timur, z ke arah jalan. Lantai bawah FL, lantai atas Y2.
-import {T,Tumpuk} from './alat.js?v=2d75f868';
-import {nyatakan,KULITTEMBOK,batuSusun} from './nyata.js?v=2d75f868';import {bahanApi} from './vila.js?v=2d75f868';
+import {T,Tumpuk} from './alat.js?v=1f4d7c28';
+import {nyatakan,KULITTEMBOK,batuSusun} from './nyata.js?v=1f4d7c28';import {bahanApi} from './vila.js?v=1f4d7c28';
 const PI=Math.PI,HT='#17191c',EMAS='#b8965a',KREM='#e9e2d4',ABU='#8f8b84',LMP='#ffe2ac';
 export const MALAMI={value:0};
 // ---- gambar bahan, semuanya bisa diulang tanpa sambungan

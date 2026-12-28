@@ -1,9 +1,9 @@
 // 50 Warung Sosmed: siapa pemiliknya disimpan di server, jadi semua pemain melihat papan nama yang sama.
-import {T,Tumpuk,kotak,kotakB,tabung} from './alat.js?v=2d75f868';
-import {TOKO,depanToko} from './pesisir.js?v=2d75f868';
-import {UROKOK,rokok,BARANG,GOL,NRAK,HMIN,HMAX,BANYAK,KASIRR,PINTUR,DalamRuko,rapiRak,diDepan} from './ruko.js?v=2d75f868';
-import {RUKOP,petakRuko} from './denah.js?v=2d75f868';
-import {Figuran} from './figuran.js?v=2d75f868';
+import {T,Tumpuk,kotak,kotakB,tabung} from './alat.js?v=1f4d7c28';
+import {TOKO,depanToko} from './pesisir.js?v=1f4d7c28';
+import {UROKOK,rokok,BARANG,GOL,NRAK,HMIN,HMAX,BANYAK,KASIRR,PINTUR,DalamRuko,rapiRak,diDepan} from './ruko.js?v=1f4d7c28';
+import {RUKOP,petakRuko} from './denah.js?v=1f4d7c28';
+import {Figuran} from './figuran.js?v=1f4d7c28';
 const PI=Math.PI;
 // nama jenis, barang, harga, tambahan energi, warna papan
 export const JENISTK=[['Kelontong','Roti dan susu',12000,12,'#1450d2'],['Makanan','Nasi bungkus',20000,24,'#d7261e'],['Minuman','Es kopi susu',15000,14,'#7a4a2a'],['Kue','Kue lapis',14000,13,'#c33a7a'],['Buah','Buah potong',13000,13,'#1f7a4a'],['Kerajinan','Gantungan kunci',18000,0,'#7a4fd0']],HARGATK=1500000,BUKATK=[70000,130000];

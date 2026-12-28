@@ -31,6 +31,8 @@ T.ShaderChunk.tonemapping_fragment=`#if defined( TONE_MAPPING )
 gl_FragColor.rgb=toneMapping(gl_FragColor.rgb);{vec3 q=sqrt(max(gl_FragColor.rgb,vec3(0.)));float l=dot(q,vec3(.25,.65,.10));q=mix(vec3(l),q,1.10);q+=vec3(.040,.012,-.034)*smoothstep(.34,.92,l)+vec3(-.016,.004,.026)*(1.-smoothstep(.06,.46,l));q=mix(q,q*q*(3.-2.*q),.30);q=clamp(q,0.,1.);gl_FragColor.rgb=q*q;}
 #endif`;
 // ringan: lampu yang padam atau jauh tidak dihitung, dan bayangan cukup sembilan contoh yang dihaluskan
+// pinggir daerah bayangan memudar halus, tidak terpotong tiba-tiba
+{const C=T.ShaderChunk,a='return mix( 1.0, shadow, shadowIntensity );';if(C.shadowmap_pars_fragment.includes(a))C.shadowmap_pars_fragment=C.shadowmap_pars_fragment.replace(a,'if ( frustumTest ) { vec2 tp = abs( shadowCoord.xy - 0.5 ); shadow = mix( shadow, 1.0, smoothstep( 0.42, 0.495, max( tp.x, tp.y ) ) ); }\n'+a);else console.warn('pinggir bayangan')}
 // bayangan: bidang yang membelakangi matahari tidak perlu membaca peta bayangan. Di HP cukup 4 bacaan per titik, bukan 16
 {const C=T.ShaderChunk,a='directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap',b='directLight.color *= ( directLight.visible && receiveShadow && dot( geometryNormal, directLight.direction ) > 0.0 ) ? getShadow( directionalShadowMap';if(C.lights_fragment_begin.includes(a))C.lights_fragment_begin=C.lights_fragment_begin.replace(a,b);else console.warn('bayangan');
  if(RINGAN){const S=C.shadowmap_pars_fragment,i=S.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )'),j=S.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )',i);if(i>0&&j>i)C.shadowmap_pars_fragment=S.slice(0,i)+`#elif defined( SHADOWMAP_TYPE_PCF_SOFT )
